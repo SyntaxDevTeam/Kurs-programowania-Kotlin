@@ -1,0 +1,110 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom drugi. Programowanie obiektowe. Lekcja pierwsza, czyli dziewiąta lekcja całego kursu. Klasy, obiekty i modele danych.
+
+Witaj ponownie. Za nami pierwszy poziom kursu. Potrafisz już przechowywać dane, pisać warunki, pętle i funkcje, korzystać z kolekcji oraz reagować na brak wartości. Dzisiaj nauczysz się nowego sposobu organizowania programu. Będziemy łączyć powiązane dane i czynności w jedną całość.
+
+Wyobraź sobie, że tworzysz domowy rejestr książek. Każda książka ma tytuł, autora i informację o tym, czy została przeczytana. W pierwszym przykładzie zapisujemy tytuł Tajemniczy ogród, nazwisko autorki Frances Hodgson Burnett oraz wartość false, oznaczającą, że jeszcze jej nie przeczytaliśmy.
+
+Na tym etapie wystarczą trzy osobne wartości. Ale jeśli zechcesz zapisać dziesięć książek, będziesz potrzebować aż trzydziestu takich wartości. Łatwo wtedy pomylić dane dwóch książek. Można wykorzystać kilka list, jednak trzeba pilnować, aby każda pozycja w jednej liście odpowiadała właściwej pozycji w pozostałych.
+
+Wygodniej będzie stworzyć własny rodzaj danych, w którym wszystkie informacje o jednej książce należą do jednego obiektu. Właśnie na tym polega jeden z podstawowych pomysłów programowania obiektowego. Organizujemy kod wokół obiektów, które mogą przechowywać dane i wykonywać związane z nimi czynności. Nie oznacza to, że rezygnujemy ze zwykłych funkcji. Nadal będziemy ich używać.
+
+Zacznijmy od dwóch nowych pojęć. Klasa to opis typu obiektu. Obiekt, nazywany również instancją klasy, to konkretny egzemplarz utworzony na podstawie tego opisu.
+
+Wyobraź sobie opis lampki, która może być włączona albo wyłączona. Na podstawie tego samego opisu możemy stworzyć lampkę biurkową, lampkę nocną i wiele kolejnych lampek. Każda może działać niezależnie od pozostałych.
+
+W Kotlinie definicję klasy zaczynamy od słowa class. Następnie podajemy jej nazwę. W naszym pierwszym przykładzie jest to Lampka, zapisana wielką literą. W nawiasach klamrowych opisujemy zawartość klasy. Umieszczamy w niej właściwość o nazwie wlaczona, której początkowa wartość to false.
+
+Samo zapisanie klasy nie powoduje jeszcze powstania konkretnej lampki. Aby utworzyć obiekt, zapisujemy nazwę klasy i nawiasy okrągłe. Otrzymany obiekt przypisujemy do wartości o nazwie lampka. Kiedy za tą nazwą wpiszemy kropkę i nazwę właściwości, możemy odczytać stan tej konkretnej lampki. W pierwszym przykładzie otrzymamy false, ponieważ lampka jest wyłączona.
+
+Słowo obiekt oznacza tutaj instancję klasy. W Kotlinie istnieje też osobne słowo kluczowe object. Nie są to dwa określenia tej samej konstrukcji. Do deklaracji object przejdziemy dopiero w następnej lekcji.
+
+Informacje należące do obiektu nazywamy właściwościami. W przykładzie lampki jej właściwość wlaczona opisuje aktualny stan. Zobaczmy, co się stanie, gdy utworzymy dwie niezależne instancje klasy Lampka. Jedną nazwiemy biurkową, drugą nocną. Obie początkowo będą wyłączone. Zmienimy stan biurkowej na true. Lampka biurkowa będzie włączona, a nocna pozostanie wyłączona.
+
+Zwróć uwagę, że obie nazwy zadeklarowaliśmy za pomocą val. Mimo to mogliśmy zmienić stan jednej lampki. Pamiętasz podobną sytuację z modyfikowalną listą? Val chroni przed ponownym przypisaniem wartości do tej samej nazwy. Nie oznacza jednak, że zawartości obiektu nigdy nie można zmienić. Właściwość wlaczona została zadeklarowana za pomocą var, dlatego możemy zmienić jej wartość. Nadal korzystamy z tej samej lampki.
+
+Teraz drugi przykład. Tworzymy tylko jedną lampkę, a następnie przypisujemy ten sam obiekt do drugiej nazwy. Jeżeli przez drugą nazwę włączymy lampkę, odczyt stanu przez pierwszą nazwę również da true. Nie powstały dwie osobne lampki. Mamy dwie nazwy wskazujące ten sam obiekt. To ważne rozróżnienie: utworzenie nowej instancji nie jest tym samym co przypisanie istniejącego obiektu do innej zmiennej.
+
+Przejdźmy do konstruktorów. Konstruktor pozwala przekazać dane potrzebne podczas tworzenia obiektu. Wyobraź sobie klasę Osoba. Każda osoba powinna mieć imię oraz wiek. Nie chcemy najpierw tworzyć pustej osoby, a dopiero później ręcznie uzupełniać wszystkich informacji.
+
+W Kotlinie konstruktor główny można zapisać w nawiasach okrągłych bezpośrednio za nazwą klasy. Przypomina listę parametrów funkcji. W naszej klasie Osoba zapisujemy imię jako właściwość typu String z oznaczeniem val, a wiek jako właściwość typu Int z oznaczeniem var. Dodanie val lub var przed parametrem konstruktora powoduje, że staje się on także właściwością obiektu.
+
+Tworzymy Olę w wieku dwudziestu lat oraz Bartka w wieku dwudziestu pięciu lat. Każdy obiekt przechowuje swoje dane. Następnie zmieniamy wiek Oli na dwadzieścia jeden. Wiek Bartka pozostaje bez zmian. Imię w tym uproszczonym modelu nie może zostać ponownie przypisane, ponieważ zadeklarowaliśmy je jako val.
+
+Nie każdy parametr konstruktora musi jednak stać się właściwością. W przykładzie z prostokątem przekazujemy szerokość cztery i wysokość trzy, bez słów val i var. W klasie zapisujemy jedynie obliczone pole, które wynosi dwanaście. Szerokość i wysokość służą do przygotowania obiektu, ale nie są dostępnymi właściwościami, które można później odczytać przez kropkę. Pole zostało obliczone podczas tworzenia.
+
+Pamiętasz wartości domyślne i argumenty nazwane z lekcji szóstej? Możemy ich używać również w konstruktorach. W przykładzie z klasą Produkt podajemy nazwę i ilość. Domyślna ilość to jeden. Jeśli utworzymy zeszyt, podając tylko jego nazwę, ilość wyniesie jeden. Dla ołówka możemy podać trzy sztuki, nawet używając nazwanych argumentów w innej kolejności. Kotlin przypisze dane do właściwych parametrów.
+
+Do tej pory nasze klasy przechowywały przede wszystkim informacje. Teraz nauczymy je wykonywać czynności. Funkcję należącą do klasy nazywamy metodą, albo funkcją składową.
+
+Wróćmy do lampki. Zamiast za każdym razem ręcznie przypisywać true lub false, dodamy do klasy dwie metody. Pierwsza, o nazwie wlacz, ustawia stan na true. Druga, o nazwie wylacz, ustawia go na false. W funkcji main tworzymy lampkę i wywołujemy pierwszą metodę przez kropkę. Odczyt stanu daje true. Po wywołaniu drugiej otrzymujemy false.
+
+Metody mogą korzystać z właściwości obiektu, na którym je wywołujemy. Nie musimy przekazywać do metody nazwy lampki. Kotlin wie, której instancji dotyczy wywołanie.
+
+Obie metody mają typ wyniku Unit. Poznaliśmy go w lekcji o funkcjach. Unit oznacza tutaj, że metoda wykonuje czynność, ale nie zwraca żadnego użytecznego wyniku, takiego jak liczba czy tekst. Technicznie zwracana jest specjalna wartość Unit. Nie jest ona nullem. W naszym przykładzie efektem wykonania metody jest zmieniony stan lampki, a nie liczba lub napis przekazany z powrotem do funkcji main.
+
+Metoda może także przyjmować dane i zwracać wynik. W klasie Licznik mamy właściwość wartosc, początkowo równą zero. Metoda dodaj przyjmuje liczbę i zwiększa wartość licznika. Druga metoda, czyParzysty, sprawdza aktualny stan i zwraca wartość logiczną.
+
+Gdy dodamy trzy, stan licznika wyniesie trzy, a sprawdzenie parzystości da false. Następnie dodamy jeden. Stan wyniesie cztery, a odpowiedź zmieni się na true. Pierwsza metoda zmienia dane i ma typ Unit. Druga zwraca odpowiedź typu Boolean.
+
+Możemy też rozdzielić przygotowanie tekstu od jego wyświetlania. W przykładzie z osobą o imieniu Ola metoda przygotujPowitanie zwraca tekst „Cześć, Ola!”. Funkcja main może go zapisać w zmiennej i później wyświetlić. Metoda przywitaj natomiast sama wypisuje powitanie, korzystając z pierwszej metody. Nie przekazuje tekstu jako wyniku. To ta sama różnica między zwracaniem i wyświetlaniem wartości, którą poznaliśmy na pierwszym poziomie.
+
+Czasami nazwa parametru metody jest identyczna z nazwą właściwości. W takiej sytuacji przydaje się słowo this, które oznacza bieżący obiekt.
+
+W naszej klasie Produkt mamy modyfikowalną właściwość nazwa. Metoda zmienNazwe również przyjmuje parametr o nazwie nazwa. Wewnątrz metody po lewej stronie przypisania zapisujemy this, kropkę i nazwę właściwości. Po prawej zapisujemy po prostu nazwa, czyli wartość otrzymaną jako argument. W ten sposób zmieniamy nazwę produktu z zeszytu na notatnik. Nie trzeba używać this przy każdej właściwości. Jest szczególnie przydatne, kiedy trzeba odróżnić dwie takie same nazwy.
+
+Kolejnym zagadnieniem jest blok init. Wykonuje się podczas tworzenia każdej nowej instancji. W naszym przykładzie z klasą Osoba umieszczamy w nim komunikat o utworzeniu osoby. Program najpierw wyświetla „Początek”, następnie tworzy Olę i Bartka. Dla każdej osoby pojawia się osobny komunikat. Potem wyświetlamy oba imiona oraz słowo „Koniec”. Nie wywołujemy bloku init samodzielnie. Kotlin wykonuje go podczas przygotowywania obiektu.
+
+Blok init może także pomóc w sprawdzaniu danych. W klasie Produkt nie chcemy dopuścić do powstania produktu z ujemną ilością. Używamy funkcji require, która sprawdza, czy podany warunek jest prawdziwy. Jeśli nie, zgłasza wyjątek IllegalArgumentException. Możemy dołączyć własny komunikat wyjaśniający problem. Dokładniejsze znaczenie dodatkowych klamer poznamy później przy lambdach; teraz wystarczy rozumieć zasadę działania.
+
+W przykładzie tworzymy zeszyt w ilości trzech sztuk. Wszystko działa prawidłowo. Następnie próbujemy utworzyć ołówek z ilością minus jeden. Konstruktor zgłasza wyjątek i obiekt nie zostaje pomyślnie utworzony. W funkcji main przechwytujemy wyjątek przez try i catch, tak jak w lekcji ósmej. Wyświetlamy komunikat, że ilość nie może być ujemna. Ponieważ ilość w tym modelu ma oznaczenie val, nie możemy jej później zmienić. Gdyby była modyfikowalna, samo sprawdzenie przy tworzeniu nie chroniłoby przed każdą późniejszą niepoprawną zmianą. Zajmiemy się tym w następnej lekcji.
+
+Konstruktor główny zazwyczaj wystarczy do stworzenia obiektu. Czasami jednak chcemy udostępnić więcej niż jeden sposób tworzenia instancji. Kotlin pozwala zdefiniować konstruktor dodatkowy przez słowo constructor.
+
+W przykładzie z prostokątem konstruktor główny przyjmuje szerokość i wysokość. Konstruktor dodatkowy przyjmuje tylko jeden bok, a następnie przekazuje tę liczbę dwukrotnie do konstruktora głównego. Służy do tego zapis this z argumentami w nawiasach. Gdy podamy cztery i trzy, metoda obliczająca pole zwróci dwanaście. Jeśli podamy jeden bok równy pięć, utworzymy prostokąt o równych bokach i otrzymamy pole dwadzieścia pięć. To nadal ta sama klasa, tylko dwa różne sposoby tworzenia jej obiektów. Nie musisz używać dodatkowego konstruktora, jeżeli prostszy zapis wystarczy.
+
+Przejdźmy do klas danych, czyli data class. Jest to szczególnie wygodny sposób tworzenia własnych modeli danych. Model danych opisuje informacje, z których korzysta program. Wróćmy do naszej książki. Chcemy przechowywać tytuł, autora i stan przeczytania.
+
+Klasę danych zapisujemy, dodając słowo data przed słowem class. Definiujemy klasę Ksiazka z trzema właściwościami. Tytuł i autor są tekstami. Informacja o przeczytaniu ma typ Boolean i domyślną wartość false. Wszystkie trzy właściwości są val.
+
+Kiedy utworzymy książkę Tajemniczy ogród, autorstwa Frances Hodgson Burnett, możemy przekazać cały obiekt do funkcji println. Kotlin automatycznie przygotuje opis zawierający nazwę klasy i wartości jej właściwości. Jest to możliwe dzięki wygenerowanej funkcji toString. W zwykłej klasie bez własnej implementacji takiej funkcji moglibyśmy zobaczyć techniczny opis obiektu zamiast czytelnej informacji o danych.
+
+Klasa danych musi mieć co najmniej jeden parametr w konstruktorze głównym. Wszystkie parametry tego konstruktora muszą być właściwościami z oznaczeniem val lub var. Automatycznie generowane funkcje uwzględniają właśnie te właściwości. Nie zakładaj, że każda dodatkowa właściwość umieszczona wewnątrz klasy będzie automatycznie brana pod uwagę.
+
+Drugą przydatną cechą jest porównywanie danych. W naszym przykładzie tworzymy klasę danych Punkt, która ma dwie współrzędne: iks i igrek. Pierwszy punkt ma współrzędne dwa i trzy. Drugi punkt ma takie same dane, a trzeci ma współrzędne cztery i trzy.
+
+Zapis z dwoma znakami równości pozwala porównać wartości. Kotlin dla klasy danych automatycznie przygotowuje porównanie właściwości z konstruktora głównego. Pierwszy i drugi punkt są więc równe pod względem danych. Pierwszy i trzeci nie są równe. Istnieje również zapis z trzema znakami równości, który sprawdza, czy dwie nazwy wskazują ten sam obiekt. Pierwszy i drugi punkt stworzyliśmy osobno. Mimo identycznych współrzędnych nie są tą samą instancją. W zwykłej klasie bez własnej definicji równości dwa oddzielnie utworzone obiekty nie stają się równe tylko dlatego, że mają identyczne właściwości.
+
+Następna bardzo przydatna funkcja klasy danych to copy. Pozwala stworzyć nową instancję na podstawie istniejącej, zachowując dane, których nie chcemy zmieniać.
+
+Tworzymy książkę Tajemniczy ogród z domyślnym stanem przeczytania false. Następnie wywołujemy copy, podając nową wartość właściwości przeczytana, czyli true. Otrzymujemy nową książkę o tym samym tytule i autorze, ale oznaczoną jako przeczytana. Pierwszy obiekt nadal ma stan false. Drugi ma stan true. Nie zmieniliśmy starego obiektu. Stworzyliśmy nowy.
+
+Pamiętaj jednak, że copy tworzy tak zwaną płytką kopię. Jeżeli jedna z właściwości przechowuje modyfikowalną listę lub inny obiekt, kopia może wskazywać tę samą listę. Nie kopiuje automatycznie całej zawartości w głębi obiektu. Klasa danych również nie musi być niemodyfikowalna. Może zawierać var i własne metody. W naszym przykładzie świadomie stosujemy val i tworzymy nową wersję książki przez copy.
+
+Teraz połączymy nowe klasy z kolekcjami. W lekcji siódmej tworzyliśmy listy tekstów i liczb. Możemy także utworzyć listę produktów. W każdym elemencie zapisujemy nazwę i ilość w jednej instancji klasy danych Produkt. Na liście znajdują się dwa zeszyty i trzy ołówki. W pętli odczytujemy kolejny obiekt, wypisujemy jego nazwę oraz ilość i dodajemy ilość do sumy. Ostateczny wynik to pięć sztuk. Nie potrzebujemy dwóch osobnych list.
+
+Własny typ może również występować jako parametr funkcji. W następnym przykładzie produkt ma nazwę, cenę i ilość. Funkcja obliczKoszt otrzymuje cały produkt. Oblicza koszt trzech zeszytów po osiem złotych, czyli dwadzieścia cztery złote. Wykorzystujemy typ Long przy mnożeniu, tak jak w kasie biletowej z lekcji szóstej. Funkcja nie musi otrzymywać każdej właściwości w osobnym argumencie.
+
+Czas na mini-projekt. Przygotujemy domowy rejestr książek. Nie będzie jeszcze wymagał wpisywania danych z klawiatury, a wszystkie informacje będą przechowywane tylko w pamięci. Skupimy się na klasach, metodach i kolekcjach obiektów.
+
+Tworzymy klasę danych Ksiazka z tytułem, autorem i stanem przeczytania. Dodajemy do niej metodę opis, która zwraca tekst. W zależności od stanu książki dołącza informację „przeczytana” albo „do przeczytania”. Sama metoda niczego nie wypisuje. Zwraca opis, który będzie wyświetlany przez osobną funkcję pokazRejestr.
+
+Mamy początkowo dwie książki. Pierwsza to Tajemniczy ogród, autorstwa Frances Hodgson Burnett, oznaczona jako przeczytana. Druga to Mały Książę, autorstwa Antoine'a de Saint-Exupéry'ego, jeszcze nieprzeczytana. Następnie dodajemy do modyfikowalnej listy Hobbita, autorstwa J. R. R. Tolkiena, również nieprzeczytanego.
+
+Funkcja pokazRejestr przechodzi przez listę i wypisuje opis każdego obiektu. Kolejna funkcja, policzPrzeczytane, przechodzi przez te same książki, sprawdza ich stan i zwiększa licznik tylko dla przeczytanych. Na początku mamy jedną przeczytaną książkę.
+
+Teraz chcemy oznaczyć Małego Księcia jako przeczytanego. Jego indeks na liście wynosi jeden. Ponieważ właściwości książki są val, nie przypisujemy bezpośrednio nowej wartości do właściwości przeczytana. Tworzymy kopię tej książki z nowym stanem true i wstawiamy ją na miejsce poprzedniego elementu listy. Po ponownym wyświetleniu rejestru Tajemniczy ogród i Mały Książę są przeczytane, a Hobbit nadal czeka na przeczytanie. Licznik pokazuje dwa.
+
+W wersji pisemnej znajdziesz również mały eksperyment. Spróbuj oznaczyć Hobbita jako przeczytanego, zanim rejestr zostanie pokazany drugi raz. Powinny być wtedy trzy przeczytane książki.
+
+Kiedy wybrać zwykłą klasę, a kiedy klasę danych? Zwykła klasa świetnie sprawdzi się w przypadku obiektów, które mają swój stan i wykonują czynności, takich jak lampka lub licznik. Klasa danych jest szczególnie wygodna, gdy chcemy przechowywać, porównywać i kopiować informacje. To wskazówka, a nie sztywny zakaz. Klasa danych może mieć metody, czego przykładem jest nasza książka.
+
+Na koniec przypomnijmy najczęstsze problemy. Jeśli nie możesz wywołać metody, upewnij się, że utworzyłaś instancję. Jeśli brakuje argumentu konstruktora, sprawdź jego parametry. Jeśli nie można zmienić właściwości, sprawdź, czy została zadeklarowana jako var. Gdy dwie nazwy zmieniają stan tej samej lampki, sprawdź, czy rzeczywiście utworzono dwie niezależne instancje. Pamiętaj też, że parametry konstruktora bez val lub var nie stają się dostępne przez kropkę jako właściwości. Gdy oczekujesz konkretnego wyniku metody, nie zastępuj return instrukcją println. Kopiowanie klasy danych nie oznacza natomiast głębokiego kopiowania wszystkich zagnieżdżonych obiektów.
+
+Każdy przykład z materiału pisemnego uruchamiaj osobno. W lekcji kilkakrotnie wykorzystujemy klasy o tych samych nazwach, ale są to niezależne programy.
+
+Po wysłuchaniu lekcji wykonaj ćwiczenia. Zacznij od utworzenia dwóch niezależnych obiektów i sprawdź, czy zmiana właściwości jednego wpływa na drugi. Następnie spróbuj napisać klasę z konstruktorem i własną metodą. W zadaniu końcowym przygotujesz listę zadań do wykonania, wykorzystując klasę danych, kopie oraz kolekcję obiektów.
+
+Zapamiętaj najważniejsze. Klasa opisuje typ, obiekt jest jego konkretnym egzemplarzem, właściwości udostępniają dane, a metody wykonują czynności lub zwracają wyniki. Konstruktor przygotowuje nową instancję. Klasa danych ułatwia modelowanie informacji, ich porównywanie i tworzenie kopii. Nie musisz od razu tworzyć skomplikowanej architektury. Wystarczy, że potrafisz odpowiedzieć, jakie informacje należą do jednego obiektu i co chcesz z nimi zrobić.
+
+To koniec pierwszej lekcji drugiego poziomu, czyli dziewiątej lekcji całego kursu. W następnym spotkaniu poznamy enkapsulację, interfejsy i pojedyncze instancje. Dowiesz się, jak lepiej kontrolować dostęp do właściwości i chronić stan swoich obiektów. Do usłyszenia.
