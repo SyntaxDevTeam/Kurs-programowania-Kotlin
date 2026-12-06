@@ -37,7 +37,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 1 (9) — klasy, obiekty i modele danych](lekcje/09_KLASY_OBIEKTY_I_MODELE_DANYCH.md) — właściwości, metody, konstruktory, `init`, `this`, `data class`, **8 ćwiczeń**, mini-test i rejestr książek. [Wersja lektorska (TXT)](lektor/Lekcja_09_Tekst_dla_lektora.txt).
 
-**Poziom II — Programowanie obiektowe: 1/5 lekcji.**
+- [Lekcja 2 (10) — enkapsulacja, interfejsy i pojedyncze instancje](lekcje/10_ENKAPSULACJA_INTERFEJSY_I_POJEDYNCZE_INSTANCJE.md) — widoczność, gettery/settery, `field`, `private set`, `interface`, `object`, `companion object`, **8 ćwiczeń**, mini-test i wypożyczalnia książek. [Wersja lektorska (TXT)](lektor/Lekcja_10_Tekst_dla_lektora.txt).
+
+**Poziom II — Programowanie obiektowe: 2/5 lekcji.**
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 

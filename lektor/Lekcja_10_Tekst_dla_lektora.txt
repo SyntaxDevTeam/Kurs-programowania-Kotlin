@@ -1,0 +1,134 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom drugi. Programowanie obiektowe. Lekcja druga, czyli dziesiąta lekcja całego kursu. Enkapsulacja, interfejsy i pojedyncze instancje.
+
+Witaj ponownie. W poprzedniej lekcji nauczyliśmy się tworzyć własne klasy. Potrafisz już opisać obiekt za pomocą właściwości, przekazać mu informacje w konstruktorze i dodać metody, które wykonują określone zadania. Dzisiaj nauczymy się projektować te klasy tak, żeby ich obiekty zachowywały się zgodnie z ustalonymi zasadami.
+
+Zacznijmy od zbiornika na wodę. Wyobraź sobie, że jego pojemność wynosi sto litrów, a aktualnie znajduje się w nim czterdzieści litrów. Jeśli zapiszemy ilość wody w zwykłej modyfikowalnej właściwości, możemy później przypisać do niej dowolną liczbę całkowitą. Nawet minus dziesięć. Kotlin pozwoli na takie przypisanie, ponieważ z punktu widzenia typu danych jest ono poprawne. Ale przecież ujemna ilość wody nie ma sensu.
+
+To my, jako osoby tworzące program, musimy zadbać o takie zasady. Jednym ze sposobów jest enkapsulacja, nazywana również hermetyzacją. Brzmi skomplikowanie, ale idea jest prosta. Obiekt udostępnia na zewnątrz tylko te dane i czynności, które powinny być dostępne. Szczegóły działania pozostawia wewnątrz. Dzięki temu łatwiej uniknąć przypadkowego wprowadzenia go w niepoprawny stan.
+
+Nie chodzi tutaj o szyfrowanie ani o ochronę poufnych informacji. Chodzi o uporządkowanie dostępu do elementów programu. Zastanawiamy się, które właściwości można odczytać, które wolno zmieniać i jakie warunki powinny zostać spełnione przed zmianą.
+
+Poznajmy dwa słowa kluczowe związane z widocznością. Pierwsze to public, czyli publiczny. Oznacza, że dany element jest dostępny tam, gdzie widoczna jest jego deklaracja nadrzędna. W Kotlinie zwykle nie trzeba pisać tego słowa, ponieważ widoczność publiczna jest domyślna.
+
+Drugie słowo to private, czyli prywatny. Jeśli oznaczymy nim właściwość wewnątrz klasy, ograniczamy bezpośredni dostęp do niej do wnętrza tej klasy.
+
+W wersji pisemnej znajdziesz przykład portfela. Portfel ma prywatną właściwość saldo, w której zapisano pięćdziesiąt złotych. Posiada również publiczną metodę pokazSaldo, która wyświetla aktualną kwotę. Metoda należy do tej samej klasy, więc może korzystać z prywatnego salda. Natomiast funkcja main, znajdująca się poza klasą, nie może bezpośrednio przypisać do salda tysiąca złotych. Kompilator na to nie pozwoli.
+
+Prywatne mogą być także metody. Wyobraź sobie drukarkę. Przed drukowaniem dokumentu trzeba wykonać kilka czynności przygotowawczych. W naszej klasie istnieje prywatna metoda przygotuj oraz publiczna metoda drukuj. Wywołując drukuj z tekstem Lista zakupów, otrzymujemy najpierw komunikat o przygotowaniu drukarki, a potem komunikat o drukowaniu listy zakupów.
+
+Kod korzystający z drukarki nie musi wiedzieć, jak przebiega przygotowanie. Nie musi też pamiętać, aby samodzielnie wywołać odpowiednią metodę przed drukowaniem. Drukarka robi to sama. Jeżeli później zmienimy sposób przygotowania, pozostałe części programu nadal mogą korzystać z tej samej publicznej metody.
+
+W Kotlinie istnieją jeszcze dwa modyfikatory widoczności. Internal ogranicza dostęp do tego samego modułu kompilacji, a protected pozwala korzystać z elementu w klasie i klasach pochodnych. Nie musisz jeszcze znać wszystkich szczegółów. Moduły oraz dziedziczenie omówimy w kolejnych lekcjach. Na razie skup się na różnicy pomiędzy public i private.
+
+Przejdźmy do getterów i setterów. Getter odpowiada za odczyt właściwości, a setter za przypisanie jej nowej wartości. Korzystasz z nich już od pewnego czasu, choć być może nie wiedziałaś, że mają takie nazwy.
+
+Weźmy lampkę z poprzedniej lekcji. Początkowo jest wyłączona, czyli jej właściwość wlaczona ma wartość false. Kiedy odczytujemy tę właściwość, korzystamy z gettera. Kiedy przypisujemy do niej true, korzystamy z settera. Po ponownym odczycie otrzymujemy true. Kotlin sam zapewnia zwykłe gettery i settery, więc nie musimy pisać ich ręcznie. Nadal używamy właściwości poprzez znany Ci zapis z kropką.
+
+Właściwość zadeklarowana jako val posiada getter, ale nie posiada settera. Właściwość zadeklarowana jako var posiada zarówno getter, jak i setter. Możemy jednak ograniczyć widoczność settera, nie ograniczając widoczności odczytu.
+
+Do tego służy zapis private set. W przykładzie z licznikiem właściwość wartosc początkowo wynosi zero. Możemy ją odczytać z funkcji main, ale nie możemy przypisać do niej bezpośrednio żadnej liczby. Zamiast tego klasa udostępnia metodę zwieksz oraz metodę wyzeruj. Po dwukrotnym zwiększeniu otrzymujemy dwa. Po wyzerowaniu ponownie otrzymujemy zero.
+
+Przy okazji przypomnij sobie typ Unit. Metody zwieksz i wyzeruj wykonują czynności, ale nie zwracają konkretnej liczby jako wyniku. Zmieniają stan obiektu. Jeżeli chcemy poznać aktualną wartość, odczytujemy ją osobno.
+
+Zwróć uwagę na różnicę. Prywatna właściwość jest niedostępna bezpośrednio poza klasą. Publiczna właściwość z private set może być odczytywana z zewnątrz, ale zmieniana bezpośrednio tylko wewnątrz klasy. To bardzo przydatne, kiedy chcemy pokazywać stan obiektu bez pozwalania wszystkim na jego dowolną zmianę.
+
+Getter może również wykonywać własne obliczenia. Wyobraź sobie prostokąt o szerokości cztery i wysokości trzy. Potrzebujemy właściwości pole. Zamiast przechowywać osobno wynik mnożenia, możemy obliczać go w momencie odczytu. W Kotlinie piszemy własny getter za pomocą słowa get i nawiasów okrągłych. W przypadku naszego prostokąta otrzymujemy pole równe dwanaście.
+
+Dlaczego taki sposób jest wygodny? Pomyśl o koszyku zakupowym. Na początku zawiera dwie sztuki produktu, a cena jednej sztuki wynosi pięć złotych. Obliczana właściwość razem zwraca dziesięć złotych. Zmieniamy liczbę sztuk na cztery. Przy kolejnym odczycie ta sama właściwość zwraca dwadzieścia złotych. Nie musieliśmy pamiętać o aktualizowaniu dodatkowej wartości.
+
+Co ciekawe, właściwość razem jest zadeklarowana jako val. Nie możemy przypisać do niej nowej liczby, ale jej getter może zwracać różne wyniki w zależności od aktualnego stanu obiektu. Val nie oznacza zatem, że każdy kolejny odczyt obliczanej właściwości zawsze zwróci tę samą wartość.
+
+Getter najlepiej sprawdza się, kiedy odczytujemy prostą cechę obiektu. Jeżeli operacja wymaga argumentów, wykonuje dodatkowe czynności lub może długo trwać, zazwyczaj czytelniejsza będzie osobna metoda.
+
+Wróćmy do zbiornika na wodę. Chcemy ograniczyć ilość wody do przedziału od zera do stu litrów. Zrobimy to za pomocą własnego settera. Każde przypisanie do właściwości litry powoduje wywołanie settera, który otrzymuje nową wartość jako parametr. Najpierw sprawdza, czy jest ona poprawna. Dopiero wtedy zapisuje ją za pomocą specjalnego słowa field.
+
+Field oznacza pole przechowujące wartość danej właściwości. W naszym przypadku pozwala nam zapisać nową ilość wody bez ponownego uruchamiania settera.
+
+Początkowo w zbiorniku znajdują się czterdzieści litrów. Ustawiamy siedemdziesiąt i otrzymujemy właśnie tyle. Następnie próbujemy ustawić minus dziesięć. Setter wyświetla komunikat o niedozwolonej ilości wody, a poprzednia wartość pozostaje bez zmian. Próba ustawienia stu dwudziestu litrów również zostaje odrzucona. W zbiorniku nadal znajduje się siedemdziesiąt litrów.
+
+Własny setter ma jedną ważną pułapkę. Gdybyśmy wewnątrz niego ponownie przypisali nową wartość do właściwości litry, setter wywołałby sam siebie. Potem ponownie i ponownie, aż program napotkałby błąd przepełnienia stosu. Właśnie dlatego do bezpośredniego zapisu używamy field.
+
+Pamiętaj również, że początkowa wartość właściwości nie przechodzi przez własny setter. Jeżeli przyjmujesz wartość początkową od użytkownika w konstruktorze, musisz sprawdzić ją osobno, na przykład w bloku init.
+
+Czy własny setter zawsze będzie najlepszym rozwiązaniem? Nie. Czasami zależy nam na tym, aby kod wywołujący operację otrzymał informację, czy udało się ją wykonać. Zamiast publicznego settera możemy wtedy udostępnić metodę zwracającą Boolean.
+
+W kolejnym przykładzie zbiornik ma prywatny setter i publiczną metodę dolej. Początkowo ma czterdzieści litrów wody. Metoda sprawdza, czy dodawana ilość jest dodatnia oraz czy mieści się w pozostałej pojemności. Próba dolania trzydziestu litrów zwraca true. Stan zbiornika wynosi teraz siedemdziesiąt. Próba dolania kolejnych czterdziestu litrów zwraca false, ponieważ zostało tylko trzydzieści litrów wolnego miejsca. Próba dolania minus pięciu litrów również zwraca false. Stan pozostaje niezmieniony.
+
+Teraz możemy sprawdzić wynik metody za pomocą instrukcji if i odpowiednio zareagować. Właśnie tak możemy wykorzystać wiedzę o typach zwracanych z lekcji o funkcjach. Unit informuje, że metoda wykonuje zadanie bez zwracania użytecznego wyniku, natomiast Boolean pozwala zwrócić konkretną odpowiedź, na przykład informację o powodzeniu operacji.
+
+Czas na interfejsy. Wyobraź sobie papierową książkę i e-book. To dwa różne rodzaje obiektów, ale oba można opisać. Chcemy, aby program mógł poprosić dowolny z nich o opis, bez znajomości szczegółów jego budowy.
+
+Interfejs jest wspólną umową, którą mogą realizować różne klasy. W Kotlinie tworzymy go przy użyciu słowa interface. W naszym przykładzie interfejs Opisywalny wymaga metody opis zwracającej tekst. Sama deklaracja tej metody nie zawiera jeszcze instrukcji, które miałyby przygotować opis.
+
+Tworzymy więc dwie klasy. Pierwsza to Ksiazka, która przyjmuje tytuł. Druga to Ebook, która przyjmuje tytuł i format. Obie deklarują, że realizują interfejs Opisywalny. Po nazwie i konstruktorze klasy używamy dwukropka oraz nazwy interfejsu. Nie dodajemy do niej nawiasów, ponieważ nie wywołujemy konstruktora interfejsu.
+
+Każda z klas dostarcza własną realizację metody opis. Przed słowem fun dodajemy override. Informuje ono, że realizujemy operację zadeklarowaną wcześniej we wspólnej umowie.
+
+Książka o tytule Tajemniczy ogród zwróci opis zaczynający się od słowa Książka. E-book Mały Książę zwróci opis zaczynający się od słowa E-book, wraz z informacją o formacie EPUB. To dwie różne realizacje tej samej operacji.
+
+Zastanów się teraz nad funkcją, której zadaniem jest wyświetlenie opisu. Czy potrzebujemy osobnej funkcji dla każdej klasy? Nie. Możemy określić typ jej parametru jako Opisywalny. Wtedy przyjmie zarówno papierową książkę, jak i e-book. Oba obiekty zapewniają metodę opis, więc funkcja może ją bezpiecznie wywołać.
+
+To podstawowy przykład polimorfizmu. Wspólny typ pozwala korzystać z tej samej operacji, podczas gdy konkretne obiekty mogą wykonywać ją na różne sposoby. Do tego pojęcia wrócimy przy dziedziczeniu i kompozycji w kolejnej lekcji.
+
+Interfejs może wymagać również właściwości i może posiadać gotowe metody. W przykładzie z interfejsem Nazwany wymagamy właściwości nazwa. Jednocześnie definiujemy domyślną metodę powitanie, która korzysta z tej właściwości. Klasa Osoba udostępnia nazwę w swoim konstruktorze poprzez zapis override val. Kiedy tworzymy osobę o imieniu Ola i wywołujemy metodę powitanie, otrzymujemy komunikat Cześć, Ola. Klasa nie musiała ponownie pisać tej metody, ponieważ interfejs już udostępnia jej realizację. Samo imię przechowuje obiekt klasy Osoba, nie interfejs.
+
+Jedna klasa może realizować więcej niż jeden interfejs. Na przykład radio może spełniać umowę Nazwany oraz Wlaczalny. Pierwsza wymaga nazwy, druga metody wlacz. Nasze radio kuchenne początkowo jest wyłączone. Wywołujemy metodę wlacz, która zmienia jego stan na true. Następnie wyświetlamy nazwę radia i informację o jego włączeniu. Użycie kilku małych umów pozwala opisywać różne możliwości obiektu bez tworzenia jednej ogromnej definicji.
+
+Przejdźmy do słowa object. W poprzedniej lekcji tworzyliśmy wiele instancji jednej klasy. Każda lampka mogła mieć własny stan. Czasami jednak potrzebujemy jednego wspólnego obiektu, na przykład ustawień aplikacji.
+
+W Kotlinie możemy zadeklarować taki obiekt za pomocą słowa object. W naszym przykładzie nazywa się Ustawienia. Zawiera nazwę aplikacji Moja biblioteka oraz informację o włączeniu ciemnego motywu. Na początku ciemny motyw jest wyłączony. Zmieniamy ustawienie na true i przy ponownym odczycie otrzymujemy true.
+
+Nie tworzymy kolejnych instancji poprzez konstruktor. Korzystamy bezpośrednio z nazwy Ustawienia. Taki pojedynczy wspólny obiekt nazywamy singletonem. W naszym zwykłym programie konsolowym jest to jedna instancja, z której możemy korzystać w różnych miejscach. Powstaje przy pierwszym dostępie. Nie oznacza to, że jego dane automatycznie zapisują się na dysku.
+
+Sprawdźmy to na liczniku odwiedzin. Tworzymy deklarację object o nazwie LicznikOdwiedzin. Zapisujemy dwie lokalne wartości: pierwszy i drugi. Obie wskazują ten sam obiekt. Wywołujemy metodę odwiedz najpierw przez pierwszą nazwę, a potem przez drugą. Gdy użyjemy operatora porównującego tożsamość obiektów, czyli trzech znaków równości, otrzymamy true. Odczyt licznika przez obie nazwy zwróci dwa. Nie powstały dwa oddzielne liczniki.
+
+Nie zmieniaj jednak każdej klasy na object. Jeśli każda osoba ma posiadać osobny licznik, zwykła klasa będzie odpowiedniejsza. Wspólny stan może utrudniać testowanie i przewidywanie działania programu. Object nie zapewnia też automatycznie bezpiecznego zmieniania danych przez wiele wątków. Temat wielowątkowości poznamy później.
+
+Object również może realizować interfejs. W przykładzie Komunikator wymaga metody wyslij przyjmującej tekst. Pojedynczy obiekt Konsola realizuje tę metodę i wypisuje wiadomość poprzedzoną oznaczeniem INFO. Gdy przekazujemy komunikat Zapisano ustawienia, otrzymujemy go na konsoli. Możemy korzystać z tego obiektu poprzez wspólny typ Komunikator, tak samo jak z instancji zwykłej klasy realizującej tę umowę.
+
+Pozostał jeszcze companion object, czyli obiekt towarzyszący klasie. Jest to pojedynczy obiekt związany z klasą jako całością. Czasami potrzebujemy funkcji lub stałych, które dotyczą wszystkich instancji, ale nie wymagają tworzenia konkretnego egzemplarza.
+
+W przykładzie z klasą Karta obiekt towarzyszący przechowuje stałą LIMIT równą trzy oraz funkcję informacja, która zwraca tekst Limit kart: trzy. Możemy odczytać limit i wywołać funkcję bez tworzenia karty. Korzystamy z nazwy klasy, kropki i nazwy odpowiedniego elementu. Dopiero gdy tworzymy kartę Oli, otrzymujemy konkretną instancję z imieniem Ola.
+
+Poznaliśmy przy okazji zapis const val. Oznacza on stałą, której wartość jest znana w czasie kompilacji. W przykładzie wartością jest liczba trzy. Nie każdą właściwość val można oznaczyć jako const val. Nazwy takich stałych zwykle zapisujemy wielkimi literami.
+
+Pamiętaj, że companion object nie jest konkretną instancją klasy. Jeżeli istnieje karta Oli, nie oznacza to, że obiekt towarzyszący automatycznie zna jej imię. Mogłoby przecież istnieć wiele kart.
+
+Obiekt towarzyszący przydaje się także do kontrolowanego tworzenia obiektów. W przykładzie z profilem oznaczamy konstruktor jako private. Oznacza to, że nie możemy utworzyć profilu bezpośrednio z funkcji main. Zamiast tego udostępniamy w companion object funkcję utworz.
+
+Funkcja otrzymuje nick, usuwa zbędne spacje z początku i końca, a następnie sprawdza, czy napis jest pusty. Jeżeli nick jest poprawny, tworzy profil. W przeciwnym razie zwraca null. W pierwszej próbie przekazujemy imię Ola otoczone spacjami. Otrzymujemy profil z nickiem Ola. W drugiej próbie przekazujemy same spacje. Po ich usunięciu pozostaje pusty napis, więc funkcja zwraca null.
+
+Taka funkcja jest często nazywana fabryką. Dzięki niej możemy sprawdzić informacje jeszcze przed utworzeniem obiektu. Łączymy tutaj nowe konstrukcje z obsługą braku wartości, którą poznaliśmy na pierwszym poziomie.
+
+Czas połączyć wszystkie dzisiejsze zagadnienia w mini-projekcie. W poprzedniej lekcji przygotowaliśmy domowy rejestr książek. Teraz stworzymy małą wypożyczalnię, która będzie pilnować, czy konkretna książka jest dostępna, czy została już wypożyczona.
+
+Zacznijmy od umowy. Interfejs Wypozyczalny wymaga dwóch metod: wypozycz oraz oddaj. Obie zwracają Boolean. True oznacza powodzenie operacji, a false informuje, że w aktualnym stanie nie można jej wykonać.
+
+Pojedynczy obiekt ZasadyBiblioteki zawiera stałą określającą okres wypożyczenia, który wynosi czternaście dni. W naszym uproszczonym programie wyświetlamy tę informację. Nie obliczamy jeszcze dat zwrotu ani nie przechowujemy informacji o osobach wypożyczających.
+
+Klasa Ksiazka przechowuje tytuł oraz właściwość wypozyczona. Początkowo jest ona równa false, ponieważ nowa książka jest dostępna. Setter tej właściwości jest prywatny. Kod spoza klasy nie może dowolnie zmieniać stanu książki.
+
+Dodajemy także obliczaną właściwość status. Jej getter zwraca tekst wypożyczona, jeśli książka została wypożyczona, albo dostępna, jeśli nie została wypożyczona. Nie zapisujemy statusu w osobnej zmiennej. Powstaje on na podstawie bieżącego stanu.
+
+Metoda wypozycz najpierw sprawdza, czy książka jest już wypożyczona. Jeśli tak, zwraca false. W przeciwnym przypadku zmienia stan na true i informuje o powodzeniu. Metoda oddaj robi odwrotnie. Gdy książka jest dostępna, nie można jej ponownie oddać. Zwrócenie wcześniej wypożyczonej książki zmienia jej stan na dostępny i zwraca true.
+
+Konstruktor książki jest prywatny. Aby utworzyć obiekt, korzystamy z funkcji utworz w companion object. Funkcja usuwa zbędne spacje z tytułu i odrzuca pusty napis, zwracając null.
+
+Sprawdźmy działanie. Tworzymy dwie książki: Tajemniczy ogród i Mały Książę. Umieszczamy je na liście. Wyświetlamy informację o czternastodniowym okresie wypożyczenia, a następnie statusy obu książek. Obie są dostępne.
+
+Wypożyczamy Tajemniczy ogród. Pierwsza próba zwraca true. Próbujemy wypożyczyć tę samą książkę ponownie. Tym razem otrzymujemy false. Wyświetlamy stan obu książek. Tajemniczy ogród jest wypożyczony, natomiast Mały Książę nadal jest dostępny. Każda książka jest niezależnym obiektem.
+
+Teraz oddajemy pierwszą książkę. Otrzymujemy true. Ponowna próba oddania zwraca false, ponieważ książka została już zwrócona. Sprawdzamy jeszcze próbę utworzenia książki z tytułem zawierającym same spacje. Otrzymujemy null. Na koniec ponownie wyświetlamy obie książki. Obie są dostępne.
+
+W tym projekcie nie musimy pamiętać o ręcznym ustawianiu stanu w funkcji main. Każda książka sama pilnuje zasad wypożyczania i oddawania. Dzięki interfejsowi wiemy, jakie operacje powinna udostępniać. Dzięki obiektowi towarzyszącemu możemy kontrolować jej tworzenie, a dzięki prywatnemu setterowi nie pozwalamy przypadkowo ominąć metod wypożyczania.
+
+W ramach samodzielnego eksperymentu spróbuj wypożyczyć drugą książkę przed ostatnim wyświetleniem listy. Zobacz, czy zmieni się wyłącznie jej status. W wersji pisemnej znajdziesz również osiem ćwiczeń, w tym zadanie zaliczeniowe polegające na stworzeniu programu zarządzającego szafkami na basenie. Będzie ono wymagało zastosowania podobnych zasad w nowej sytuacji.
+
+Na zakończenie przypomnijmy najważniejsze różnice. Enkapsulacja pozwala kontrolować dostęp do wnętrza obiektu. Prywatna właściwość nie jest dostępna bezpośrednio poza klasą. Private set pozwala odczytywać publiczną właściwość, ale ogranicza możliwość jej zmiany. Gettery mogą obliczać wyniki, a własne settery mogą sprawdzać dane przed zapisaniem ich przez field.
+
+Interfejs to wspólna umowa dla różnych klas. Object zapewnia pojedynczy wspólny obiekt, a companion object jest pojedynczym obiektem towarzyszącym konkretnej klasie. Jego elementy możemy wywoływać poprzez nazwę tej klasy, bez tworzenia jej zwykłej instancji.
+
+Nie musisz od razu znać na pamięć całej składni. Najważniejsze jest zrozumienie, po co ograniczamy dostęp i dlaczego warto powierzać obiektowi odpowiedzialność za poprawność jego własnego stanu. Uruchom przykłady, sprawdź różne wartości i spróbuj samodzielnie wykonać ćwiczenia. Do gotowych rozwiązań zajrzyj dopiero po własnej próbie.
+
+To koniec drugiej lekcji drugiego poziomu. W kolejnym spotkaniu poznamy dziedziczenie, kompozycję i modelowanie stanów. Zobaczymy, jak tworzyć zależności między klasami oraz jak świadomie wybierać sposób organizowania większego programu. Do usłyszenia.
