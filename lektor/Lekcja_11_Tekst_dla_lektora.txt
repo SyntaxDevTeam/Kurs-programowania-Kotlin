@@ -1,0 +1,124 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom drugi. Programowanie obiektowe. Lekcja trzecia, czyli jedenasta lekcja całego kursu. Dziedziczenie, kompozycja i modelowanie stanów.
+
+Witaj ponownie. W poprzednich dwóch lekcjach nauczyliśmy się tworzyć własne klasy i obiekty, a następnie kontrolować dostęp do ich właściwości oraz wykorzystywać interfejsy. Dzisiaj dowiemy się, jak różne obiekty mogą korzystać ze wspólnych cech i jak budować większe programy z mniejszych, współpracujących ze sobą części.
+
+Wyobraź sobie program opisujący środki transportu. Rower i autobus mają swoje nazwy. Oba potrafią się poruszać, ale każdy robi to na swój sposób. Moglibyśmy napisać dwie zupełnie niezależne klasy i w każdej osobno zapisywać podobne instrukcje. Możemy jednak także wydzielić ich wspólne cechy do jednej klasy, która będzie opisywać pojazd. Taki sposób organizowania klas nazywamy dziedziczeniem.
+
+Nie zawsze jednak chcemy dziedziczyć. Rower jest pojazdem, ale nie jest dzwonkiem. Rower ma dzwonek. Do takich sytuacji służy kompozycja, czyli budowanie obiektów z innych obiektów.
+
+W dalszej części poznamy też sposoby opisywania ograniczonego zestawu możliwości. Na przykład przesyłka może czekać na wysłanie, być w drodze albo zostać dostarczona. Zamiast zapisywać te stany jako dowolne napisy, możemy wykorzystać specjalne typy Kotlina.
+
+Zacznijmy od dziedziczenia. Klasę, po której dziedziczymy, nazywamy klasą bazową lub nadklasą. Klasę, która ją rozszerza, nazywamy klasą pochodną lub podklasą.
+
+W pierwszym przykładzie tworzymy klasę Pojazd. Ma ona właściwość nazwa oraz metodę przedstawSie, która wyświetla nazwę pojazdu. Przed słowem class dopisujemy open. Jest to informacja dla Kotlina, że pozwalamy innym klasom dziedziczyć po tej klasie.
+
+Dlaczego trzeba to robić? Zwykła klasa Kotlina jest domyślnie zamknięta na dziedziczenie. Jeżeli nie zaznaczymy, że klasa może być rozszerzana, kompilator nie pozwoli utworzyć jej podklasy.
+
+Następnie tworzymy klasę Rower. W jej konstruktorze przyjmujemy nazwę, a po dwukropku wskazujemy klasę Pojazd i przekazujemy tę nazwę do jej konstruktora. W ten sposób nie musimy tworzyć drugi raz właściwości nazwa. Została już opisana w klasie bazowej.
+
+Tworzymy rower o nazwie Miejski i wywołujemy metodę przedstawSie. Program wypisuje „Pojazd: Miejski”. Co ciekawe, w samej klasie Rower nie zapisaliśmy tej metody. Rower ją odziedziczył. Nie oznacza to, że obok roweru istnieje drugi, oddzielny obiekt pojazdu. Jest to jeden obiekt, który jest jednocześnie rowerem i pojazdem.
+
+Pamiętaj, że nie trzeba oznaczać wszystkich klas słowem open. Warto robić to wtedy, gdy rzeczywiście projektujemy klasę, którą inne klasy będą mogły rozszerzać.
+
+Klasa pochodna może dodawać własne cechy. W następnym przykładzie mamy autobus o nazwie Linia 12, który posiada czterdzieści miejsc. Nazwę przejmuje z klasy Pojazd, natomiast liczbę miejsc oraz metodę pokazMiejsca definiujemy w klasie Autobus. Program wypisuje nazwę pojazdu, a następnie liczbę miejsc, czyli czterdzieści.
+
+Kotlin pozwala klasie bezpośrednio dziedziczyć tylko po jednej klasie, ale może ona implementować wiele interfejsów. To ważne rozróżnienie między mechanizmami, które poznaliśmy na ostatnich dwóch spotkaniach.
+
+Wróćmy na chwilę do widoczności. W lekcji dziesiątej poznaliśmy między innymi public, private i protected. Teraz możemy zobaczyć, do czego w praktyce służy protected. W naszym przykładzie klasa Pojazd ma prywatny numer serwisowy równy sto dwadzieścia trzy oraz chronioną metodę opis. Klasa Rower może wykorzystać tę metodę, ponieważ dziedziczy po Pojazd. Nie może jednak bezpośrednio odczytać prywatnego numeru serwisowego. Funkcja main również nie może bezpośrednio wywołać chronionej metody opis. Może za to korzystać z publicznych metod, które wyświetlają potrzebne informacje. Wynik programu to opis pojazdu Miejski oraz numer sto dwadzieścia trzy.
+
+Dziedziczenie nie znosi więc enkapsulacji. Nadal decydujemy, które informacje i czynności są dostępne z poszczególnych miejsc programu.
+
+Czas na słowo override. Wyobraź sobie, że każdy pojazd ma metodę rusz. Ogólny pojazd po prostu rusza. Rower rusza dzięki pedałowaniu. Chcemy zachować wspólną nazwę metody, ale zmienić jej działanie w klasie Rower.
+
+W tym celu oznaczamy metodę rusz w klasie Pojazd słowem open. Samo otwarcie klasy nie wystarcza do tego, by można było nadpisać wszystkie jej metody. Następnie w klasie Rower zapisujemy metodę o tej samej deklaracji i poprzedzamy ją słowem override. Informujemy w ten sposób, że nadpisujemy zachowanie odziedziczone z klasy bazowej.
+
+W programie tworzymy obiekt o nazwie Pojazd testowy oraz rower o nazwie Rower miejski. Kiedy oba poprosimy o wykonanie metody rusz, pierwszy wypisze, że pojazd testowy rusza. Drugi poinformuje, że rower miejski rusza dzięki pedałowaniu.
+
+Jeżeli klasa pochodna nie nadpisze metody, skorzysta z odziedziczonego zachowania. Jeśli ją nadpisze, program wykona nową implementację. Metoda oznaczona override może być dalej nadpisywana, o ile klasa na to pozwala i nie zamkniemy tej możliwości słowem final.
+
+Podobnie można nadpisywać właściwości. W przykładowej klasie Pojazd właściwość liczbaKol ma wartość zero i jest oznaczona jako open. W klasie Rower nadpisujemy ją wartością dwa. Po utworzeniu roweru otrzymujemy więc liczbę dwa. Pamiętaj jednak, że jeśli potrzebujemy tylko różnych danych, często wystarczy przekazać je w konstruktorze. Nie wszystko wymaga nadpisywania.
+
+A co, jeśli metoda klasy bazowej robi coś przydatnego i chcemy jedynie dodać do niej kilka nowych czynności? Nie musimy przepisywać całego jej kodu. Służy do tego słowo super.
+
+W przykładzie z autobusem nadpisana metoda rusz najpierw wyświetla komunikat „Zamykam drzwi”. Następnie wywołuje metodę rusz za pośrednictwem słowa super. W ten sposób otrzymujemy wspólny komunikat „Linia 12 rusza”. Na końcu autobus wyświetla „Rozpoczynam przejazd”.
+
+Te trzy komunikaty pojawiają się dokładnie w takiej kolejności, w jakiej zapisaliśmy instrukcje. Super nie oznacza osobnego obiektu. Pozwala odwołać się do odziedziczonej implementacji. Jeżeli wewnątrz nadpisanej metody rusz wywołamy po prostu rusz, zamiast użyć super, możemy przypadkowo sprawić, że metoda będzie wywoływała samą siebie bez końca.
+
+W poprzedniej lekcji poznaliśmy już podstawy polimorfizmu przy interfejsach. Teraz zobaczmy, jak ten sam pomysł działa przy dziedziczeniu.
+
+Tworzymy listę pojazdów. Zawiera ona rower Miejski, autobus Linia 12 oraz zwykły pojazd Testowy. Typ elementów listy określamy jako Pojazd. Wszystkie trzy obiekty pasują do tego typu.
+
+Następnie przechodzimy przez listę za pomocą pętli for i wywołujemy metodę rusz dla każdego elementu. Rower wypisuje „Miejski: pedałuję”. Autobus wypisuje „Linia 12: jadę z pasażerami”. Zwykły pojazd wypisuje „Testowy rusza”.
+
+Nie potrzebujemy trzech oddzielnych warunków. Kotlin wybiera odpowiednią implementację metody na podstawie rzeczywistego rodzaju obiektu. To właśnie polimorfizm. Korzystamy z jednego wspólnego typu, a różne obiekty zachowują się na swój sposób. Gdy korzystamy z wartości typu Pojazd, możemy bez dodatkowych sprawdzeń wywołać metody dostępne w tym typie, ale nie wszystkie metody istniejące wyłącznie w klasie Autobus.
+
+Kolejnym zagadnieniem jest klasa abstrakcyjna. Wyobraź sobie ogólną figurę geometryczną. Wiemy, że figura może mieć pole, ale nie wiemy, jak je obliczyć, dopóki nie znamy jej konkretnego kształtu.
+
+W Kotlinie możemy zadeklarować klasę Figura, używając słów abstract class. Ma ona nazwę oraz abstrakcyjną metodę pole, która ma zwracać liczbę całkowitą. Nie zapisujemy ciała tej metody, ponieważ nie istnieje jeden wzór odpowiedni dla wszystkich figur.
+
+Jednocześnie klasa Figura posiada gotową metodę pokazPole, która wypisuje nazwę figury i wynik metody pole. Konkretne klasy, Prostokat i Kwadrat, nadpisują metodę pole. Prostokąt mnoży szerokość przez wysokość, a kwadrat mnoży długość boku przez siebie.
+
+Tworzymy prostokąt o wymiarach trzy na pięć oraz kwadrat o boku cztery. Umieszczamy je w jednej liście figur. Po wywołaniu metody pokazPole dla obu obiektów otrzymujemy pole prostokąta równe piętnaście oraz pole kwadratu równe szesnaście. To uproszczone modele zakładające poprawne wymiary.
+
+Klasa abstrakcyjna może posiadać konstruktor, właściwości i gotowe metody. Może także zawierać metody abstrakcyjne. Nie możemy jednak bezpośrednio stworzyć jej egzemplarza. Tworzymy konkretne podklasy, które dostarczają potrzebne implementacje.
+
+Warto też wiedzieć, w jakiej kolejności przygotowywany jest obiekt. W przykładzie z drukarką klasa Urzadzenie ma blok init, który wypisuje nazwę tworzonego urządzenia. Klasa Drukarka ma własny blok init. Kiedy tworzymy drukarkę Biurkowa, najpierw otrzymujemy komunikat „Tworzę urządzenie: Biurkowa”, a dopiero później „Przygotowuję drukarkę”. Najpierw inicjalizowana jest część klasy bazowej. Z tego powodu lepiej nie wywoływać nadpisywalnych metod z jej konstruktora ani z bloku init. Mogłyby próbować korzystać z danych podklasy, które nie zostały jeszcze przygotowane.
+
+Przejdźmy do kompozycji. Wróćmy do roweru. Rower jest pojazdem, więc relacja dziedziczenia może mieć tutaj sens. Rower ma także dzwonek, ale nie jest dzwonkiem.
+
+Tworzymy klasę Dzwonek z metodą zadzwon. W klasie Rower przechowujemy prywatny obiekt dzwonka. Metoda ostrzez najpierw wyświetla komunikat, że rower Miejski ostrzega, a następnie wywołuje metodę dzwonka. Słyszymy, w przenośni, „Dzyń, dzyń!”. Program jedynie wyświetla ten tekst w konsoli.
+
+Rower korzysta z możliwości dzwonka, ale nie musi po nim dziedziczyć. To kompozycja. Możemy również przekazać gotowy współpracujący obiekt do konstruktora zamiast tworzyć go w środku klasy.
+
+W kolejnym przykładzie tworzymy interfejs Powiadamiacz. Określa on metodę wyslij, przyjmującą tekst. Mamy dwie implementacje: PowiadomienieKonsolowe oraz PowiadomienieTestowe. Obie tylko wypisują komunikaty, ale z różnymi przedrostkami. Klasa Przypomnienie otrzymuje powiadamiacz przez konstruktor i korzysta z jego metody, by przekazać tekst „Czas na naukę!”. Pierwsze przypomnienie wypisuje komunikat z przedrostkiem Konsola, a drugie z przedrostkiem Test.
+
+Klasa Przypomnienie nie musi znać szczegółów implementacji ani dziedziczyć po powiadamiaczu. Wystarczy, że oba obiekty przestrzegają wspólnej umowy. Dzięki temu łatwiej wymieniać poszczególne części programu.
+
+Jak więc wybierać? Jeżeli obiekt rzeczywiście jest rodzajem innego obiektu i może go zastąpić bez łamania wspólnych zasad, dziedziczenie może być odpowiednie. Jeżeli ma inny obiekt lub korzysta z jego pracy, rozważ kompozycję. Jeśli różne klasy potrzebują wspólnej umowy, przyda się interfejs. Nie buduj hierarchii tylko po to, żeby skorzystać z jednej funkcji.
+
+Czas na modelowanie stanów. Załóżmy, że przesyłka ma trzy możliwe statusy: oczekuje, w drodze oraz dostarczona. Możemy zapisać je jako teksty, ale wtedy niepoprawny napis również będzie prawidłową wartością typu String.
+
+Kotlin pozwala nam stworzyć typ wyliczeniowy za pomocą słów enum class. Wewnątrz klasy StatusPrzesylki zapisujemy trzy nazwane wartości: OCZEKUJE, W_DRODZE oraz DOSTARCZONA. Zgodnie z przyjętym zwyczajem ich nazwy zapisujemy wielkimi literami. Nie są to napisy. Są to określone wartości naszego własnego typu.
+
+W przykładzie tworzymy zmienną status, przypisując jej wartość OCZEKUJE. Wyświetlamy ją, a następnie zmieniamy na W_DRODZE. Program wypisuje oba statusy po kolei. Nie możemy natomiast przypisać do tej zmiennej dowolnego tekstu. Enum ogranicza zestaw dostępnych wartości, ale sam nie pilnuje, czy przejście pomiędzy nimi ma sens. Takie zasady ustalimy później w klasie przesyłki.
+
+Do wyświetlania bardziej przyjaznych opisów wykorzystamy znaną już konstrukcję when. Dla statusu OCZEKUJE zwracamy opis „Czeka na wysłanie”. Dla W_DRODZE zwracamy „Jest w drodze”. Dla DOSTARCZONA — „Dotarła do odbiorcy”. Jeśli przekażemy drugi status, otrzymamy „Jest w drodze”. Ponieważ uwzględniliśmy wszystkie trzy możliwości, nie potrzebujemy else. Gdy później dodamy jeszcze jeden status, kompilator pomoże zauważyć brakującą gałąź.
+
+Enum może mieć również własne właściwości. W przykładzie z priorytetami tworzymy trzy wartości: NISKI z opisem „Może poczekać”, NORMALNY z opisem „Zwykła kolejność” oraz WYSOKI z opisem „Zrób najpierw”. Każdej wartości przekazujemy opis w konstruktorze. Właściwość entries udostępnia wszystkie wartości typu wyliczeniowego. Możemy przez nie przejść pętlą for i wyświetlić ich nazwy wraz z opisami. Nie musimy zapisywać oddzielnej instrukcji dla każdego priorytetu.
+
+Zdarzają się jednak sytuacje, w których każda możliwa odpowiedź potrzebuje innego rodzaju danych. Wyobraź sobie wyszukiwanie przesyłki. Jeśli ją znajdziemy, chcemy znać jej numer. Jeśli jej nie znajdziemy, wystarczy informacja o braku wyniku. Jeśli dane były niepoprawne, chcemy znać przyczynę błędu.
+
+Do takich sytuacji przyda się sealed class, czyli klasa zamknięta. Kotlin pozwala określić kontrolowaną hierarchię podtypów, dzięki czemu potrafi sprawdzić, czy uwzględniliśmy wszystkie potrzebne przypadki.
+
+W klasie WynikWyszukiwania deklarujemy trzy warianty. Pierwszy, Znaleziono, jest klasą danych i przechowuje numer. Drugi, Brak, jest pojedynczym obiektem, ponieważ nie potrzebuje dodatkowych informacji. Trzeci, Blad, jest klasą danych zawierającą powód błędu. Wszystkie trzy należą do wspólnego typu WynikWyszukiwania.
+
+Kiedy wyświetlamy wynik za pomocą when, słowo is pozwala sprawdzić, czy otrzymaliśmy określony rodzaj obiektu. Jeżeli wynik jest typu Znaleziono, Kotlin pozwala odczytać jego numer. Jeśli jest typu Blad, możemy odczytać powód. W przypadku pojedynczego obiektu Brak wystarczy porównać wynik bezpośrednio z tym obiektem.
+
+W pierwszym programie tworzymy trzy przykładowe wyniki. Znaleziono z numerem P101, Brak oraz Blad z powodem „Pusty numer”. Otrzymujemy kolejno komunikat o znalezieniu przesyłki P101, informację, że nie znaleziono przesyłki, oraz komunikat o pustym numerze. Nie potrzebujemy else, ponieważ uwzględniliśmy wszystkie warianty z naszego modelu.
+
+W następnym przykładzie funkcja szukaj faktycznie sprawdza listę numerów. Zawiera ona P101 i P102. Szukamy kolejno P101, P999 oraz pustego napisu. Funkcja isBlank pozwala rozpoznać pusty tekst lub tekst zawierający wyłącznie białe znaki. Pierwsze wyszukiwanie kończy się znalezieniem przesyłki P101. Drugie daje brak przesyłki. Trzecie zwraca błąd z powodem „Pusty numer”. Jedna funkcja może zwrócić trzy różne warianty wspólnego typu. Każdy wariant ma własne znaczenie i odpowiednie dane.
+
+Zapamiętaj różnicę między enum i sealed. Enum jest dobrym wyborem dla z góry określonych wartości, takich jak status przesyłki lub priorytet. Każda jego wartość może mieć dodatkowy opis, ale nie tworzymy dowolnej liczby nowych wartości danego enum podczas działania programu. Sealed pozwala określić rodzaje obiektów, a poszczególne instancje klas danych mogą mieć własne wartości, takie jak różne numery przesyłek. Jeżeli wystarczy nam zwykła odpowiedź prawda lub fałsz, nie musimy tworzyć rozbudowanej hierarchii wyników.
+
+Czas na mini-projekt. Przygotujemy niewielki system obsługi przesyłek. To tylko program edukacyjny, a nie prawdziwy system przewoźnika. Przesyłka zwykła kosztuje dwanaście złotych, a ekspresowa dwadzieścia złotych. Obie początkowo oczekują na wysłanie.
+
+Najpierw tworzymy typ wyliczeniowy ze znanymi trzema statusami. Następnie definiujemy zamkniętą klasę WynikOperacji, która ma dwa warianty: Sukces z komunikatem oraz Odmowa z powodem.
+
+Abstrakcyjna klasa Przesylka zawiera numer, status i abstrakcyjną metodę koszt. Właściwość status ma prywatny setter. Pozwala to odczytać stan przesyłki, ale nie pozwala dowolnie zmieniać go poza klasą. Wspólne metody wyslij i dostarcz pilnują zasad. Wysłać można wyłącznie przesyłkę oczekującą. Dostarczyć można wyłącznie przesyłkę będącą w drodze. Jeżeli operacja nie spełnia zasad, zwracamy odmowę i nie zmieniamy statusu.
+
+Dwie konkretne klasy, PrzesylkaZwykla i PrzesylkaEkspresowa, dziedziczą po Przesylka i nadpisują metodę koszt. Nie muszą ponownie zapisywać zasad wysyłania czy dostarczania. Klasa ObslugaPrzesylek korzysta natomiast z powiadamiacza, który otrzymuje przez konstruktor. Rozpoznaje wynik operacji za pomocą when, przygotowuje właściwy komunikat i przekazuje go powiadamiaczowi. Jest to kompozycja. Powiadamiacz konsolowy wyświetla informację, ale nie wysyła jej do żadnego zewnętrznego systemu.
+
+W głównej funkcji tworzymy zwykłą przesyłkę P101 i ekspresową P102. Umieszczamy obie w jednej liście przesyłek. Dzięki polimorfizmowi przy wywołaniu metody koszt otrzymujemy odpowiednie ceny. Pierwsza kosztuje dwanaście złotych, druga dwadzieścia. Suma wynosi trzydzieści dwa złote.
+
+Teraz spróbujmy dostarczyć P101, zanim ją wyślemy. Program odmawia, ponieważ przesyłka nie jest w drodze. Następnie ją wysyłamy. Tym razem otrzymujemy sukces. Kolejna próba wysłania zostaje odrzucona, ponieważ nie można wysłać jej ponownie. Teraz dostarczamy P101 i otrzymujemy komunikat o sukcesie. Na końcu wysyłamy P102.
+
+Po wypisaniu końcowych stanów widzimy, że P101 została dostarczona, a P102 nadal jest w drodze. Każda przesyłka posiada własny stan. Zmiana pierwszej nie powoduje zmiany drugiej, mimo że obie należą do tej samej hierarchii klas.
+
+W naszym uproszczonym projekcie nie tworzymy menu ani nie zapisujemy przesyłek do pliku. Chodzi o zrozumienie, jak różne obiekty współpracują i jak program kontroluje dozwolone operacje. W materiale pisemnym możesz zmienić przykład, dostarczając również przesyłkę ekspresową, a później sprawdzić, co się stanie przy ponownej próbie dostarczenia.
+
+Zanim zakończymy, przypomnijmy najczęstsze problemy. Jeśli nie możesz dziedziczyć po klasie, sprawdź, czy rzeczywiście została otwarta na dziedziczenie. Jeśli metoda nie daje się nadpisać, sprawdź deklarację metody bazowej oraz słowo override. Gdy brakuje danych konstruktora, upewnij się, że przekazujesz odpowiednie argumenty. Pamiętaj, że super wywołuje odziedziczoną implementację, a private nadal ogranicza dostęp do danych. Jeśli when nie uwzględnia wszystkich wartości typu wyliczeniowego lub wszystkich wariantów klasy zamkniętej, uzupełnij brakujący przypadek.
+
+Po wysłuchaniu lekcji wróć do wersji pisemnej. Uruchom przykłady, a następnie spróbuj samodzielnie wykonać zadania. W projekcie zaliczeniowym przygotujesz wypożyczalnię sprzętu, w której rower i hulajnoga mają różne ceny, a ich stan kontrolują metody wypożyczania i oddawania. Nie musisz odtwarzać całego rozwiązania z pamięci. Najważniejsze, aby potrafić wyjaśnić, dlaczego wybrana struktura pasuje do problemu.
+
+To koniec trzeciej lekcji drugiego poziomu. Wiesz już, jak rozszerzać klasy, nadpisywać zachowania, łączyć obiekty przez kompozycję i modelować określone stany oraz wyniki. W kolejnej lekcji zajmiemy się przetwarzaniem danych w Kotlinie. Poznasz lambdy, przydatne operacje na kolekcjach, proste generyki, funkcje rozszerzające i wybrane funkcje pomagające porządkować kod. Do usłyszenia.

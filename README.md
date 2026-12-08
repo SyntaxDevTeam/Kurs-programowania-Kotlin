@@ -39,7 +39,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 2 (10) — enkapsulacja, interfejsy i pojedyncze instancje](lekcje/10_ENKAPSULACJA_INTERFEJSY_I_POJEDYNCZE_INSTANCJE.md) — widoczność, gettery/settery, `field`, `private set`, `interface`, `object`, `companion object`, **8 ćwiczeń**, mini-test i wypożyczalnia książek. [Wersja lektorska (TXT)](lektor/Lekcja_10_Tekst_dla_lektora.txt).
 
-**Poziom II — Programowanie obiektowe: 2/5 lekcji.**
+- [Lekcja 3 (11) — dziedziczenie, kompozycja i modelowanie stanów](lekcje/11_DZIEDZICZENIE_KOMPOZYCJA_I_MODELOWANIE_STANOW.md) — `open`, `override`, `super`, klasy abstrakcyjne, kompozycja, `enum class`, `sealed class`, **8 ćwiczeń**, mini-test i obsługa przesyłek. [Wersja lektorska (TXT)](lektor/Lekcja_11_Tekst_dla_lektora.txt).
+
+**Poziom II — Programowanie obiektowe: 3/5 lekcji.**
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 
