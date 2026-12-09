@@ -41,7 +41,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 3 (11) — dziedziczenie, kompozycja i modelowanie stanów](lekcje/11_DZIEDZICZENIE_KOMPOZYCJA_I_MODELOWANIE_STANOW.md) — `open`, `override`, `super`, klasy abstrakcyjne, kompozycja, `enum class`, `sealed class`, **8 ćwiczeń**, mini-test i obsługa przesyłek. [Wersja lektorska (TXT)](lektor/Lekcja_11_Tekst_dla_lektora.txt).
 
-**Poziom II — Programowanie obiektowe: 3/5 lekcji.**
+- [Lekcja 4 (12) — przetwarzanie danych w Kotlinie](lekcje/12_PRZETWARZANIE_DANYCH_W_KOTLINIE.md) — lambdy, funkcje wyższego rzędu, `filter`, `map`, `find`, generyki, funkcje rozszerzające, `let`, `run`, `apply`, `also`, `with`, **8 ćwiczeń**, mini-test i raport katalogu produktów. [Wersja lektorska (TXT)](lektor/Lekcja_12_Tekst_dla_lektora.txt).
+
+**Poziom II — Programowanie obiektowe: 4/5 lekcji.**
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 

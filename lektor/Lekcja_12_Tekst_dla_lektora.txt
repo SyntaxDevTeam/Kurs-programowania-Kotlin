@@ -1,0 +1,106 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom drugi. Programowanie obiektowe. Lekcja czwarta, czyli dwunasta lekcja całego kursu. Przetwarzanie danych w Kotlinie.
+
+Witaj ponownie. W poprzednich lekcjach nauczyliśmy się tworzyć własne klasy, kontrolować ich stan i łączyć obiekty w większe programy. Dzisiaj zajmiemy się tym, co możemy zrobić z informacjami, które już potrafimy przechowywać. Poznamy kilka narzędzi, dzięki którym kod odpowiedzialny za przetwarzanie danych stanie się krótszy i bardziej czytelny.
+
+Przypomnij sobie lekcję o kolekcjach. Mieliśmy listę wyników: cztery, dziewięć, dwa, osiem i sześć punktów. Chcemy otrzymać osobną listę zawierającą wyniki wynoszące co najmniej sześć. Możemy przygotować pustą, modyfikowalną listę, przejść przez wszystkie wyniki w pętli i za każdym razem sprawdzić warunek. Jeśli wynik spełnia warunek, dodajemy go do nowej listy. Otrzymamy dziewięć, osiem i sześć.
+
+To poprawne rozwiązanie. Kotlin pozwala jednak opisać taką czynność w znacznie krótszy sposób. Nie oznacza to, że zwykłe pętle przestaną być potrzebne. Nauczymy się po prostu dobierać narzędzia do sytuacji.
+
+Zacznijmy od lambdy. Dotychczas definiowaliśmy funkcje za pomocą słowa fun i wywoływaliśmy je po nazwie. Lambda to wyrażenie opisujące funkcję, której nie musimy nadawać osobnej nazwy. Możemy zapisać je w zmiennej albo przekazać innej funkcji jako argument.
+
+Wyobraź sobie funkcję podwajającą liczbę. W naszej lekcji zapisujemy lambdę pod nazwą podwoj. Jej typ informuje, że przyjmuje jedną liczbę całkowitą i zwraca liczbę całkowitą. Sama lambda znajduje się w nawiasach klamrowych. Przed strzałką zapisujemy nazwę parametru, a za strzałką czynność, którą chcemy wykonać. Ostatnie wyrażenie stanowi wynik lambdy. W tym przypadku mnożymy przekazaną liczbę przez dwa.
+
+Jeżeli wywołamy tę funkcję dla czwórki, otrzymamy osiem. Dla siódemki otrzymamy czternaście. Samo zapisanie lambdy nie powoduje jeszcze wykonania jej instrukcji. Potrzebne jest wywołanie.
+
+Lambda może także przyjmować więcej niż jeden parametr. W kolejnym przykładzie przekazujemy dwie liczby całkowite, cztery i sześć, i dodajemy je do siebie. Otrzymujemy dziesięć. Kotlin potrafi sam rozpoznać typ tej funkcji na podstawie typów parametrów i wyniku.
+
+Pamiętasz jeszcze typ Unit z lekcji szóstej? Lambdy również mogą wykonywać czynności bez przekazywania użytecznego wyniku. W naszej lekcji tworzymy lambdę, która przyjmuje tekst i wyświetla powitanie. Wywołujemy ją dla Oli i Mai. Otrzymujemy dwa komunikaty w konsoli, ale nie otrzymujemy dwóch tekstów jako wyników funkcji. Wynikiem każdej z tych operacji jest Unit. To nie jest null.
+
+Teraz zrobimy coś, co może początkowo wydawać się nietypowe. Zamiast przekazywać funkcji wyłącznie liczby, przekażemy jej również informację o tym, jaką operację wykonać. Tworzymy funkcję oblicz, która przyjmuje dwie liczby oraz działanie. Działanie jest kolejną funkcją. Gdy przekażemy dodawanie czwórki i szóstki, otrzymamy dziesięć. Gdy przekażemy mnożenie tych samych liczb, otrzymamy dwadzieścia cztery.
+
+Funkcję przyjmującą inną funkcję jako argument lub zwracającą funkcję nazywamy funkcją wyższego rzędu. Warto zapamiętać sens tego określenia: możemy przekazać nie tylko dane, ale także sposób ich przetworzenia.
+
+Kotlin ułatwia zapis takich wywołań. Jeśli lambda jest ostatnim argumentem funkcji, można zapisać ją za nawiasem okrągłym. Jeżeli jest jedynym argumentem, nawiasy okrągłe można pominąć. Zobaczysz ten sposób zapisu w wielu przykładach tej lekcji.
+
+Gdy Kotlin zna typ lambdy przyjmującej jeden parametr, możemy skorzystać z krótkiej nazwy it, zamiast wymyślać własną nazwę. W przykładzie przeliczamy liczbę pięć, mnożąc ją przez trzy. Bez względu na to, czy nazwiemy parametr liczba, czy skorzystamy z it, wynik wynosi piętnaście. It oznacza konkretny parametr tej lambdy. Nie jest zmienną dostępną wszędzie w programie. Gdy kilka lambd jest zagnieżdżonych, własne nazwy często pomagają uniknąć pomyłek.
+
+Przejdźmy do funkcji filter, czyli filtrowania. Wróćmy do listy punktów: cztery, dziewięć, dwa, osiem i sześć. Przekazujemy funkcji filter lambdę, która sprawdza, czy dana liczba jest większa lub równa sześć. Dla każdego elementu Kotlin otrzymuje odpowiedź true albo false. Jeżeli odpowiedź to true, element trafia do listy wynikowej. Jeżeli false, zostaje pominięty.
+
+Otrzymujemy dziewięć, osiem i sześć. Dokładnie ten sam wynik co wcześniej, kiedy używaliśmy zwykłej pętli. Oryginalna lista pozostaje bez zmian. Musimy skorzystać z wyniku filtrowania, jeżeli chcemy dalej pracować tylko z wybranymi elementami.
+
+Filter działa również z własnymi obiektami. W przykładzie z książkami mamy Tajemniczy ogród, Małego Księcia oraz Hobbita. Pierwszą i trzecią książkę oznaczyliśmy jako przeczytane. Lambda sprawdza właściwość przeczytana każdego obiektu. Nie musimy porównywać jej dodatkowo z true, ponieważ sama jest wartością logiczną. Wynik zawiera dwa obiekty odpowiadające Tajemniczemu ogrodowi i Hobbitowi. Następnie wypisujemy ich tytuły. Sam filtr zachował całe książki, a nie tylko ich nazwy.
+
+Kolejna funkcja nazywa się map. Jej zadaniem jest przekształcenie każdego elementu. Dla listy dwóch, czterech i sześciu przekazujemy lambdę mnożącą każdy element przez dwa. Otrzymujemy nową listę: cztery, osiem i dwanaście. Oryginalna nadal zawiera dwa, cztery i sześć.
+
+Map może również zmieniać typ danych w liście wynikowej. Wyobraź sobie trzy produkty: chleb za pięć złotych, mleko za cztery i jabłka za sześć. Z listy obiektów możemy otrzymać listę samych nazw albo listę samych cen. W pierwszym przypadku otrzymujemy teksty Chleb, Mleko i Jabłka. W drugim liczby pięć, cztery i sześć. Nie przepisujemy ręcznie wszystkich elementów. Wystarczy powiedzieć funkcji, którą właściwość każdego obiektu chcemy wykorzystać.
+
+Nie myl funkcji map z kolekcją o nazwie Map, którą poznaliśmy wcześniej. Kolekcja Map przechowuje klucze i wartości. Funkcja map przekształca elementy. Podobna nazwa, ale inne zadanie.
+
+A co wtedy, gdy zamiast całej listy interesuje nas jeden element? Do tego służy find, czyli wyszukiwanie. W naszej liście punktów pierwszym wynikiem większym lub równym sześć jest dziewięć. Find zwraca właśnie tę liczbę. Nie zwraca ośmiu i sześciu, bo zakończył wyszukiwanie na pierwszym dopasowaniu. Kiedy natomiast szukamy wyniku większego niż dziesięć, otrzymujemy null. Nie otrzymujemy indeksu ani pustej listy.
+
+W przykładzie z produktami szukamy mleka i herbaty. W tej konkretnej liście znajdują się tylko chleb i mleko. Dla mleka otrzymujemy obiekt, z którego możemy odczytać cenę równą cztery. Herbaty nie znajdziemy. Bezpieczne wywołanie i operator Elvisa, poznane w lekcji ósmej, pozwolą nam wtedy wyświetlić komunikat „Nie znaleziono produktu”.
+
+Teraz połączymy kilka operacji. Z listy punktów najpierw wybieramy wartości co najmniej sześć, a następnie podwajamy wybrane liczby. Najpierw otrzymujemy dziewięć, osiem i sześć, a później osiemnaście, szesnaście i dwanaście. Właśnie na tym polega łączenie funkcji. Wynik jednej operacji staje się danymi wejściowymi następnej.
+
+Kolejność ma znaczenie. Gdybyśmy najpierw podwoili wszystkie liczby, a dopiero później wybrali wartości co najmniej sześć, na liście znalazłaby się również ósemka powstała z czwórki. Wynik byłby inny. Jeśli masz wątpliwości, rozbij operacje na osobne instrukcje i sprawdź każdy etap.
+
+Kotlin ma również kilka wygodnych funkcji pomocniczych. Count pozwala policzyć elementy spełniające warunek. W naszej liście pięciu wyników trzy wartości wynoszą co najmniej sześć. Any odpowiada na pytanie, czy przynajmniej jeden element spełnia warunek. Czy istnieje wynik większy od ośmiu? Tak. All sprawdza, czy wszystkie elementy spełniają warunek. Czy wszystkie wyniki wynoszą co najmniej sześć? Nie. Suma pięciu wyników wynosi dwadzieścia dziewięć. Możemy też otrzymać nową listę uporządkowaną malejąco: dziewięć, osiem, sześć, cztery i dwa.
+
+Warto wiedzieć, że dla pustej listy any zwraca false, a all zwraca true. Nie ma bowiem żadnego elementu, który mógłby naruszyć warunek sprawdzany przez all. Jeśli potrzebujesz potwierdzenia, że lista zawiera co najmniej jeden element, sprawdź również, czy nie jest pusta.
+
+Funkcja forEach wykonuje czynność dla każdego elementu. W przykładzie wyświetlamy powitanie Oli i Mai. Nie potrzebujemy listy wynikowej, tylko dwóch komunikatów. Nie używaj map wyłącznie po to, żeby wypisać wartości. Jeżeli lambda przekazana do map kończy się wywołaniem println, wynikiem może być lista wartości Unit zamiast obliczonych liczb. Do wypisywania użyj forEach albo zwykłej pętli for.
+
+Jeszcze jedno ważne zastrzeżenie. Nowa lista nie musi zawierać nowych egzemplarzy obiektów. Filter wybiera istniejące obiekty, a nie tworzy ich głębokich kopii. Jeżeli później zmienisz właściwość modyfikowalnego obiektu, zmiana może być widoczna także w pierwotnej kolekcji. Przypomnij sobie lekcję o dwóch nazwach wskazujących ten sam obiekt.
+
+Przejdźmy do generyków. Brzmią skomplikowanie, ale znasz już ich praktyczne zastosowanie. Lista tekstów ma typ List z nazwą String w nawiasach ostrych. Lista liczb całkowitych ma typ List z nazwą Int w nawiasach ostrych. Konstrukcja listy jest podobna, choć rodzaj przechowywanych danych się różni.
+
+Generyki pozwalają nam tworzyć wspólny kod dla różnych typów, bez rezygnowania z kontroli typów. W naszej lekcji tworzymy funkcję pierwszyLubBrak. Zamiast ograniczać ją do listy tekstów lub listy liczb, deklarujemy parametr typu o nazwie T. Funkcja otrzymuje listę elementów typu T i zwraca element tego samego typu lub null, jeśli lista jest pusta.
+
+Dla listy zawierającej Olę i Maję otrzymujemy Olę. Dla listy liczb dziesięć i dwadzieścia otrzymujemy dziesięć. Dla pustej listy tekstów otrzymujemy null. W ostatnim przypadku podajemy typ jawnie, bo pusta lista nie dostarcza elementów, na podstawie których można go rozpoznać. W Kotlinie istnieje gotowa funkcja firstOrNull realizująca takie zadanie. Nasza własna wersja pomaga zrozumieć zasadę generyków.
+
+Możemy również utworzyć generyczną klasę. W przykładzie nazywa się Pudelko i przechowuje jedną wartość typu T. W pudełku tekstowym zapisujemy słowo Książka. Możemy wyświetlić je wielkimi literami. W pudełku liczbowym zapisujemy dwadzieścia pięć i dodajemy pięć, otrzymując trzydzieści. Kotlin zna typ zawartości każdego z tych pudełek.
+
+Pamiętaj jednak, że wewnątrz ogólnej klasy nie można zakładać, że T jest liczbą. Może to być również tekst. Generyki pomagają zachować poprawność typów, nie pozwalają wykonywać dowolnych operacji na dowolnej wartości.
+
+Kolejne zagadnienie to funkcje rozszerzające. Załóżmy, że często musimy sprawdzać, czy podana nazwa ma co najmniej trzy znaki po usunięciu zbędnych spacji. Możemy napisać zwykłą funkcję, której przekażemy tekst. Kotlin pozwala także stworzyć funkcję rozszerzającą typ String. Przed nazwą funkcji podajemy typ odbiorcy i kropkę. Wewnątrz funkcji słowo this oznacza tekst, na którym ją wywołaliśmy.
+
+Dla imienia Ola otoczonego spacjami otrzymujemy true, ponieważ po usunięciu spacji pozostają trzy znaki. Dla pojedynczej litery A otoczonej spacjami otrzymamy false. Z zewnątrz wywołanie przypomina zwykłą metodę tekstu. Nie zmieniliśmy jednak definicji klasy String. Jest to osobna funkcja, zapisana w wygodnej postaci.
+
+Rozszerzać możemy także własne typy. W przykładzie tworzymy funkcję opis dla klasy Produkt. Dla zeszytu kosztującego osiem złotych otrzymamy tekst „Zeszyt: 8 zł”. Rozszerzenie świetnie nadaje się do dodatkowego formatowania lub obliczeń. Nie uzyskuje automatycznie dostępu do prywatnych właściwości klasy i nie zastępuje metod przez override. Jeżeli klasa sama musi kontrolować swój stan, nadal stosujemy enkapsulację poznaną w poprzednich lekcjach.
+
+Na koniec części teoretycznej poznamy pięć funkcji zakresu, zwanych scope functions. Są to let, run, apply, also i with. Każda pomaga wykonać grupę instrukcji związanych z obiektem. Różnią się przede wszystkim tym, jak odnosimy się do obiektu wewnątrz lambdy i co otrzymujemy jako wynik.
+
+Zacznijmy od let. Udostępnia obiekt jako parametr lambdy, domyślnie nazwany it. Zwraca wynik tej lambdy. W przykładzie z imieniem Ola wykorzystujemy let do przygotowania powitania „Witaj, Ola!”. Łączymy let z bezpiecznym wywołaniem. Jeśli imię jest nullem, blok nie zostanie wykonany, a operator Elvisa wybierze powitanie „Witaj, Gość!”. To znak zapytania i kropka zapewniają pominięcie wywołania, a nie samo let.
+
+Run wywołane na obiekcie działa nieco inaczej. Obiekt jest dostępny przez this, więc możemy odwoływać się bezpośrednio do jego właściwości. W przykładzie mamy prostokąt o szerokości cztery i wysokości trzy. W bloku run mnożymy te właściwości i otrzymujemy pole równe dwanaście. Wynikiem jest liczba, a nie prostokąt.
+
+Apply także udostępnia obiekt przez this, ale zwraca ten sam obiekt. W przykładzie tworzymy ustawienia, których domyślny język to polski, a powiadomienia są włączone. W bloku apply zmieniamy język na angielski i wyłączamy powiadomienia. Otrzymujemy skonfigurowany obiekt. Nie tworzymy jego kopii. Apply nie omija też zasad widoczności ani prywatnych setterów.
+
+Also udostępnia obiekt jako parametr, najczęściej przez it, ale podobnie jak apply zwraca ten sam obiekt. W przykładzie tworzymy modyfikowalną listę z liczbami dwa i cztery. Wewnątrz also wypisujemy jej aktualną zawartość, a potem dodajemy sześć. Ostatecznie otrzymujemy listę dwóch, czterech i sześciu. Wynik metody add, czyli wartość logiczna, nie staje się wynikiem also. Często wykorzystujemy also do dodatkowych czynności, takich jak wypisywanie informacji diagnostycznych.
+
+Ostatnia funkcja to with. Przekazujemy do niej obiekt jako argument, zamiast wywoływać ją po kropce. Wewnątrz bloku obiekt jest dostępny przez this. Funkcja zwraca wynik ostatniego wyrażenia. W przykładzie z książką Hobbit odczytujemy tytuł i autora, otrzymując gotowy opis: Hobbit — J.R.R. Tolkien.
+
+Jeśli trudno Ci zapamiętać wszystkie różnice, skup się na dwóch pytaniach. Czy wewnątrz bloku odnoszę się do obiektu przez it, czy przez this? Czy chcę otrzymać wynik obliczenia, czy ten sam obiekt? Let i also używają parametru. Run, apply i with udostępniają odbiorcę przez this. Apply i also zwracają obiekt. Let, run i with zwracają wynik lambdy. Nie musisz używać wszystkich pięciu konstrukcji w każdym programie.
+
+Czas na mini-projekt. Przygotujemy raport katalogu produktów. Wykorzystamy klasę danych i typ wyliczeniowy z wcześniejszych lekcji. Każdy produkt ma nazwę, cenę jednej sztuki w pełnych złotych, liczbę sztuk oraz kategorię. Nasze dane są ustalone w programie. Nie tworzymy jeszcze prawdziwego sklepu ani systemu płatności.
+
+W katalogu znajdują się cztery produkty. Zeszyt kosztuje osiem złotych i mamy trzy sztuki. Długopis kosztuje cztery złote i mamy pięć sztuk. Oba należą do kategorii papierniczej. Herbata kosztuje dwanaście złotych, ale nie mamy jej na stanie. Sok kosztuje sześć złotych i mamy dwie sztuki. Herbata i sok należą do kategorii spożywczej.
+
+Najpierw tworzymy funkcję rozszerzającą opis produktu, żeby nie powtarzać szablonu tekstu. Następnie filtrujemy katalog, wybierając tylko dostępne produkty papiernicze. Otrzymujemy zeszyt i długopis. Map przekształca oba obiekty w opisy, a forEach wypisuje te opisy w konsoli.
+
+W drugiej części raportu wybieramy wszystkie dostępne produkty, niezależnie od kategorii. Są trzy różne produkty: zeszyt, długopis i sok. To liczba rodzajów dostępnych produktów, a nie wszystkich sztuk. Wartość zapasu obliczamy mnożąc cenę jednej sztuki przez ich liczbę. Zeszyty są warte dwadzieścia cztery złote, długopisy dwadzieścia złotych, a sok dwanaście złotych. Suma wynosi pięćdziesiąt sześć złotych. Przed mnożeniem zamieniamy cenę na Long, aby uzyskać większy zakres liczb całkowitych.
+
+Na koniec wyszukujemy trzy produkty. Pierwszy to sok. Find znajduje obiekt, a bezpieczne let pozwala przygotować opis zawierający cenę sześć złotych i dwie dostępne sztuki. Drugi produkt to herbata. Znajduje się w katalogu, ale nie ma jej na stanie, dlatego wyświetlamy informację, że jest niedostępna. Trzeci produkt to kawa. Takiego wpisu nie ma w katalogu. Find zwraca null, więc operator Elvisa pozwala wyświetlić informację, że kawy nie znaleziono.
+
+Zauważ różnicę między produktem, którego nie ma w magazynie, a produktem, którego w ogóle nie ma w katalogu. Podobne rozróżnienie poznaliśmy podczas pracy z nullem. Nie każda wartość równa zero oznacza brak obiektu.
+
+W wersji pisemnej znajdziesz również prostą modyfikację projektu. Jeśli zmienisz liczbę sztuk soku z dwóch na cztery, wartość zapasu wzrośnie do sześćdziesięciu ośmiu złotych. Liczba dostępnych produktów pozostanie równa trzy, a lista artykułów papierniczych się nie zmieni.
+
+Przed zakończeniem przypomnijmy najważniejsze pułapki. Filter potrzebuje warunku zwracającego Boolean. Map potrzebuje wyrażenia zwracającego wartość, którą chcemy przechować. Find może nie znaleźć niczego. Generyczny parametr typu nie gwarantuje, że dane są liczbą. Funkcja rozszerzająca nie omija enkapsulacji, a apply nie zwraca wyniku obliczenia wykonywanego wewnątrz bloku.
+
+Jeżeli operacja nie działa tak, jak oczekujesz, podziel ją na mniejsze części. Obejrzyj dane po filtrowaniu, a dopiero potem po przekształceniu. Skorzystaj z debugowania, którego nauczyliśmy się na pierwszym poziomie. Nie skracaj programu za wszelką cenę. Czytelny kod jest ważniejszy od małej liczby linijek.
+
+Po wysłuchaniu lekcji uruchom przykłady i wykonaj zadania z materiału pisemnego. Zadaniem zaliczeniowym jest raport wyników kursu. Będziesz filtrować uczestników, przygotowywać ich opisy, obliczać liczbę zaliczeń i sumę punktów oraz wyszukiwać osoby po imieniu. Spróbuj wykonać zadanie samodzielnie przed zajrzeniem do rozwiązań.
+
+To koniec lekcji czwartej drugiego poziomu. W następnym spotkaniu połączymy całą dotychczasową wiedzę w projekcie obiektowym. Stworzymy konsolowy system graczy, podzielimy go na współpracujące klasy oraz nauczymy się zapisywać dane i odczytywać je przy następnym uruchomieniu programu. Do usłyszenia.

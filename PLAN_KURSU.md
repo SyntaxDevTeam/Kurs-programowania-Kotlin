@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–11 (cały Poziom I i trzy pierwsze lekcje Poziomu II); pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–12 (cały Poziom I i cztery pierwsze lekcje Poziomu II); pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -48,7 +48,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 09. **Klasy, obiekty i modele danych.** Właściwości, metody, konstruktory, `data class`. *Dokument dostępny. Poziom II — lekcja 1 (9).*
 10. **Enkapsulacja, interfejsy i pojedyncze instancje.** Widoczność, gettery/settery, `interface`, `object`, `companion object`. *Dokument dostępny. Poziom II — lekcja 2 (10).*
 11. **Dziedziczenie, kompozycja i modelowanie stanów.** `open`, `override`, `super`, `enum class`, wprowadzenie do `sealed`. *Dokument dostępny. Poziom II — lekcja 3 (11).*
-12. **Przetwarzanie danych w Kotlinie.** Lambdy, `map`, `filter`, `find`, proste generyki, funkcje rozszerzające, wybrane scope functions.
+12. **Przetwarzanie danych w Kotlinie.** Lambdy, `map`, `filter`, `find`, proste generyki, funkcje rozszerzające, wybrane scope functions. *Dokument dostępny. Poziom II — lekcja 4 (12).*
 13. **Projekt obiektowy.** Konsolowy system graczy z zapisem/odczytem danych, rozdzielonymi klasami i prostą walidacją.
 
 ## Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin (lekcje 14–16)
@@ -136,4 +136,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–11. **Poziom I — Fundamenty Kotlina jest kompletny; Poziom II — Programowanie obiektowe: 3/5 lekcji. Lekcje 12–36 będą opracowywane pojedynczo**, zgodnie z programem.
+**Stan realizacji:** przygotowane: plan, lekcje 1–12. **Poziom I — Fundamenty Kotlina jest kompletny; Poziom II — Programowanie obiektowe: 4/5 lekcji. Lekcje 13–36 będą opracowywane pojedynczo**, zgodnie z programem.
