@@ -43,7 +43,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 4 (12) — przetwarzanie danych w Kotlinie](lekcje/12_PRZETWARZANIE_DANYCH_W_KOTLINIE.md) — lambdy, funkcje wyższego rzędu, `filter`, `map`, `find`, generyki, funkcje rozszerzające, `let`, `run`, `apply`, `also`, `with`, **8 ćwiczeń**, mini-test i raport katalogu produktów. [Wersja lektorska (TXT)](lektor/Lekcja_12_Tekst_dla_lektora.txt).
 
-**Poziom II — Programowanie obiektowe: 4/5 lekcji.**
+- [Lekcja 5 (13) — projekt obiektowy: konsolowy system graczy z zapisem danych](lekcje/13_PROJEKT_OBIEKTOWY_REJESTR_GRACZY.md) — model danych, walidacja, interfejs magazynu, zapis i odczyt, testy, refaktoryzacja, **8 ćwiczeń**, mini-test i zadanie zaliczeniowe. [Wersja lektorska (TXT)](lektor/Lekcja_13_Tekst_dla_lektora.txt) · [Kompletny kod projektu (Main.kt)](projekty/13_rejestr_graczy/Main.kt).
+
+**Poziom II — Programowanie obiektowe: ukończony (5/5 lekcji).**
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 
