@@ -1,0 +1,114 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom trzeci. Lekcja pierwsza, czyli czternasta lekcja całego kursu. Silniki Minecraft i ich API.
+
+Witaj ponownie. Za nami dwa poziomy nauki programowania. Potrafisz już tworzyć własne klasy, korzystać z funkcji i kolekcji oraz przygotować aplikację konsolową z zapisem danych. Od dzisiaj będziemy przygotowywać się do tworzenia pluginów Minecraft Java Edition.
+
+Wyobraź sobie, że chcesz przywitać gracza, gdy dołączy do prawdziwego serwera Minecraft. Twój kod musi dowiedzieć się, że gracz właśnie wszedł, poznać jego nick i wysłać mu wiadomość. Nie musimy jednak samodzielnie tworzyć całej gry. Potrzebujemy sposobu współpracy z działającym serwerem.
+
+Dzisiaj nie będziemy jeszcze pisać pluginu. Najpierw poznamy dostępne platformy oraz zrozumiemy, czym różnią się od siebie.
+
+Zacznijmy od klienta gry i serwera. Klient to program uruchomiony na komputerze gracza. Wyświetla świat, obsługuje klawiaturę i mysz, odtwarza dźwięki oraz komunikuje się z serwerem. Serwer natomiast przetwarza działania graczy, przechowuje stan świata i informacje o rozgrywce. Kilku graczy może korzystać z różnych klientów, łącząc się z tym samym serwerem.
+
+Nawet w trybie jednoosobowym Minecraft Java Edition korzysta z wewnętrznego serwera. My będziemy pracować z osobnym serwerem testowym.
+
+Oprogramowanie odpowiedzialne za wykonywanie zadań serwera często nazywamy silnikiem serwerowym. W społeczności Minecrafta spotkasz pod tym określeniem między innymi Spigot i Paper. Silnik nie jest językiem programowania ani samym API.
+
+Czym zatem jest API? Skrót pochodzi od angielskich słów Application Programming Interface. Po polsku oznacza interfejs programistyczny aplikacji.
+
+Pamiętasz interfejsy z drugiej lekcji poprzedniego poziomu? Określaliśmy w nich, jakie operacje musi udostępnić klasa. API jest szerszym pojęciem. Może obejmować wiele klas, interfejsów, metod, zdarzeń oraz zasad korzystania z nich.
+
+Załóżmy, że chcemy wysłać wiadomość do gracza. Nie musimy samodzielnie zajmować się komunikacją sieciową między serwerem a klientem. Możemy wywołać metodę udostępnioną przez API. Serwer zajmie się wykonaniem odpowiedniej operacji. API nie jest osobnym programem, który trzeba uruchomić obok serwera. To sposób, w jaki nasz kod może współpracować z jego funkcjami.
+
+Możemy również reagować na zdarzenia. Gdy gracz wejdzie na serwer, serwer powiadomi odpowiednio zarejestrowany kod pluginu. Nie musimy bez przerwy sprawdzać listy graczy w pętli.
+
+Przejdźmy do rodzajów rozszerzeń Minecrafta. Plugin i mod nie są tym samym.
+
+Plugin jest rozszerzeniem uruchamianym przez platformę obsługującą odpowiedni system pluginów. Typowy plugin Spigot pozwala dodawać komendy, systemy kar, działki lub własne reguły rozgrywki. Zwykle dostarczamy go jako plik JAR i umieszczamy w katalogu plugins na serwerze. Wiele takich pluginów działa ze zwykłym klientem Minecraft.
+
+Nie oznacza to jednak, że plugin może dowolnie zmieniać możliwości klienta. Gdy chcemy dodać całkowicie nowy ekran lub mechanizm działający po stronie gracza, może być potrzebny mod.
+
+Mod korzysta z mechanizmów modyfikowania gry, takich jak Fabric, Forge albo NeoForge. Może działać po stronie klienta, po stronie serwera lub po obu stronach. Jeśli mod wprowadza całkowicie nową maszynę, jej blok i ekran, gracze mogą potrzebować zgodnego moda również na własnych komputerach.
+
+Istnieją także datapacki. Wykorzystują mechanizmy dostępne bezpośrednio w grze. Mogą zmieniać receptury, tabele łupów oraz wykonywać funkcje z komendami. Nie są klasycznymi pluginami Kotlin.
+
+Resource pack, czyli paczka zasobów, zmienia między innymi tekstury, modele i dźwięki. Sama nie wykonuje logiki pluginu. Możemy jednak połączyć plugin z paczką zasobów, aby uzyskać wybrany efekt wizualny.
+
+W naszym kursie skupiamy się na pluginach.
+
+Pierwsza platforma to Vanilla. Oznacza podstawową wersję Minecrafta. Oficjalny serwer Java Edition można pobrać ze strony Minecraft. Vanilla obsługuje między innymi rozgrywkę wieloosobową, komendy i datapacki, ale nie posiada systemu pluginów Bukkit lub Spigot.
+
+Jeżeli utworzysz katalog plugins na serwerze Vanilla i włożysz do niego plugin Spigot, serwer nie zacznie go obsługiwać. Brakuje mechanizmu, który potrafiłby taki plugin załadować, i API, którego potrzebuje jego kod.
+
+Następnie poznajmy Bukkit i CraftBukkit. Bukkit to historyczny projekt stanowiący ważny fundament ekosystemu pluginów. Nazwa Bukkit jest nadal obecna w wielu klasach i metodach współczesnego API. CraftBukkit to implementacja serwera łącząca to API z kodem Minecrafta.
+
+W przyszłych pluginach zobaczysz nazwy pakietów zaczynające się od org.bukkit. Spotkamy między innymi typ reprezentujący gracza, typ reprezentujący świat oraz klasę JavaPlugin. Nie musisz zapamiętywać ich dzisiaj. Wystarczy wiedzieć, dlaczego nazwa Bukkit pojawia się w kodzie pluginu Spigot lub Paper.
+
+Spigot wyrósł z ekosystemu Bukkit i CraftBukkit. Udostępnia wspólne mechanizmy pluginów, dodatkowe możliwości oraz ustawienia związane z pracą serwera.
+
+Spigot API będzie naszą pierwszą zależnością programistyczną. Pozwoli nam tworzyć komendy, reagować na zdarzenia, obsługiwać ekwipunki i teleportować graczy. W kolejnej lekcji dobierzemy odpowiednią wersję API. Później przygotujemy serwer testowy, korzystając z oficjalnych narzędzi projektu Spigot.
+
+Kolejny projekt to Paper. Wywodzi się ze Spigot, ale rozwija własne rozwiązania dotyczące wydajności, konfiguracji i API. Paper obsługuje wiele pluginów korzystających ze wspólnych mechanizmów Bukkit i Spigot, a także udostępnia dodatkowe możliwości.
+
+Jeżeli potrzebujemy zwykłej komendy teleportującej gracza, często wystarczy Spigot API. Jeśli jednak chcemy skorzystać z funkcji dostępnej wyłącznie w Paper, musimy wybrać odpowiednie API i świadomie określić zgodność naszego pluginu.
+
+Paper oferuje między innymi dodatkowe zdarzenia oraz integrację z nowoczesnym systemem komunikatów Adventure. W późniejszych lekcjach poznamy te możliwości.
+
+Purpur bazuje na Paper. Jego ważną cechą jest rozszerzona konfiguracja rozgrywki. Administrator może zmieniać dodatkowe zachowania gry, niekoniecznie tworząc osobny plugin. Purpur ma także własne rozszerzenia API. Plugin używający funkcji dostępnej tylko w Purpur nie musi działać na zwykłym Paper.
+
+Folia również wywodzi się z Paper, ale jej główna różnica dotyczy sposobu wykonywania zadań.
+
+W tradycyjnym modelu Spigot i Paper wiele operacji związanych ze światem wykonuje się na głównym wątku. Wątek możesz na razie rozumieć jako strumień wykonywania instrukcji. Te serwery wykonują również wybrane zadania na innych wątkach.
+
+Folia pozwala wykonywać pracę w niezależnych regionach świata równolegle. Regiony nie są stałą siatką, lecz zmieniają się zależnie od pracy serwera. Taki model może być przydatny w odpowiednich warunkach, ale wymaga przestrzegania dodatkowych zasad.
+
+Wyobraź sobie plugin teleportujący gracza. Nie może zakładać, że dowolny wątek ma prawo zmienić dowolny element świata. Kod musi wykonać operację we właściwym kontekście. Samo oznaczenie pluginu jako zgodnego z Folia nie sprawia, że jego kod staje się bezpieczny.
+
+Nie musisz jeszcze znać schedulerów ani współbieżności. Wrócimy do tego w lekcji dwudziestej dziewiątej.
+
+W materiale pisemnym znajdziesz schemat powiązań projektów. Bukkit i CraftBukkit stanowią historyczny fundament, z którego wyrósł Spigot. Z ekosystemu Spigot rozwinął się Paper, a z Paper między innymi Purpur i Folia. To uproszczony obraz historii i kierunków rozwoju. Nie jest gwarancją zgodności wszystkich wydań ani możliwości bezpośredniego przenoszenia danych serwera.
+
+Przyjrzyjmy się teraz platformom modów. Fabric udostępnia loader modów. Istnieje również osobna biblioteka Fabric API, z której korzysta wiele modów. Loader i API nie są tym samym.
+
+Forge stanowi ekosystem narzędzi do tworzenia i uruchamiania modów. NeoForge wywodzi się z Forge, lecz jest odrębnym projektem. Nie zakładaj, że mod przygotowany dla jednego loadera zadziała na drugim.
+
+Jeżeli chcesz dodać całkowicie nową maszynę z własnym ekranem klienta, mod może być odpowiedniejszym rozwiązaniem. Jeżeli potrzebujesz komendy do ustawienia domu na serwerze, często wystarczy plugin. Nie wkładamy standardowego pluginu Spigot do katalogu mods i nie oczekujemy, że zostanie automatycznie załadowany.
+
+Pozostały jeszcze Velocity i BungeeCord. Są to programy określane jako proxy.
+
+Wyobraź sobie sieć trzech serwerów: lobby, Survival i Creative. Gracz może połączyć się z jednym adresem, a proxy pośredniczy w jego połączeniu z wybranym serwerem gry. Może również umożliwiać przechodzenie między serwerami.
+
+Proxy ma własne API i własne pluginy. Taki plugin może zajmować się na przykład połączeniami lub przechodzeniem między serwerami. Nie zarządza jednak światem Survival tak jak plugin Spigot. Jeśli chcemy zmienić blok w świecie, odpowiedni kod powinien działać na serwerze tego świata.
+
+Nie potrzebujemy proxy do naszego pierwszego pluginu. Będziemy korzystać z jednego serwera testowego.
+
+Zajmijmy się teraz kompatybilnością. To ważne słowo dla każdego programisty pluginów.
+
+Wyobraź sobie plugin o nazwie Powitanie, napisany wyłącznie z wykorzystaniem Spigot API. Może działać również na Paper i Purpur, pod warunkiem zgodności użytych metod, wersji i zależności. Nie możemy jednak obiecać zgodności bez testów.
+
+Jeśli wykorzystamy funkcję dostępną wyłącznie w Paper API, zwykły Spigot może jej nie posiadać. Zmiana nazwy pliku JAR niczego tutaj nie naprawi. W przypadku Folia musimy dodatkowo uwzględnić jej zasady wykonywania zadań.
+
+Przed rozpoczęciem projektu ustalamy platformę i API, wersję Minecrafta, wymagania JVM, potrzebne biblioteki oraz sposób ładowania i wykonywania pluginu.
+
+Przykładowo plugin skompilowany dla JVM w wersji dwadzieścia pięć nie uruchomi się na JVM w wersji dwadzieścia jeden. Możemy posiadać nowsze JDK na komputerze i odpowiednio ustawić docelową wersję kodu, o ile pozwalają na to pozostałe zależności.
+
+W momencie przygotowania tej lekcji dokumentacja Paper wskazuje Java dwadzieścia pięć dla wydań od dwadzieścia sześć kropka jeden w opisanym zakresie. Nie oznacza to identycznych wymagań dla wszystkich innych projektów. Konkretne wersje Spigot, Kotlina, Gradle i JDK sprawdzimy podczas tworzenia projektu.
+
+Warto jeszcze rozpoznać dwie nazwy plików. Plugin kropka YML to plik metadanych typowego pluginu Bukkit i Spigot. Zawiera między innymi nazwę pluginu, jego wersję i wskazanie klasy głównej.
+
+Paper obsługuje klasyczny format, a także udostępnia własny mechanizm ładowania pluginów z plikiem paper-plugin kropka YML. Nie każdy plugin korzystający z Paper API potrzebuje tego drugiego pliku. Wybór API i formatu metadanych to dwie różne decyzje.
+
+W metadanych znajdziemy także pole api-version. Dotyczy ono docelowej wersji API, a nie wersji Kotlina czy maszyny wirtualnej. Nie jest też obietnicą zgodności z każdym serwerem.
+
+Dlaczego więc zaczynamy od Spigot? Nie dlatego, że jest najlepszym serwerem do każdego zadania. Chcemy najpierw poznać wspólne podstawy: cykl życia pluginu, zdarzenia, komendy, uprawnienia, konfigurację, światy i teleportację.
+
+W lekcji dwudziestej piątej przejdziemy na Paper API. Dzięki temu będziesz mogła rozpoznać, które części Twojego kodu wykorzystują wspólny fundament, a które są związane z konkretną platformą.
+
+Na zakończenie wykonaj ćwiczenia z lekcji. Tym razem nie trzeba pisać kodu. Spróbuj dobrać odpowiednią platformę do powitania gracza, całkowicie nowej maszyny albo sieci kilku serwerów. Zastanów się, co sprawdzić przed zmianą platformy oraz dlaczego sama deklaracja wsparcia dla Folia nie wystarcza.
+
+W ostatnim zadaniu przygotujesz krótką kartę projektu Powitanie. Ma to być plugin serwera gry, który wysyła wiadomość po wejściu gracza, nie wymaga moda klienta i będzie w przyszłości testowany również na Paper. Określ jego pierwszą platformę testową, API, format metadanych oraz informacje, które trzeba sprawdzić przed budowaniem. Szczegółowe polecenia znajdują się w wersji pisemnej. Spróbuj odpowiedzieć samodzielnie przed zajrzeniem do rozwiązań.
+
+Dzisiaj najważniejsze jest zrozumienie, gdzie będzie działać Twój kod. Nie musisz pamiętać całej historii projektów. Wystarczy, że potrafisz odróżnić serwer świata od proxy, plugin od moda oraz API od silnika serwerowego.
+
+W kolejnej lekcji zainstalujemy rozszerzenie Minecraft Development w IntelliJ IDEA, utworzymy projekt Spigot w Kotlinie, poznamy jego strukturę, Gradle i zależności oraz zbudujemy szablon JAR. Przygotujemy także repozytorium Git. W lekcji szesnastej samodzielnie napiszemy i uruchomimy pierwszy plugin.
+
+Do usłyszenia w drugiej lekcji trzeciego poziomu.
