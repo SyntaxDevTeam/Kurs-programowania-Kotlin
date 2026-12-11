@@ -50,10 +50,10 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 ### Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin
 
 - [Lekcja 1 (14) — Silniki Minecraft i ich API](lekcje/14_SILNIKI_MINECRAFT_I_ICH_API.md) — Vanilla, Bukkit, Spigot, Paper, Purpur, Folia, Fabric, Forge, NeoForge, Velocity i BungeeCord, pluginy, mody, proxy, kompatybilność, **8 ćwiczeń**, mini-test i karta projektu Powitanie. [Wersja lektorska (TXT)](lektor/Lekcja_14_Tekst_dla_lektora.txt).
-- **Lekcja 2 (15) — Przygotowanie IDE do pisania pluginów Minecraft** — Minecraft Development dla IntelliJ IDEA, kreator projektu Spigot w Kotlinie, struktura projektu, Gradle, zależności, kompilacja, pierwszy JAR, Git i GitHub; instrukcja ze zrzutami ekranu. *Zaplanowana.*
+- [Lekcja 2 (15) — Przygotowanie IDE do pisania pluginów Minecraft](lekcje/15_PRZYGOTOWANIE_IDE_DO_PISANIA_PLUGINOW.md) — Minecraft Development, projekt Powitanie dla Spigot 1.21.11, struktura projektu, Gradle, Kotlin runtime, pierwszy JAR, Git i GitHub, **7 zrzutów ekranu**, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_15_Tekst_dla_lektora.txt).
 - **Lekcja 3 (16) — Mój pierwszy plugin** — samodzielna implementacja, budowanie i uruchomienie pluginu na testowym Spigot. *Zaplanowana.*
 
-**Poziom III — 1/3 lekcji według nowego planu.**
+**Poziom III — 2/3 lekcji według nowego planu.**
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 

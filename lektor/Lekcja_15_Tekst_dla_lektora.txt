@@ -1,0 +1,98 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom trzeci. Lekcja druga, czyli piętnasta lekcja całego kursu. Przygotowanie IDE do pisania pluginów Minecraft.
+
+Witaj ponownie. W poprzedniej lekcji poznaliśmy silniki Minecraft i ich API. Wybraliśmy Spigot jako pierwszą platformę do nauki, a na zakończenie przygotowaliśmy kartę projektu Powitanie. Dzisiaj zamienimy ten pomysł w rzeczywisty projekt programistyczny.
+
+Nie będziemy jeszcze wysyłać powitania graczowi ani uruchamiać serwera. Naszym zadaniem jest przygotowanie środowiska, zrozumienie wygenerowanych plików i zbudowanie pierwszego szablonu. W kolejnej lekcji dodamy własny kod i sprawdzimy plugin na serwerze.
+
+Zacznijmy od rozszerzenia Minecraft Development. Jest to rozszerzenie IntelliJ IDEA, które wspiera tworzenie projektów Minecraft. Pomaga wygenerować strukturę projektu i udostępnia ułatwienia przy pisaniu kodu. Nie jest pluginem instalowanym na serwerze gry.
+
+Jeżeli masz już IntelliJ IDEA z pierwszej lekcji, nie musisz instalować go ponownie. Otwórz ustawienia środowiska, wybierz Plugins i przejdź do Marketplace. Wyszukaj Minecraft Development, sprawdź, czy pochodzi od projektu Minecraft Dev, i kliknij Install. Jeśli środowisko poprosi o restart, uruchom je ponownie. W wersji pisemnej znajdziesz zrzuty pokazujące, gdzie szukać potrzebnych ustawień.
+
+Sprawdź, czy rozszerzenie jest włączone. Jeśli masz problem z instalacją, sprawdź zgodność wersji IntelliJ i rozszerzenia oraz połączenie z Marketplace.
+
+Zanim utworzymy projekt, ustalimy wersje. Na potrzeby ćwiczenia wybieramy Minecraft jeden kropka dwadzieścia jeden kropka jedenaście, serwer Spigot i JDK dwadzieścia jeden. Kod pluginu również będzie przeznaczony dla JVM dwadzieścia jeden. To ustalona wersja ćwiczeniowa, a nie koniecznie najnowsza dostępna wersja gry.
+
+Pamiętasz, że w pierwszej lekcji wybraliśmy JDK dwadzieścia pięć? Nie musisz go usuwać. Możesz zainstalować obok niego JDK dwadzieścia jeden, na przykład Eclipse Temurin. Dzisiaj dla uproszczenia wybierzemy JDK dwadzieścia jeden do kompilacji oraz uruchamiania Gradle. Nowsze JDK także może uruchamiać zgodną wersję Gradle, ale nie musimy dzisiaj mieszać różnych ustawień.
+
+W konfiguracji referencyjnej użyjemy Kotlina dwa kropka trzy kropka dwadzieścia, Gradle dziewięć kropka trzy kropka zero oraz rozszerzenia Shadow w wersji dziewięć kropka trzy kropka zero. Wersja naszego pluginu to jeden kropka zero kropka zero. Nie pomyl jej z wersją Minecrafta.
+
+Otwórz kreator nowego projektu. Na liście generatorów znajdź Minecraft. Wybierz grupę Plugin oraz szablon Spigot. W niektórych wersjach kreatora Spigot znajduje się pod kategorią Bukkit. Wybierz Kotlin jako język i Gradle jako system budowania. Jeśli kreator pyta o język konfiguracji Gradle, wybierz Kotlin DSL.
+
+Nazwiemy projekt Powitanie. Wybierz katalog, w którym chcesz przechowywać swoje projekty. Jeżeli masz zainstalowany Git, możesz zaznaczyć opcję utworzenia repozytorium.
+
+Wybierz Minecraft jeden kropka dwadzieścia jeden kropka jedenaście i JDK dwadzieścia jeden. Nazwa pluginu to Powitanie. Jako nazwę głównej klasy wpisz pl kropka nauka kropka powitanie kropka Powitanie. Ostatnie słowo rozpoczyna się wielką literą. W wersji pisemnej znajdziesz dokładne wartości do wpisania.
+
+Rozwiń ustawienia systemu budowania. Group ID ustawiamy na pl kropka nauka. Artifact ID to Powitanie, a Version to jeden kropka zero kropka zero.
+
+Po co te informacje? Group ID pomaga odróżnić grupy projektów, Artifact ID identyfikuje konkretny projekt, a Version określa jego wersję. Pakiet porządkuje klasy w kodzie. Sprawdź również, czy po zmianie pól kreator nie zmienił automatycznie nazwy głównej klasy.
+
+Nie wybieramy formatu Paper Manifest. Będziemy korzystać z klasycznego pliku plugin kropka YML.
+
+Jeżeli Twoja wersja Minecraft Development nie udostępnia szablonu Spigot, sprawdź instrukcję w wersji pisemnej. Możemy wykorzystać prosty szablon Paper w Kotlinie, a następnie dostosować jego zależność i metadane do Spigot. Nie wybieraj przez pomyłkę Fabric, ponieważ jest to inna ścieżka tworzenia rozszerzeń.
+
+Kliknij Create. Przy pierwszym otwarciu projektu IntelliJ może przez pewien czas pobierać Gradle oraz biblioteki. Poczekaj na zakończenie synchronizacji, zanim zaczniesz zmieniać ustawienia.
+
+Przyjrzyjmy się strukturze. W panelu Project zobaczysz katalog src. Wewnątrz niego znajduje się main, a następnie kotlin i resources. W katalogu kotlin umieścimy kod. W resources będą zasoby, między innymi plik opisujący plugin.
+
+W głównym katalogu znajdziesz plik build.gradle.kts. To konfiguracja budowania projektu. Plik settings.gradle.kts określa ustawienia projektu, między innymi jego nazwę. W naszym ćwiczeniu nazwa głównego projektu to Powitanie.
+
+Zobaczysz także pliki gradlew i gradlew.bat oraz katalog gradle, w którym znajduje się Wrapper. Wrapper pozwala uruchomić określoną wersję Gradle bez konieczności instalowania go globalnie. Na Linuksie i macOS używamy skryptu gradlew, na Windows gradlew.bat.
+
+W terminalu możesz wywołać skrypt z opcją version, poprzedzoną dwoma myślnikami. Sprawdź w ten sposób wersję Gradle i używaną JVM. Jeśli potrzebujesz dopasować Wrapper do referencyjnej wersji, skorzystaj z instrukcji pisemnej.
+
+Czym zajmuje się Gradle? Pobiera biblioteki, uruchamia kompilator, kopiuje zasoby oraz przygotowuje pliki wynikowe. Nie jest serwerem Minecraft. Nasz projekt nie stanie się działającym pluginem tylko dlatego, że Gradle ukończył budowanie.
+
+Otwórz build.gradle.kts. W wersji pisemnej znajdziesz kompletną, referencyjną konfigurację dla naszego projektu. Kreator może wygenerować nieco inne ustawienia, dlatego nie zakładaj, że każdy plik będzie wyglądał identycznie.
+
+W bloku plugins wybieramy rozszerzenia Gradle. Wtyczka Kotlin JVM umożliwia kompilację kodu, a Shadow pozwoli przygotować archiwum zawierające wymagane biblioteki. Słowo plugin oznacza tutaj rozszerzenie narzędzia budowania, nie plugin serwera Minecraft.
+
+Następnie ustawiamy grupę i wersję projektu. W bloku repositories wskazujemy Maven Central i repozytorium Spigot. Gradle będzie korzystać z tych miejsc podczas pobierania zależności.
+
+Najważniejsza część to dependencies. Korzystamy z dwóch rodzajów zależności.
+
+Spigot API dodajemy za pomocą compileOnly. Potrzebujemy API podczas pisania i kompilowania kodu. Nie pakujemy jednak klas API serwera do własnego JAR-a, ponieważ działający serwer Spigot udostępni je podczas uruchomienia.
+
+Bibliotekę standardową Kotlina dodajemy przez implementation. Wiele konstrukcji, których nauczyłaś się na wcześniejszych poziomach, korzysta z tej biblioteki również podczas wykonywania programu. Serwer Spigot nie musi jej dostarczać.
+
+Pamiętaj, że implementation samo w sobie nie umieszcza biblioteki w zwykłym JAR-ze. W naszym projekcie zastosujemy Shadow, aby powstało dodatkowe archiwum zawierające Kotlin runtime. W przyszłości poznamy dokładniej inne sposoby pakowania zależności.
+
+W bloku kotlin ustalamy toolchain dwadzieścia jeden. Następnie określamy, że plik przygotowany przez Shadow otrzyma końcówkę all. Ustawiamy też zadanie build tak, aby wykonywało shadowJar.
+
+Spójrzmy teraz na klasę główną. Kreator powinien przygotować plik Powitanie.kt. W naszym przykładzie klasa Powitanie dziedziczy po JavaPlugin. Zawiera dwie metody: onEnable i onDisable. Na razie ich wnętrza są puste, poza komentarzami. W następnej lekcji wyjaśnimy dokładnie, kiedy serwer je wywołuje.
+
+Zauważ, że nie ma tutaj funkcji main. Nie tworzymy zwykłego programu konsolowego. To serwer Minecraft będzie odpowiedzialny za załadowanie pluginu.
+
+Potrzebujemy również pliku plugin kropka YML w katalogu resources. Określa on nazwę Powitanie, wersję jeden kropka zero kropka zero, pełną nazwę klasy głównej oraz wersję API jeden kropka dwadzieścia jeden kropka jedenaście.
+
+Sprawdź, czy wartość pola main dokładnie odpowiada nazwie pakietu i klasy. Nie wpisujemy tam ścieżki do pliku Kotlin ani rozszerzenia KT.
+
+Po wprowadzeniu zmian wykonaj synchronizację Gradle. Jeśli IDE zgłasza brak klas API, sprawdź zależności i repozytoria, zamiast usuwać importy. Po poprawnej synchronizacji powinnaś móc przejść do deklaracji JavaPlugin.
+
+Czas na budowanie. Otwórz panel Gradle. Znajdź projekt Powitanie, rozwiń zadania, grupę build i wybierz zadanie build. Możesz też uruchomić je z terminala przez Wrapper. W naszym ćwiczeniu używamy dwóch zadań: clean i build. Clean usuwa stare wyniki budowania, a build przygotowuje aktualny projekt. Wykona również zadanie shadowJar.
+
+Po pomyślnym zakończeniu zobaczysz komunikat BUILD SUCCESSFUL. Jeżeli pojawi się BUILD FAILED, przeczytaj pierwszy rzeczywisty błąd. W materiale pisemnym pokazujemy przykładowe okna Gradle. Ilustracje pochodzą z dokumentacji i mogą przedstawiać inne projekty.
+
+Otwórz katalog build, a następnie libs. W naszym projekcie oczekujemy dwóch plików. Pierwszy to Powitanie, jeden kropka zero kropka zero, z rozszerzeniem JAR. Drugi ma dodatkowo końcówkę all.
+
+W następnej lekcji wykorzystamy właśnie Powitanie z końcówką all. Zawiera również bibliotekę standardową Kotlina. Nie instalujemy obu wersji jednocześnie.
+
+Możesz obejrzeć zawartość archiwum narzędziem jar, korzystając z instrukcji z lekcji. Odszukaj plugin kropka YML, skompilowaną klasę Powitanie oraz klasę Kotlin Unit. Nie powinna być tam zapakowana klasa JavaPlugin z API Spigot. To serwer ją zapewni.
+
+Nie próbuj uruchamiać pliku pluginu przez java z opcją jar. Nie jest on samodzielną aplikacją. W następnym spotkaniu umieścimy odpowiednio zbudowany plik w katalogu plugins serwera testowego.
+
+Pozostał Git. Dzięki niemu zachowamy pierwszą wersję projektu i będziemy mogli sprawdzić historię zmian podczas kolejnych lekcji.
+
+Sprawdź, czy repozytorium zostało już utworzone przez kreator. Jeśli nie, przygotuj je zgodnie z instrukcją pisemną. W pliku gitignore wyklucz katalog build, lokalne katalogi Gradle, ustawienia IDE oraz prywatne pliki. Zachowaj jednak pliki Wrappera, ponieważ pozwalają odtworzyć środowisko budowania.
+
+Użyj git status, żeby sprawdzić stan projektu. Git add przygotuje pliki do zapisania, a git commit utworzy lokalny zapis historii. Przed commitem upewnij się, że nie dodajesz przypadkowych plików ani sekretów.
+
+Jeśli masz konto GitHub, możesz utworzyć prywatne repozytorium Powitanie. Połącz z nim lokalny projekt i wyślij commity. Sprawdź dokładnie adres origin, żeby nie wysłać kodu do repozytorium kursu. Nie umieszczaj haseł ani tokenów w kodzie lub adresie repozytorium. GitHub jest na tym etapie opcjonalny. Lokalny commit wystarczy.
+
+Na zakończenie wykonaj ćwiczenia z lekcji. Sprawdź instalację Minecraft Development, pola kreatora, strukturę projektu i zależności. W zadaniu zaliczeniowym zbuduj projekt, znajdź JAR z końcówką all, sprawdź zawartość archiwum i zapisz poprawny stan w Git.
+
+Dzisiaj poznaliśmy narzędzia na przykładzie prawdziwego projektu pluginu. Nie musisz znać na pamięć całego skryptu Gradle. Ważne, żebyś potrafiła wyjaśnić, skąd pochodzi API, gdzie zapisujemy kod i dlaczego dołączamy bibliotekę Kotlina.
+
+W następnej lekcji wykorzystamy ten sam projekt Powitanie. Poznasz klasę JavaPlugin, cykl życia pluginu, dodasz własne komunikaty, a następnie uruchomisz go na testowym serwerze Spigot jeden kropka dwadzieścia jeden kropka jedenaście.
+
+Do usłyszenia w ostatniej lekcji trzeciego poziomu.
