@@ -1,7 +1,7 @@
-# Poziom III — Lekcja 1 (14) — Warsztat Kotlin/JVM: Gradle, JAR, Git i GitHub
+# Materiał dodatkowy — Warsztat Kotlin/JVM: Gradle, JAR, Git i GitHub
 
 **Poziom:** III — Narzędzia, silniki serwerowe i pierwszy plugin  
-**Lekcja:** 1 z 3 w Poziomie III (14 z 36 w całym kursie)  
+**Status:** nieobowiązkowy materiał uzupełniający (poza numeracją 36 lekcji)  
 **Temat:** projekt Kotlin/JVM, JDK, Gradle i Kotlin DSL, biblioteki, Gradle Wrapper, budowanie JAR, debugger, Git i GitHub  
 **Czas:** około 90–120 minut (można podzielić na dwa spotkania)  
 **Potrzebujesz:** IntelliJ IDEA, JDK 25 (jak w lekcji 1), dostęp do internetu do pobrania narzędzi i zależności, Git; konto GitHub do ostatniej części  
@@ -9,7 +9,7 @@
 
 ---
 
-> Dzisiaj uczymy się obsługi narzędzi, a nie nowych trudnych konstrukcji języka. Jeszcze nie tworzymy pluginu. Lekcja 15 wyjaśni silniki i API, a w lekcji 16 uruchomimy pierwszy plugin Spigot.
+> Dzisiaj uczymy się obsługi narzędzi, a nie nowych trudnych konstrukcji języka. Jeszcze nie tworzymy pluginu. W obowiązkowej lekcji 14 poznajemy silniki i API, w lekcji 15 przygotowujemy IDE, a w lekcji 16 uruchamiamy pierwszy plugin Spigot.
 >
 > Samodzielne programy bez dodatkowych zależności oznaczamy jako `kotlin-run`. Kod wymagający specjalnie skonfigurowanego projektu Gradle ma oznaczenie `kotlin` — należy uruchamiać go w IntelliJ IDEA lub przez terminal. Nie uruchamiaj go w edytorze przeglądarkowym, który nie musi obsługiwać zewnętrznych bibliotek.
 >
@@ -589,7 +589,7 @@ Przywróć dane z raportu: Alex 20, Maja 15, Lena 5. Dodaj do raportu informacj�
 
 Potrafisz już nie tylko napisać program, ale także skonfigurować jego projekt, dodać bibliotekę, zbudować JAR i przygotować dystrybucję. Wiesz, czym różnią się Git i GitHub oraz jak zapisać historię kodu.
 
-Nie musisz pamiętać całego skryptu Gradle. Ważne, żeby rozumieć rolę każdego bloku i umieć znaleźć przyczynę podstawowych błędów. W kolejnej lekcji ustalimy, czym są silniki serwerowe, API, pluginy i mody, a później zastosujemy ten warsztat do prawdziwego pluginu.
+Nie musisz pamiętać całego skryptu Gradle. Ważne, żeby rozumieć rolę każdego bloku i umieć znaleźć przyczynę podstawowych błędów. Te zagadnienia wykorzystamy przy tworzeniu pluginów w obowiązkowych lekcjach 15 i 16.
 
 ---
 
@@ -725,4 +725,4 @@ Jeśli skonfigurowałaś GitHub i masz już ustawiony upstream, wykonaj `git pus
 - [Git — podstawy](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
 - [GitHub — dodawanie lokalnego projektu](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 
-**Koniec lekcji 1 (14). Następna: Poziom III — Lekcja 2 (15) — Rodzaje silników Minecraft i świadomy wybór API.**
+**Koniec materiału dodatkowego. Wróć do [planu kursu](../PLAN_KURSU.md).**

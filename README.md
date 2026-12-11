@@ -12,12 +12,12 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 |---|---:|---|
 | I | 1–8 | Fundamenty języka Kotlin |
 | II | 9–13 | Programowanie obiektowe |
-| III | 14–16 | Gradle, rodzaje silników, **pierwszy plugin Spigot** |
+| III | 14–16 | Silniki i API, Minecraft Development, Gradle, **pierwszy plugin Spigot** |
 | IV | 17–24 | Komendy, eventy, konfiguracja i projekt **Spigot API** |
 | V | 25–31 | **Migracja na Paper**, Adventure, SQL, Folia i integracje |
 | VI | 32–36 | Architektura, testy, CI/CD i projekt końcowy |
 
-**Start:** lekcja 1. **Pierwszy plugin:** lekcja 16. **Porównanie silników i API:** lekcja 15. **Migracja Spigot → Paper:** lekcja 25.
+**Start:** lekcja 1. **Pierwszy plugin:** lekcja 16. **Porównanie silników i API:** lekcja 14. **Przygotowanie IDE i budowanie szablonu:** lekcja 15. **Migracja Spigot → Paper:** lekcja 25.
 
 ## Materiały
 
@@ -49,9 +49,13 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 ### Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin
 
-- [Lekcja 1 (14) — warsztat Kotlin/JVM](lekcje/14_WARSZTAT_KOTLIN_JVM.md) — Gradle, Kotlin DSL, Wrapper, zależności, JAR, biblioteki uruchomieniowe, debugger, Git i GitHub, **8 ćwiczeń**, mini-test i raport wyników. [Wersja lektorska (TXT)](lektor/Lekcja_14_Tekst_dla_lektora.txt).
+- **Lekcja 1 (14) — Silniki Minecraft i ich API** — rodzaje platform, różnice, kompatybilność i świadomy wybór API. *Zaplanowana.*
+- **Lekcja 2 (15) — Przygotowanie IDE do pisania pluginów Minecraft** — Minecraft Development dla IntelliJ IDEA, kreator projektu Spigot w Kotlinie, struktura projektu, Gradle, zależności, kompilacja, pierwszy JAR, Git i GitHub; instrukcja ze zrzutami ekranu. *Zaplanowana.*
+- **Lekcja 3 (16) — Mój pierwszy plugin** — samodzielna implementacja, budowanie i uruchomienie pluginu na testowym Spigot. *Zaplanowana.*
 
-**Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin: 1/3 lekcji.**
+**Poziom III — 0/3 lekcji według nowego planu.**
+
+Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 

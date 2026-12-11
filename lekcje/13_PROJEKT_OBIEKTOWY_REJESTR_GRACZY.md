@@ -988,6 +988,6 @@ Po ponownym uruchomieniu wyszukiwanie wyświetli Lena: 25 pkt. Po usunięciu i p
 
 **Gratulacje — ukończyłaś Poziom II: Programowanie obiektowe (lekcje 9–13).**
 
-Zbudowałaś aplikację, która składa się z kilku współpracujących klas i potrafi zachowywać dane. Następny poziom zaczniemy od warsztatu Kotlin/JVM, Gradle i budowania plików JAR. Pierwszy plugin powstanie w lekcji 16.
+Zbudowałaś aplikację, która składa się z kilku współpracujących klas i potrafi zachowywać dane. Następny poziom zaczniemy od silników Minecraft i wyboru API. W lekcji 15 przygotujemy IntelliJ IDEA z rozszerzeniem Minecraft Development i zbudujemy szablon projektu. W lekcji 16 samodzielnie napiszemy i uruchomimy pierwszy plugin Spigot.
 
-**Następna: Poziom III — Lekcja 1 (14) — Warsztat Kotlin/JVM.**
+**Następna: Poziom III — Lekcja 1 (14) — Silniki Minecraft i ich API.**

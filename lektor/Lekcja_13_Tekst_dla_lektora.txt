@@ -105,6 +105,6 @@ Po przeczytaniu lekcji wykonaj ćwiczenia. Spróbuj dodać metodę zliczającą 
 
 To koniec drugiego poziomu kursu. Nie musisz odtwarzać całego projektu z pamięci. Najważniejsze, abyś potrafiła wyjaśnić, jak obiekty ze sobą współpracują, samodzielnie dodać prostą metodę i sprawdzić jej działanie.
 
-Gratulacje. Za nami trzynaście lekcji. Na kolejnym poziomie przygotujemy warsztat Kotlina na platformie JVM, poznamy Gradle i budowanie plików JAR, a następnie silniki Minecraft. W lekcji szesnastej stworzymy pierwszy plugin dla Spigot.
+Gratulacje. Za nami trzynaście lekcji. Na kolejnym poziomie najpierw poznamy silniki Minecraft i ich API. Następnie przygotujemy IntelliJ IDEA z rozszerzeniem Minecraft Development, utworzymy projekt i zbudujemy pierwszy szablon. W lekcji szesnastej samodzielnie napiszemy i uruchomimy pierwszy plugin dla Spigot.
 
 Do usłyszenia na trzecim poziomie.

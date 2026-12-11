@@ -1,5 +1,5 @@
 Kotlin od zera — od pierwszego programu do pluginów Minecraft.
-Poziom trzeci. Narzędzia, silniki serwerowe i pierwszy plugin. Lekcja pierwsza, czyli czternasta lekcja całego kursu. Warsztat Kotlina na platformie JVM: Gradle, JAR, Git i GitHub.
+Materiał dodatkowy do trzeciego poziomu, poza obowiązkową numeracją lekcji. Warsztat Kotlina na platformie JVM: Gradle, JAR, Git i GitHub.
 
 Witaj ponownie. Za nami dwa poziomy nauki programowania. Potrafisz już tworzyć własne klasy, przetwarzać dane i przygotować aplikację konsolową z zapisem do pliku. Od dzisiaj zaczynamy przygotowania do pisania pluginów Minecraft. Zanim jednak stworzymy pierwszy plugin, musimy dobrze poznać narzędzia, których będziemy używać.
 
@@ -101,6 +101,6 @@ W zadaniu zaliczeniowym dodaj do raportu informację o liczbie graczy. Przy oryg
 
 Dzisiaj nauczyłaś się nie tylko pisać program, ale także przygotować jego projekt, dodać bibliotekę, zbudować go i uruchomić poza środowiskiem programistycznym. Nie musisz znać na pamięć wszystkich poleceń. Ważne, aby rozumieć, do czego służą.
 
-W następnej lekcji zajmiemy się rodzajami silników Minecraft i świadomym wyborem API. Dowiesz się, czym różnią się między innymi Spigot, Paper, mody i proxy. Potem będziemy mogli stworzyć pierwszy plugin.
+W obowiązkowej lekcji czternastej poznajemy silniki Minecraft i ich API, w piętnastej przygotowujemy IDE, a w szesnastej tworzymy pierwszy plugin.
 
-Do usłyszenia w drugiej lekcji trzeciego poziomu.
+Do usłyszenia w kolejnej lekcji kursu.

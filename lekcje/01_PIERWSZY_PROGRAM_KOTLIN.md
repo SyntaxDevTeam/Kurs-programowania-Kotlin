@@ -13,7 +13,7 @@
 
 ---
 
-> **Ścieżka nauki:** najpierw Kotlin i programy konsolowe, później pierwsze pluginy w oparciu o **Spigot API**, a następnie świadome przejście na **Paper API**. Rodzaje silników serwerowych i znaczenie wyboru API wyjaśnimy w osobnej **lekcji 15**. Na tym etapie wystarczy wiedzieć, że plugin jest dodatkiem uruchamianym przez odpowiedni serwer, a nie zwykłym programem konsolowym.
+> **Ścieżka nauki:** najpierw Kotlin i programy konsolowe, później pierwsze pluginy w oparciu o **Spigot API**, a następnie świadome przejście na **Paper API**. Rodzaje silników serwerowych i znaczenie wyboru API wyjaśnimy w osobnej **lekcji 14**. Na tym etapie wystarczy wiedzieć, że plugin jest dodatkiem uruchamianym przez odpowiedni serwer, a nie zwykłym programem konsolowym.
 
 ## 1. Po co jest ta lekcja?
 

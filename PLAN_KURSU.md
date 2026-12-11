@@ -1,6 +1,6 @@
 # Kotlin od zera — od pierwszego programu do pluginów Minecraft
 
-> **Wersja planu:** 3.0 · 20 listopada 2026  
+> **Wersja planu:** 3.1 · 11 grudnia 2026  
 > **Łącznie:** **36 lekcji** · 6 poziomów  
 > **Ścieżka:** Kotlin → wspólne podstawy Bukkit/Spigot → **Spigot API** → przejście na **Paper API** → samodzielny projekt  
 > **Adresat:** początkująca osoba bez znajomości programowania; nie trzeba znać Javy ani Pythona  
@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–14 (cały Poziom I i II oraz pierwsza lekcja Poziomu III); pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–13 (cały Poziom I i II); lekcje 14–16 są zaplanowane według nowej kolejności Poziomu III. Pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -25,7 +25,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 7. Powiązane tematy łączymy w jedną lekcję, zamiast sztucznie mnożyć spotkania.
 8. W lekcjach pluginowych podajemy **docelowe API** (Spigot lub Paper) oraz sprawdzamy aktualne wymagania JDK, zależności Gradle i wersji Minecrafta w momencie tworzenia materiału.
 9. Nie korzystamy na starcie z zaawansowanych zewnętrznych bibliotek jako zamiennika nauki standardowego API.
-10. Każda praktyka pluginowa obejmuje także uruchomienie na testowym serwerze i analizę logów, nie tylko kompilację.
+10. Od lekcji 16 każda praktyka pluginowa obejmuje także uruchomienie na testowym serwerze i analizę logów, nie tylko kompilację. W lekcji 15 celem jest przygotowanie IDE, wygenerowanie szablonu i jego pierwsze zbudowanie.
 11. Od lekcji 7 równolegle przygotowujemy scenariusz lektorski w katalogu `lektor/` jako plik TXT. Narracja zachowuje zakres, kolejność zagadnień, dane i wyniki przykładów oraz mini-projekt z tej samej wersji lekcji. Pomija bloki kodu, tabele i rozwiązania ćwiczeń; nie zastępuje praktyki przy komputerze.
 
 ## Poziom I — Fundamenty Kotlina (lekcje 1–8)
@@ -55,9 +55,9 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 **Cel:** rozumienie, dla jakiej platformy powstaje plugin, oraz uruchomienie pierwszego JAR-a.
 
-14. **Warsztat Kotlin/JVM.** IntelliJ IDEA, Gradle i Kotlin DSL (`build.gradle.kts`), zależności, Gradle Wrapper, budowanie JAR, biblioteki uruchomieniowe Kotlina, debugger, podstawy Git i GitHub. *Dokument dostępny. Poziom III — lekcja 1 (14).*
-15. **Rodzaje silników Minecraft i wybór API — osobna lekcja.** Vanilla; Bukkit (historyczny projekt i API); Spigot; Paper; Purpur; Folia; Fabric, Forge/NeoForge (mody); Velocity i BungeeCord (proxy). Różnica między **silnikiem**, **API**, **pluginem**, **modem** i **proxy**; co znaczy `spigot-api` lub `paper-api` w Gradle; `plugin.yml` vs `paper-plugin.yml`; zależność kompatybilności od użytych metod, formatu pluginu, wersji serwera, Javy i wątków. Zadanie: dobrać API dla kilku rzeczywistych scenariuszy.
-16. **Pierwszy plugin na Spigot API.** Projekt Kotlin + Gradle z zależnością `org.spigotmc:spigot-api` w zakresie `compileOnly`, klasa `JavaPlugin`, `onEnable()`, `onDisable()`, `plugin.yml`, logi, poprawne spakowanie Kotlin runtime i instalacja na testowym Spigot.
+14. **Silniki Minecraft i ich API — świadomy wybór platformy.** Vanilla; Bukkit (historyczny projekt i API); Spigot; Paper; Purpur; Folia; Fabric, Forge/NeoForge (mody); Velocity i BungeeCord (proxy). Różnice między silnikiem, API, pluginem, modem i proxy, zakres kompatybilności, wersje Minecrafta i wymagania JDK, `plugin.yml` i `paper-plugin.yml` na poziomie pojęć. Zadanie: dobrać platformę i API do kilku rzeczywistych zastosowań. Bez tworzenia projektu.
+15. **Przygotowanie IDE do pisania pluginów Minecraft.** Instalacja rozszerzenia [Minecraft Development](https://plugins.jetbrains.com/plugin/8327-minecraft-development/) dla IntelliJ IDEA. Utworzenie projektu Spigot/Bukkit w Kotlinie z Gradle za pomocą kreatora (dobór wersji API, JDK, nazwy, group ID, artefaktu i pakietu). Omówienie wygenerowanej struktury: `src/main/kotlin`, `src/main/resources`, klasa główna, `plugin.yml`, `build.gradle.kts`, `settings.gradle.kts`, Gradle Wrapper, repozytoria, `compileOnly`, `implementation` i Kotlin runtime. Synchronizacja Gradle, pierwsze budowanie szablonu i odnalezienie JAR w `build/libs`; podstawy Git i GitHub na tym samym projekcie. Instrukcja krok po kroku z rzeczywistymi zrzutami ekranu instalacji rozszerzenia, kreatora, struktury projektu, budowania i gotowego JAR-a; podpisy, źródła i informacja o wersji IDE. Sprawdzić dostępność odpowiedniego szablonu w używanej wersji rozszerzenia; jeśli trzeba, dostosować wygenerowany projekt do Spigot API. Bez tworzenia kolejnej aplikacji konsolowej, bez `installDist` i zbędnych zależności. Nie wymagamy jeszcze samodzielnego implementowania funkcjonalności pluginu.
+16. **Mój pierwszy plugin — Spigot API.** Kontynuacja projektu z lekcji 15: samodzielne napisanie i wyjaśnienie klasy `JavaPlugin`, metod `onEnable()` i `onDisable()`, logowania oraz metadanych w `plugin.yml`. Sprawdzenie zależności `org.spigotmc:spigot-api` w zakresie `compileOnly` i zapewnienia Kotlin runtime. Budowanie właściwego JAR-a, przygotowanie lokalnego testowego serwera Spigot, instalacja w `plugins/`, start, odczyt logów, poprawne wyłączenie i diagnoza błędów. Pierwszy świadomie napisany i uruchomiony plugin; eventy i komendy pozostają na Poziom IV.
 
 > **Ważne:** Spigot API jest punktem wyjścia ze względu na wspólne podstawy, a nie dlatego, że jest zawsze wydajniejszym lub nowocześniejszym serwerem od Paper.
 
@@ -104,7 +104,8 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 |---|---|
 | 8 | Samodzielny program konsolowy |
 | 13 | Prosta aplikacja obiektowa z zapisem danych |
-| 15 | Świadomy wybór typu serwera i docelowego API |
+| 14 | Świadomy wybór typu serwera i docelowego API |
+| 15 | Gotowy projekt pluginu w IDE, pierwszy zbudowany szablon JAR |
 | 16 | Pierwszy uruchomiony plugin **Spigot** |
 | 19 | Plugin Spigot z eventem, komendą, uprawnieniem i konfiguracją |
 | 24 | Samodzielny plugin użytkowy dla **Spigot API** |
@@ -136,4 +137,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–14. **Poziom I — Fundamenty Kotlina oraz Poziom II — Programowanie obiektowe są kompletne; Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin: 1/3 lekcji. Lekcje 15–36 będą opracowywane pojedynczo**, zgodnie z programem.
+**Stan realizacji:** przygotowane: plan, lekcje 1–13. **Poziom I — Fundamenty Kotlina oraz Poziom II — Programowanie obiektowe są kompletne. Poziom III: 0/3 lekcji według zmienionego planu; lekcje 14–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
