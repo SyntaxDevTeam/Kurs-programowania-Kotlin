@@ -1,71 +1,63 @@
-# Poziom II — Lekcja 5 (13) — Projekt obiektowy: konsolowy system graczy z zapisem danych
+# Poziom II — Lekcja 5 (13) — Projekt obiektowy: mój pierwszy rejestr graczy z zapisem danych
 
 **Poziom:** II — Programowanie obiektowe  
 **Lekcja:** 5 z 5 w Poziomie II (13 z 36 w całym kursie)  
-**Temat:** projekt aplikacji, modele danych, podział odpowiedzialności, interfejs magazynu danych, walidacja, zapis i odczyt pliku, bezpieczna obsługa błędów oraz testowanie  
-**Czas:** około 150–180 minut (teorię i projekt warto podzielić na dwa lub trzy spotkania)  
-**Potrzebujesz:** IntelliJ IDEA, działający projekt Kotlin/JVM z wcześniejszych lekcji, osobny katalog testowy z prawem zapisu  
-**Wymagana wiedza:** lekcje 1–12, zwłaszcza funkcje, kolekcje, null, wyjątki, klasy, interfejsy, klasy danych, sealed oraz lambdy
+**Temat:** współpraca klas, rejestr graczy, prosta walidacja, zapis i odczyt pliku  
+**Czas:** około 90–120 minut (możesz rozłożyć pracę na dwa spotkania)  
+**Potrzebujesz:** IntelliJ IDEA i działający projekt Kotlin/JVM, osobny katalog do testów  
+**Wymagana wiedza:** lekcje 1–12, szczególnie klasy, funkcje, kolekcje, warunki i `null`
 
 ---
 
-> Dzisiaj kończymy Poziom II. Nie tworzymy jeszcze pluginu Minecraft ani nie potrzebujemy serwera, bazy SQL lub dodatkowej biblioteki.
+> Pełne przykłady i samodzielne rozwiązania oznaczamy jako `kotlin-run`. Fragmenty do dołączenia do projektu lub do samodzielnej analizy oznaczamy jako `kotlin`.
 >
-> Pełne programy i samodzielne rozwiązania oznaczamy jako `kotlin-run`; fragmenty do analizy lub do włączenia do projektu jako `kotlin`. Rozwiązania są na końcu. Uruchamiaj przykłady osobno.
+> Dzisiejszy projekt jest zwykłą aplikacją konsolową, a nie pluginem Minecraft. Uruchom go w IntelliJ IDEA, ponieważ potrzebuje dostępu do plików i konsoli. Edytor na stronie może nie przechowywać plików pomiędzy uruchomieniami.
 >
-> **Ważne:** projekt korzysta z konsoli i systemu plików JVM. Uruchom go w IntelliJ IDEA, w osobnym katalogu. Edytor przeglądarkowy może nie mieć trwałego systemu plików, uprawnień lub obsługi standardowego wejścia. Nie testuj na pliku zawierającym ważne dane. Pełny kod projektu znajdziesz również w [Main.kt](../projekty/13_rejestr_graczy/Main.kt).
+> Nie musisz zapamiętać całego kodu. Każdy etap uruchamiaj osobno. Na końcu znajduje się jeden kompletny program, który połączy wszystkie etapy.
 
-## 1. Od małych przykładów do całej aplikacji
+## 1. Co już umiesz, a czego jeszcze nie?
 
-Pamiętasz rejestr graczy z lekcji 8? Udało nam się dodawać, wyświetlać, wyszukiwać, aktualizować i usuwać graczy. Przechowywaliśmy ich nicki i punkty w mapie. Wszystko działało, dopóki program był uruchomiony. Po jego zamknięciu rejestr znikał.
+Pamiętasz rejestr graczy z lekcji 8? Dodawaliśmy nicki i punkty, wyświetlaliśmy listę, szukaliśmy graczy i zmienialiśmy ich wyniki. Po zamknięciu programu wszystko znikało.
 
-Teraz chcemy go rozbudować w dwóch kierunkach. Po pierwsze, zastąpimy prostą parę nick–punkty własnym modelem danych. Po drugie, sprawimy, aby dane można było odczytać po ponownym uruchomieniu programu.
+Dzisiaj rozwiążemy ten problem. Jednocześnie wykorzystamy to, czego nauczyłaś się na drugim poziomie: klasy, właściwości, metody i przetwarzanie kolekcji.
 
-Nie chodzi jednak wyłącznie o dopisanie zapisu do pliku. Zastanowimy się, kto w programie powinien odpowiadać za poszczególne czynności. To właśnie sens ostatnich czterech lekcji: obiekty nie tylko przechowują informacje, lecz współpracują ze sobą zgodnie z określonymi zasadami.
+Wyobraź sobie mały turniej. Alex zdobył 20 punktów, a Maja 15. Chcesz zapisać ich wyniki i wrócić do nich następnego dnia. Nie ma sensu wpisywać ich ponownie za każdym razem.
 
-Po ukończeniu tej lekcji będziesz potrafiła:
+Zbudujemy program, który:
 
-- opisać małą aplikację przed rozpoczęciem pisania kodu;
-- wydzielić klasy odpowiedzialne za dane, operacje, pliki i interakcję z użytkownikiem;
-- wykorzystać interfejs, aby logika programu nie zależała bezpośrednio od pliku;
-- odczytać i zapisać prosty plik tekstowy w UTF-8;
-- walidować dane z konsoli i z pliku;
-- wykryć błędny zapis oraz nie nadpisać uszkodzonych danych;
-- sprawdzić, czy program zachowuje dane po restarcie;
-- samodzielnie rozszerzyć projekt i przetestować nowe funkcje.
+- pozwala dodawać, wyświetlać, wyszukiwać i usuwać graczy;
+- pozwala zmieniać ich punkty i sprawdzać sumę;
+- odczytuje poprzednie dane przy uruchomieniu;
+- zapisuje bieżący rejestr przy normalnym zakończeniu.
 
-Nie próbuj zapamiętać całego końcowego kodu. Najpierw zrozum każdą część osobno, potem połącz je w całość.
+**Najważniejsze:** zamiast uczyć się wielu nowych konstrukcji, nauczymy się łączyć te, które już znamy. Jedynym większym nowym zagadnieniem jest praca z plikiem.
 
-## 2. Najpierw wymagania: co ma robić rejestr?
+## 2. Etap pierwszy — jeden gracz
 
-Nasza aplikacja będzie obsługiwać następujące opcje:
+Zacznijmy od najmniejszego możliwego programu. Co potrzebujemy zapamiętać o graczu? Nick i punkty. Do tego idealnie pasuje klasa danych z lekcji 9.
 
-| Opcja | Działanie |
-|---|---|
-| 1 | Dodaj gracza z nickiem i liczbą punktów. |
-| 2 | Pokaż wszystkich graczy w kolejności nicków. |
-| 3 | Wyszukaj gracza po nicku. |
-| 4 | Ustaw nową liczbę punktów istniejącego gracza. |
-| 5 | Usuń istniejącego gracza. |
-| 6 | Wyświetl łączną liczbę punktów. |
-| 0 | Zakończ program. |
+```kotlin-run
+data class Gracz(val nick: String, val punkty: Int = 0)
 
-Ustalamy także zasady, które obowiązują niezależnie od sposobu wprowadzenia danych:
+fun main() {
+    val alex = Gracz("Alex")
+    val maja = Gracz("Maja", 15)
 
-- Nick ma od 3 do 16 znaków: litery A–Z i a–z, cyfry 0–9 oraz podkreślenie.
-- Nicki rozróżniają wielkość liter, podobnie jak w naszym poprzednim rejestrze. To umowne zasady projektu, a nie pełny system tożsamości Minecraft.
-- Nie wolno dodać dwóch graczy z identycznym nickiem.
-- Punkty są liczbą całkowitą typu `Int` od zera wzwyż.
-- Aktualizacja zastępuje punkty, nie dodaje ich do starej wartości.
-- Nie można zmienić ani usunąć gracza, którego nie ma.
-- Każda udana zmiana zostaje zapisana w pliku `gracze.txt`.
-- Brak pliku przy pierwszym uruchomieniu oznacza pusty rejestr. Uszkodzony lub nieczytelny plik nie oznacza pustego rejestru.
+    println(alex)
+    println(maja)
+}
+```
 
-**Dlaczego zapisujemy takie zasady przed kodowaniem?** Dzięki nim wiemy, co oznacza poprawny wynik. Jeżeli ktoś ma zero punktów, nie jest to błąd. Jeżeli wpisze minus pięć, powinien otrzymać komunikat i móc kontynuować pracę.
+Wynik:
 
-## 3. Model danych — opis jednego gracza
+```text
+Gracz(nick=Alex, punkty=0)
+Gracz(nick=Maja, punkty=15)
+```
 
-W lekcji 9 poznaliśmy `data class`. Dzisiaj wykorzystamy klasę danych z dwiema właściwościami.
+Jeżeli nie podamy punktów, zostanie użyta domyślna wartość zero. Każdy obiekt przechowuje własne dane.
+
+Zauważ, że obie właściwości mają `val`. Gdy zechcemy zmienić punkty, stworzymy kopię obiektu. Pamiętasz `copy()`?
 
 ```kotlin-run
 data class Gracz(val nick: String, val punkty: Int = 0)
@@ -74,71 +66,51 @@ fun main() {
     val alex = Gracz("Alex")
     val nowyAlex = alex.copy(punkty = 20)
 
-    println(alex)
-    println(nowyAlex)
+    println(alex.punkty)
+    println(nowyAlex.punkty)
 }
 ```
 
 Wynik:
 
 ```text
-Gracz(nick=Alex, punkty=0)
-Gracz(nick=Alex, punkty=20)
+0
+20
 ```
 
-Obie właściwości są zadeklarowane przez `val`. Nie zmieniamy punktów przez `alex.punkty = 20`. Tworzymy nowy obiekt za pomocą `copy()`. Stary obiekt nadal ma zero punktów. W rejestrze zastąpimy go nowym dopiero po udanym zapisie.
+Stary obiekt się nie zmienił. Nowy ma dwadzieścia punktów. W rejestrze będziemy zastępować jeden obiekt drugim.
 
-Dzięki temu łatwiej będzie uniknąć sytuacji, w której plik nie został zapisany, ale dane w pamięci zdążyły się zmienić.
+Spróbuj zmienić liczbę 20 na 30. Czy stary Alex również otrzyma 30 punktów? Nie — oba obiekty są niezależne.
 
-## 4. Walidacja — sprawdzamy, czy dane spełniają zasady
+## 3. Etap drugi — kto przechowuje wszystkich graczy?
 
-Walidacja to sprawdzanie poprawności informacji. Znamy już warunki i funkcję `all()` z lekcji 12. Możemy użyć ich do sprawdzania nicku.
+Mamy już model jednego gracza. Potrzebujemy teraz miejsca na wiele takich obiektów.
+
+Moglibyśmy utworzyć listę bezpośrednio w `main()`, ale chcemy, aby osobna klasa zarządzała rejestrem. Nazwiemy ją `RejestrGraczy`.
 
 ```kotlin-run
-fun poprawnyNick(nick: String): Boolean {
-    return nick.length in 3..16 && nick.all { znak ->
-        znak in 'a'..'z' || znak in 'A'..'Z' || znak in '0'..'9' || znak == '_'
+data class Gracz(val nick: String, val punkty: Int = 0)
+
+class RejestrGraczy {
+    private val gracze = mutableListOf<Gracz>()
+
+    fun dodaj(gracz: Gracz) {
+        gracze.add(gracz)
+    }
+
+    fun lista(): List<Gracz> {
+        return gracze.toList()
     }
 }
 
 fun main() {
-    println(poprawnyNick("Alex"))
-    println(poprawnyNick("A_1"))
-    println(poprawnyNick("Al"))
-    println(poprawnyNick("A;B"))
-    println(poprawnyNick("Łukasz"))
-}
-```
+    val rejestr = RejestrGraczy()
 
-Wynik:
+    rejestr.dodaj(Gracz("Alex", 20))
+    rejestr.dodaj(Gracz("Maja", 15))
 
-```text
-true
-true
-false
-false
-false
-```
-
-Najpierw sprawdzamy długość tekstu. Następnie `all` sprawdza każdy znak. Wyrażenie po strzałce musi być prawdziwe dla wszystkich znaków. Litera Ł nie należy do wybranego przez nas zakresu znaków, dlatego ostatni nick nie przechodzi walidacji. To celowe ograniczenie formatu w tym ćwiczeniu, a nie ogólna zasada Kotlina.
-
-Nawet jeśli poprawność danych sprawdzi menu, inna część programu nadal mogłaby utworzyć niepoprawnego gracza. W klasie możemy więc wymagać poprawnego stanu początkowego.
-
-Poznajemy `require()`. Jeżeli podany warunek jest fałszywy, funkcja zgłasza `IllegalArgumentException` z przekazanym komunikatem.
-
-```kotlin-run
-data class Gracz(val nick: String, val punkty: Int = 0) {
-    init {
-        require(punkty >= 0) { "Punkty nie mogą być ujemne." }
-    }
-}
-
-fun main() {
-    println(Gracz("Alex", 0))
-    try {
-        println(Gracz("Maja", -5))
-    } catch (e: IllegalArgumentException) {
-        println(e.message)
+    for (gracz in rejestr.lista()) {
+        println("${gracz.nick}: ${gracz.punkty} pkt.")
     }
 }
 ```
@@ -146,194 +118,190 @@ fun main() {
 Wynik:
 
 ```text
-Gracz(nick=Alex, punkty=0)
-Punkty nie mogą być ujemne.
+Alex: 20 pkt.
+Maja: 15 pkt.
 ```
 
-Blok `init` działa również przy tworzeniu kopii przez `copy()`, ponieważ powstaje nowy egzemplarz klasy. W docelowym modelu dodamy sprawdzenie nicku i punktów.
+Prześledź działanie:
 
-W praktyce rozdzielimy dwie sytuacje:
+1. Tworzymy jeden rejestr.
+2. Przekazujemy do niego dwa obiekty klasy Gracz.
+3. Rejestr sam dodaje obiekty do własnej listy.
+4. Metoda lista zwraca kopię listy, którą możemy przeglądać.
 
-- spodziewane błędne dane użytkownika: funkcja zwraca czytelny wynik odmowy;
-- próba utworzenia modelu w niedozwolonym stanie: `require` uniemożliwia utworzenie takiego obiektu.
+Dlaczego lista jest prywatna? Chcemy, aby to rejestr decydował, kiedy można dodawać lub usuwać graczy. To właśnie enkapsulacja z lekcji 10.
 
-Nie oznacza to, że każdy błąd musi być wyjątkiem. W menu błędne dane są normalnym zdarzeniem.
+Metoda `dodaj` w tym krótkim przykładzie ma typ `Unit`. Wykonuje czynność, ale nie informuje, czy udało się dodać gracza. W kolejnym etapie zmienimy ją tak, żeby zwracała `Boolean`.
 
-## 5. Operacje na kolekcji — nie zmieniaj starego stanu przedwcześnie
+## 4. Etap trzeci — dodawanie z kontrolą danych
 
-Z lekcji 12 znamy `find`, `map` i `filter`. Zastosujemy je do obiektów graczy.
+Co się stanie, jeżeli dodamy Alexa drugi raz albo spróbujemy przypisać graczowi minus pięć punktów? Program powinien umieć odmówić.
+
+W tym ćwiczeniu stosujemy proste zasady:
+
+- nick nie może być pusty ani składać się wyłącznie z białych znaków; nie może też zaczynać się ani kończyć białymi znakami (menu usuwa je przez `trim()`);
+- nie może zawierać średnika ani znaku końca wiersza, ponieważ wykorzystamy je w pliku;
+- nie dodajemy dwóch graczy z identycznym nickiem; rozróżniamy wielkość liter;
+- punkty nie mogą być ujemne.
+
+Nie odwzorowujemy zasad prawdziwych kont Minecraft. To rejestr edukacyjny.
 
 ```kotlin-run
-data class Gracz(val nick: String, val punkty: Int)
+data class Gracz(val nick: String, val punkty: Int = 0)
 
-fun main() {
-    val gracze = listOf(Gracz("Alex", 0), Gracz("Maja", 15))
-    val znaleziony = gracze.find { it.nick == "Alex" }
-    val zmienieni = gracze.map {
-        if (it.nick == "Alex") it.copy(punkty = 20) else it
+fun poprawnyNick(nick: String): Boolean =
+    nick.isNotBlank() && nick == nick.trim() && ';' !in nick && '\n' !in nick && '\r' !in nick
+
+class RejestrGraczy {
+    private val gracze = mutableListOf<Gracz>()
+
+    fun znajdz(nick: String): Gracz? {
+        return gracze.find { it.nick == nick }
     }
-    val pozostali = zmienieni.filter { it.nick != "Maja" }
 
-    println(znaleziony)
-    println(gracze)
-    println(zmienieni)
-    println(pozostali)
-}
-```
-
-Wynik:
-
-```text
-Gracz(nick=Alex, punkty=0)
-[Gracz(nick=Alex, punkty=0), Gracz(nick=Maja, punkty=15)]
-[Gracz(nick=Alex, punkty=20), Gracz(nick=Maja, punkty=15)]
-[Gracz(nick=Alex, punkty=20)]
-```
-
-`find` zwraca pierwszego pasującego gracza lub null. `map` tworzy nową listę; podmieniamy wyłącznie obiekt Alexa. `filter` tworzy listę bez Mai. W tym przykładzie oryginalna kolekcja pozostaje bez zmian, a model zawiera wyłącznie niemodyfikowalne właściwości.
-
-Dodanie nowego gracza można zapisać jako `gracze + Gracz("Lena", 5)`. Operator plus tworzy nową listę zawierającą dotychczasowe elementy oraz nowy obiekt.
-
-Do raportowania przyda się także sortowanie i sumowanie.
-
-```kotlin-run
-data class Gracz(val nick: String, val punkty: Int)
-
-fun main() {
-    val gracze = listOf(Gracz("Maja", 15), Gracz("Alex", 20))
-
-    println(gracze.sortedBy { it.nick }.map { it.nick })
-    println(gracze.sumOf { it.punkty.toLong() })
-}
-```
-
-Wynik:
-
-```text
-[Alex, Maja]
-35
-```
-
-`sortedBy` tworzy posortowaną listę według wybranej wartości. `sumOf` przekształca elementy w liczby i sumuje je. Każde punkty zamieniamy na `Long` przed sumowaniem, aby suma dwóch dużych wartości Int nie przepełniła się już przy dodawaniu.
-
-## 6. Podział odpowiedzialności — kto czym się zajmuje?
-
-W małym projekcie nadal moglibyśmy umieścić wszystko w `main()`. Jednak im więcej funkcji, tym trudniej znaleźć miejsce odpowiedzialne za konkretny problem.
-
-Ustalmy cztery główne odpowiedzialności:
-
-| Element | Odpowiedzialność |
-|---|---|
-| `Gracz` | Przechowuje nick i punkty oraz kontroluje poprawność własnego stanu. |
-| `RejestrGraczy` | Wyszukuje, dodaje, zmienia i usuwa graczy; pilnuje reguł rejestru. |
-| `MagazynGraczy` i `PlikGraczy` | Określają sposób pobierania i zapisywania danych; implementacja korzysta z pliku. |
-| `Menu` | Pobiera wpisy z konsoli, wybiera operację i prezentuje komunikaty. |
-
-Funkcja `main()` tworzy potrzebne obiekty i uruchamia menu.
-
-```text
-main()
-  └─ Menu
-       └─ RejestrGraczy
-            ├─ Gracz (model danych)
-            └─ MagazynGraczy (interfejs)
-                 └─ PlikGraczy (implementacja)
-```
-
-Menu nie musi znać formatu pliku. Magazyn nie powinien wyświetlać menu. Rejestr nie powinien pobierać danych przez `readln()` — otrzymuje je przez parametry.
-
-To nie są sztywne reguły dotyczące każdego programu. To świadomy podział, który w naszym projekcie pozwala łatwiej zmieniać i testować poszczególne elementy.
-
-## 7. Interfejs magazynu danych — umowa zamiast jednej implementacji
-
-W lekcji 10 poznaliśmy interfejsy. Rejestr będzie potrzebował dwóch funkcji: odczytania listy graczy i zapisania listy.
-
-```kotlin
-interface MagazynGraczy {
-    fun odczytaj(): List<Gracz>
-    fun zapisz(gracze: List<Gracz>)
-}
-```
-
-Interfejs nie wymaga korzystania z pliku. Mówi tylko, czego potrzebuje rejestr. Później możemy stworzyć inne implementacje, na przykład na potrzeby testów.
-
-Najpierw wykonajmy uproszczony przykład magazynu działającego w pamięci.
-
-```kotlin-run
-data class Gracz(val nick: String, val punkty: Int)
-
-interface MagazynGraczy {
-    fun odczytaj(): List<Gracz>
-    fun zapisz(gracze: List<Gracz>)
-}
-
-class MagazynPamieci : MagazynGraczy {
-    private var dane = emptyList<Gracz>()
-
-    override fun odczytaj(): List<Gracz> = dane.toList()
-
-    override fun zapisz(gracze: List<Gracz>) {
-        dane = gracze.toList()
-    }
-}
-
-fun main() {
-    val magazyn: MagazynGraczy = MagazynPamieci()
-    magazyn.zapisz(listOf(Gracz("Alex", 20)))
-    println(magazyn.odczytaj())
-}
-```
-
-Wynik:
-
-```text
-[Gracz(nick=Alex, punkty=20)]
-```
-
-Ten magazyn nie zachowuje informacji po zakończeniu programu. Jest jednak przydatny do testowania logiki bez pracy na dysku.
-
-W docelowym rejestrze przekażemy magazyn w konstruktorze:
-
-```kotlin
-class RejestrGraczy(private val magazyn: MagazynGraczy)
-```
-
-To przykład kompozycji poznanej w lekcji 11. Rejestr ma magazyn. Nie dziedziczy po magazynie. Przez parametr konstruktora przekazujemy mu obiekt, z którego ma korzystać.
-
-## 8. Trwały zapis — najpierw prosty plik tekstowy
-
-Dane w zmiennych i kolekcjach nie przeżyją zakończenia procesu. Żeby zachować rejestr między uruchomieniami, potrzebujemy trwałego zapisu.
-
-Na potrzeby tej lekcji użyjemy pliku UTF-8, w którym każdy gracz znajduje się w osobnym wierszu:
-
-```text
-Alex;20
-Maja;15
-```
-
-Średnik oddziela nick od punktów. Nasza walidacja zabrania średnika w nicku, więc nie pomylimy separatora z częścią danych. Nie jest to uniwersalny format CSV obsługujący cudzysłowy i dowolne pola. Jest to prosty, własny format tekstowy przeznaczony dla dwóch konkretnych wartości.
-
-### Pierwszy zapis i odczyt
-
-Przykład korzysta z katalogu tymczasowego utworzonego specjalnie dla tej demonstracji. Nie dotyka pliku projektu.
-
-```kotlin-run
-import java.nio.file.Files
-
-fun main() {
-    val katalog = Files.createTempDirectory("lekcja13-")
-    val plik = katalog.resolve("demo.txt")
-
-    try {
-        Files.write(plik, listOf("Alex;20", "Maja;15"), Charsets.UTF_8)
-        val linie = Files.readAllLines(plik, Charsets.UTF_8)
-
-        for (linia in linie) {
-            println(linia)
+    fun dodaj(nick: String, punkty: Int): Boolean {
+        if (!poprawnyNick(nick) || punkty < 0 || znajdz(nick) != null) {
+            return false
         }
+
+        gracze.add(Gracz(nick, punkty))
+        return true
+    }
+
+    fun lista(): List<Gracz> = gracze.toList()
+}
+
+fun main() {
+    val rejestr = RejestrGraczy()
+
+    println(rejestr.dodaj("Alex", 20))
+    println(rejestr.dodaj("Alex", 99))
+    println(rejestr.dodaj("Maja", -5))
+    println(rejestr.dodaj("Maja", 15))
+    println(rejestr.lista())
+}
+```
+
+Wynik:
+
+```text
+true
+false
+false
+true
+[Gracz(nick=Alex, punkty=20), Gracz(nick=Maja, punkty=15)]
+```
+
+Funkcja `isNotBlank()` sprawdza, czy tekst zawiera co najmniej jeden znak inny niż biały znak. Porównanie `nick == nick.trim()` pilnuje, by odczytany z pliku nick nie zawierał spacji na początku lub końcu. Zapis `!in` oznacza „nie należy do” — tutaj sprawdzamy, czy tekst nie zawiera średnika lub znaku nowego wiersza.
+
+W metodzie `znajdz` używamy znanej z lekcji 12 funkcji `find`. Jeżeli gracz nie istnieje, otrzymujemy `null`. Jeśli istnieje, dostajemy jego obiekt.
+
+Metoda dodaj zwraca false, gdy choć jeden warunek jest nieprawidłowy. Wtedy `return` kończy metodę przed dodaniem obiektu. W przeciwnym razie obiekt trafia do listy, a metoda zwraca true.
+
+Porównaj to z poprzednim etapem. Wcześniejsza metoda Unit tylko dodawała. Teraz metoda Boolean dodaje i informuje o wyniku. Nie potrzebujemy tutaj wyjątków ani specjalnej klasy wyników.
+
+## 5. Etap czwarty — zmiana, usuwanie i suma
+
+Rejestr potrafi już dodawać graczy. Czas na pozostałe operacje. W poniższym przykładzie mamy gotową klasę rejestru, ale nadal nie zapisujemy plików ani nie pobieramy danych z konsoli.
+
+```kotlin-run
+data class Gracz(val nick: String, val punkty: Int = 0)
+
+fun poprawnyNick(nick: String): Boolean =
+    nick.isNotBlank() && nick == nick.trim() && ';' !in nick && '\n' !in nick && '\r' !in nick
+
+class RejestrGraczy(poczatkowi: List<Gracz> = emptyList()) {
+    private val gracze = poczatkowi.toMutableList()
+
+    fun dodaj(nick: String, punkty: Int): Boolean {
+        if (!poprawnyNick(nick) || punkty < 0 || znajdz(nick) != null) {
+            return false
+        }
+        gracze.add(Gracz(nick, punkty))
+        return true
+    }
+
+    fun znajdz(nick: String): Gracz? = gracze.find { it.nick == nick }
+
+    fun lista(): List<Gracz> = gracze.toList()
+
+    fun zmienPunkty(nick: String, punkty: Int): Boolean {
+        val indeks = gracze.indexOfFirst { it.nick == nick }
+        if (indeks == -1 || punkty < 0) return false
+        gracze[indeks] = gracze[indeks].copy(punkty = punkty)
+        return true
+    }
+
+    fun usun(nick: String): Boolean {
+        val gracz = znajdz(nick) ?: return false
+        return gracze.remove(gracz)
+    }
+
+    fun sumaPunktow(): Long = gracze.sumOf { it.punkty.toLong() }
+}
+
+fun main() {
+    val rejestr = RejestrGraczy()
+    rejestr.dodaj("Alex", 0)
+    rejestr.dodaj("Maja", 15)
+
+    println(rejestr.znajdz("Alex"))
+    println(rejestr.znajdz("Lena"))
+    println(rejestr.zmienPunkty("Alex", 20))
+    println(rejestr.sumaPunktow())
+    println(rejestr.usun("Maja"))
+    println(rejestr.lista())
+}
+```
+
+Wynik:
+
+```text
+Gracz(nick=Alex, punkty=0)
+null
+true
+35
+true
+[Gracz(nick=Alex, punkty=20)]
+```
+
+Przyjrzyjmy się nowym fragmentom.
+
+### Jak zmieniamy punkty?
+
+`indexOfFirst { it.nick == nick }` wyszukuje indeks pierwszego elementu spełniającego warunek. Jeśli go nie znajdzie, zwróci minus jeden. Nie próbujemy wtedy odczytać nieistniejącej pozycji listy.
+
+Jeśli gracz istnieje, a nowa liczba punktów nie jest ujemna, wstawiamy na jego miejsce kopię z nowymi punktami. Pozostałe obiekty zostają bez zmian.
+
+### Jak usuwamy gracza?
+
+Najpierw go wyszukujemy. Zapis `?: return false` kończy metodę, gdy wynik jest nullem. Jeśli mamy obiekt, metoda remove usuwa go z listy i zwraca informację o powodzeniu.
+
+### Jak liczymy sumę?
+
+`sumOf` sumuje wyniki wyrażenia dla kolejnych elementów listy. Każde punkty zamieniamy na Long, aby duża suma nie przekroczyła zakresu Int.
+
+### Dlaczego konstruktor przyjmuje listę?
+
+`poczatkowi: List<Gracz> = emptyList()` oznacza, że możemy rozpocząć od pustego rejestru albo przekazać mu wcześniej odczytanych graczy. `toMutableList()` tworzy osobną, modyfikowalną listę. W docelowym programie do konstruktora przekazujemy dane, które już zostały sprawdzone przy odczycie.
+
+Na tym etapie rejestr działa. Wyłącz program, uruchom go ponownie i zauważ, że nadal tworzy te same dane od początku. Zajmiemy się teraz zachowaniem ich na później.
+
+## 6. Etap piąty — nasz pierwszy zapis do pliku
+
+Zapis do pliku nie musi być skomplikowany. Na platformie JVM możemy skorzystać z klasy `File` oraz funkcji `writeText()` i `readText()`.
+
+```kotlin-run
+import java.io.File
+
+fun main() {
+    val plik = File.createTempFile("lekcja13-", ".txt")
+
+    try {
+        plik.writeText("Alex;20\nMaja;15")
+        println(plik.readText())
     } finally {
-        Files.deleteIfExists(plik)
-        Files.deleteIfExists(katalog)
+        plik.delete()
     }
 }
 ```
@@ -345,37 +313,66 @@ Alex;20
 Maja;15
 ```
 
-Nowe pojęcia:
+`import` pozwala użyć klasy File dostępnej na platformie JVM. Nie musimy instalować żadnej dodatkowej biblioteki.
 
-- `import` pozwala użyć klasy z biblioteki dostępnej na platformie JVM. Nie instalujemy dodatkowej zależności.
-- `Files.createTempDirectory` tworzy nowy katalog tymczasowy.
-- `resolve` wyznacza ścieżkę pliku wewnątrz katalogu.
-- `Files.write` zapisuje listę wierszy tekstu, a `readAllLines` wczytuje wszystkie wiersze jako listę napisów.
-- `Charsets.UTF_8` określa kodowanie tekstu po obu stronach.
-- `finally` służy tutaj do posprzątania utworzonego pliku i katalogu po zakończeniu demonstracji.
+W tym przykładzie tworzymy specjalny plik tymczasowy, zapisujemy dwa wiersze, odczytujemy je i próbujemy usunąć plik w bloku finally. Zrobiliśmy tak, aby nie nadpisywać żadnego własnego dokumentu.
 
-Przykład wymaga uprawnień do tworzenia plików. Jeśli edytor kursu ich nie udostępnia, uruchom przykład lokalnie.
+W docelowym programie użyjemy `File("gracze.txt")`. Taki zapis wskazuje plik o danej nazwie w katalogu roboczym programu. Samo stworzenie obiektu File nie tworzy jeszcze pliku na dysku.
 
-## 9. Zamieniamy wiersz tekstu na obiekt
+Metody File:
 
-Przy zapisie mamy obiekty graczy, a w pliku potrzebujemy napisów. Przy odczycie robimy odwrotnie.
+| Metoda | Co robi? |
+|---|---|
+| `exists()` | Sprawdza, czy ścieżka istnieje. |
+| `writeText(tekst)` | Tworzy plik lub zastępuje jego zawartość tekstem. |
+| `readText()` | Odczytuje cały tekst. |
+| `readLines()` | Odczytuje tekst jako listę wierszy. |
+
+Domyślnie odczyt i zapis tekstu korzystają z UTF-8. To sposób zapisywania znaków w pliku.
+
+**Uwaga:** writeText nie dopisuje tekstu do końca, tylko zastępuje zawartość. Testuj w osobnym katalogu. Nigdy nie używaj ważnego dokumentu jako pliku ćwiczeniowego.
+
+## 7. Jak zapisać obiekt jako tekst?
+
+Plik nie wie, czym jest nasza klasa Gracz. Najpierw musimy ustalić własny prosty format zapisu. Jeden gracz to jeden wiersz. Średnik oddziela nick od punktów.
 
 ```kotlin-run
-data class Gracz(val nick: String, val punkty: Int)
+data class Gracz(val nick: String, val punkty: Int = 0)
 
 fun main() {
-    val gracz = Gracz("Alex", 20)
-    val linia = "${gracz.nick};${gracz.punkty}"
-    println(linia)
+    val gracze = listOf(Gracz("Alex", 20), Gracz("Maja", 15))
 
+    val tekst = gracze.joinToString("\n") {
+        "${it.nick};${it.punkty}"
+    }
+
+    println(tekst)
+}
+```
+
+Wynik:
+
+```text
+Alex;20
+Maja;15
+```
+
+`joinToString` łączy elementy w jeden napis. Lambda mówi, jak każdy obiekt zamienić na tekst, a znak nowego wiersza (zapisywany w kodzie jako `\n`) oddziela poszczególne elementy.
+
+A jak z tekstu odtworzyć obiekt?
+
+```kotlin-run
+data class Gracz(val nick: String, val punkty: Int = 0)
+
+fun main() {
+    val linia = "Alex;20"
     val czesci = linia.split(';')
     val punkty = czesci.getOrNull(1)?.toIntOrNull()
 
     if (czesci.size == 2 && punkty != null) {
-        val odczytany = Gracz(czesci[0], punkty)
-        println(odczytany)
+        println(Gracz(czesci[0], punkty))
     } else {
-        println("Błędny wiersz.")
+        println("Niepoprawny wiersz.")
     }
 }
 ```
@@ -383,525 +380,404 @@ fun main() {
 Wynik:
 
 ```text
-Alex;20
 Gracz(nick=Alex, punkty=20)
 ```
 
-`split(';')` dzieli tekst według średników. Otrzymujemy listę dwóch tekstów. Pozycja zero zawiera Alex, a pozycja jeden napis 20.
+Funkcja split rozdziela tekst w miejscu średnika. Mamy więc dwa napisy: Alex i 20. Metoda getOrNull bezpiecznie odczytuje drugą część, jeśli istnieje. Funkcja toIntOrNull próbuje zamienić ją na liczbę. To konstrukcje, które już znamy.
 
-`getOrNull(1)` zwraca element o indeksie jeden, jeśli istnieje, albo null. Dzięki `?.toIntOrNull()` nie próbujemy konwertować brakującego elementu.
+Zmień napis w przykładzie na `"Alex;kot"`. Program powinien wypisać „Niepoprawny wiersz.”. W pełnym projekcie będziemy sprawdzać także pozostałe zasady rejestru.
 
-W tym krótkim przykładzie sprawdzamy format i konwersję. W pełnym projekcie będziemy sprawdzać także poprawność nicku, nieujemność punktów i powtórzenia nicków. W pliku nie może być błędnego wiersza, który zostałby cicho pominięty.
+## 8. Etap szósty — klasa odpowiedzialna za plik
 
-### Dlaczego nie pomijamy niepoprawnych wierszy?
+Skoro mamy już osobną klasę rejestru, utworzymy kolejną: PlikGraczy. Będzie miała tylko dwa zadania — odczyt i zapis. Otrzyma obiekt File w konstruktorze.
 
-Wyobraź sobie plik:
+Poniższy fragment dołącz do klas z etapu czwartego, jeśli chcesz pracować etapami. Nie uruchamiaj go osobno: potrzebuje klas Gracz i RejestrGraczy oraz importu File.
 
-```text
-Alex;20
-Maja;kot
+```kotlin
+class PlikGraczy(private val plik: File) {
+    fun odczytaj(): List<Gracz> {
+        if (!plik.exists()) return emptyList()
+        val rejestr = RejestrGraczy()
+        val linie = plik.readLines()
+
+        for (indeks in linie.indices) {
+            val czesci = linie[indeks].split(';')
+            val punkty = czesci.getOrNull(1)?.toIntOrNull()
+            if (czesci.size != 2 || punkty == null ||
+                !rejestr.dodaj(czesci[0], punkty)) {
+                throw IllegalArgumentException("Błędny wiersz ${indeks + 1}.")
+            }
+        }
+        return rejestr.lista()
+    }
+
+    fun zapisz(gracze: List<Gracz>) {
+        val tekst = gracze.joinToString("\n") { "${it.nick};${it.punkty}" }
+        plik.writeText(tekst)
+    }
+}
 ```
 
-Jeżeli wczytamy tylko Alexa, a następnie zapiszemy listę, utracimy wpis Mai. Dlatego nasz program zgłosi problem w wierszu drugim i **nie uruchomi rejestru**. Nie zmieni też zawartości pliku. Możemy go skopiować, poprawić świadomie i dopiero wtedy uruchomić program ponownie.
+Przejdźmy przez metodę odczytaj:
 
-Ważna różnica: brak pliku przy pierwszym uruchomieniu jest przewidywalną sytuacją. Błąd odczytu istniejącego pliku to zupełnie inny problem. Nie stosujemy tutaj ogólnego `catch` zwracającego pustą listę.
+1. Jeśli pliku jeszcze nie ma, zwracamy pustą listę.
+2. Tworzymy pomocniczy rejestr i pobieramy wiersze pliku.
+3. Pętla rozdziela każdy wiersz na części i próbuje odczytać punkty.
+4. Jeśli format jest poprawny, wywołujemy znaną już metodę dodaj, która sprawdza nick, punkty i duplikaty.
+5. Gdy chociaż jeden wiersz jest błędny, przerywamy odczyt, zgłaszając wyjątek z numerem wiersza.
+6. Jeśli wszystko się udało, zwracamy listę graczy.
 
-## 10. Wynik operacji — informacja dla menu, nie tylko true lub false
+Zapis `throw IllegalArgumentException(...)` oznacza świadome zgłoszenie problemu. W funkcji main przechwycimy wyjątek tak, jak w lekcji 8. Nie wprowadzamy specjalnego systemu obsługi błędów.
 
-W lekcji 11 poznaliśmy klasy zamknięte. Użyjemy ich do odróżniania udanej operacji od odmowy.
+Dlaczego nie pomijamy błędnego wiersza? Wyobraź sobie plik z poprawnym Alexem i błędną Mają. Gdyby program wczytał tylko Alexa, a potem zapisał listę, wpis Mai zostałby utracony. Wolimy odmówić startu i pozostawić plik bez zmian.
+
+Metoda zapisz jest krótsza. Tworzy tekst przez joinToString, a potem przekazuje go do writeText. To dokładnie to, co ćwiczyliśmy w poprzednich przykładach.
+
+## 9. Kto za co odpowiada?
+
+Zanim dodamy menu, zatrzymajmy się na chwilę. Nasz program będzie składał się z czterech elementów:
+
+| Element | Zadanie |
+|---|---|
+| Gracz | Dane jednej osoby: nick i punkty. |
+| RejestrGraczy | Przechowywanie i zmienianie listy graczy, walidacja. |
+| PlikGraczy | Wczytywanie i zapisywanie listy w pliku. |
+| Menu | Pobieranie danych od użytkownika i wyświetlanie komunikatów. |
+
+Funkcja main łączy te elementy.
+
+To prosta kompozycja. Menu korzysta z rejestru. Rejestr przechowuje obiekty Gracz. PlikGraczy potrafi zamienić listę graczy na tekst i odczytać ją ponownie. Nie musimy używać dziedziczenia ani interfejsów tylko dlatego, że poznaliśmy je wcześniej.
+
+**Najważniejsze pytanie:** jeśli chcemy zmienić sposób wyświetlania komunikatu, której klasy powinniśmy szukać? Menu. Jeśli chcemy zmienić zasady dodawania gracza — RejestrGraczy. Właśnie po to dzielimy odpowiedzialności.
+
+## 10. Etap siódmy — menu
+
+Menu z lekcji 8 opierało się na pętli while i instrukcji when. Tutaj wykorzystamy ten sam pomysł, ale będziemy wywoływać metody rejestru.
+
+Przykład pokazuje tylko dodawanie gracza, przeglądanie listy i kończenie programu. Nie korzysta jeszcze z pliku. Uruchom go, a następnie wybierz kolejno opcję 1, opcję 2 i 0.
 
 ```kotlin-run
-sealed class Wynik {
-    data class Sukces(val komunikat: String) : Wynik()
-    data class Blad(val komunikat: String) : Wynik()
-}
+data class Gracz(val nick: String, val punkty: Int = 0)
 
-fun sprawdzPunkty(punkty: Int): Wynik {
-    return if (punkty >= 0) {
-        Wynik.Sukces("Punkty są poprawne.")
-    } else {
-        Wynik.Blad("Punkty nie mogą być ujemne.")
+class RejestrGraczy {
+    private val gracze = mutableListOf<Gracz>()
+
+    fun dodaj(gracz: Gracz) {
+        gracze.add(gracz)
     }
+
+    fun lista(): List<Gracz> = gracze.toList()
 }
 
 fun main() {
-    val wyniki = listOf(sprawdzPunkty(0), sprawdzPunkty(-5))
-    for (wynik in wyniki) {
-        when (wynik) {
-            is Wynik.Sukces -> println(wynik.komunikat)
-            is Wynik.Blad -> println("Błąd: ${wynik.komunikat}")
+    val rejestr = RejestrGraczy()
+
+    while (true) {
+        println("1. Dodaj Alexa  2. Lista  0. Zakończ")
+        when (readlnOrNull()?.trim()) {
+            "1" -> rejestr.dodaj(Gracz("Alex", 20))
+            "2" -> println(rejestr.lista())
+            "0", null -> break
+            else -> println("Nieznana opcja.")
         }
     }
 }
 ```
 
-Wynik:
+Po wyborze opcji 2 zobaczysz:
 
 ```text
-Punkty są poprawne.
-Błąd: Punkty nie mogą być ujemne.
+[Gracz(nick=Alex, punkty=20)]
 ```
 
-Obie klasy mają komunikat, ale reprezentują różne rodzaje wyniku. Menu może wyświetlić je w odpowiedni sposób. Rejestr nie musi niczego wypisywać do konsoli.
+To uproszczona demonstracja menu, nie końcowa wersja rejestru. Nie sprawdza powtórzeń, ponieważ chcemy skupić się na samej pętli.
 
-## 11. Jak bezpiecznie zapisać zmianę?
+W kompletnym programie menu otrzyma rejestr w konstruktorze. Gdy użytkownik wybierze 1, poprosi o nick i punkty, a następnie wywoła metodę dodaj. Zależnie od wartości true albo false wyświetli odpowiedni komunikat.
 
-Załóżmy, że w rejestrze są Alex z zerem punktów i Maja z piętnastoma. Chcemy ustawić Alexowi dwadzieścia punktów.
+Zapis `?: continue` pozwala wrócić do początku pętli, jeśli użytkownik nie podał wartości. Opcja zero albo zakończenie wejścia spowoduje break, czyli opuszczenie pętli.
 
-Najpierw przygotowujemy nową listę zawierającą zmieniony obiekt. Następnie prosimy magazyn o zapisanie tej listy. Dopiero gdy zapis się powiedzie, ustawiamy nową listę jako bieżący stan rejestru i zwracamy sukces.
+## 11. Łączymy wszystkie etapy — kompletny program
 
-Jeśli podczas zapisu wystąpi `IOException`, zwracamy informację o błędzie. Nie podmieniamy listy w pamięci.
+Utwórz nowy projekt Kotlin/JVM w IntelliJ IDEA lub osobny katalog testowy. Wklej **tylko** poniższy program do Main.kt. Nie doklejaj wcześniejszych przykładów — zawierają klasy o tych samych nazwach.
 
-Ważna jest też kolejność działań na dysku. Bezpośrednie nadpisanie jedynego pliku może usunąć poprzednią zawartość, zanim zakończy się zapisywanie nowej.
-
-W docelowym programie:
-
-1. Tworzymy plik tymczasowy w tym samym katalogu, w którym znajduje się plik docelowy.
-2. Zapisujemy w nim pełną nową listę graczy.
-3. Próbujemy zastąpić plik docelowy gotowym plikiem przez `Files.move` z opcjami `REPLACE_EXISTING` i `ATOMIC_MOVE`.
-4. Usuwamy ewentualny pozostały plik tymczasowy w `finally`.
-
-`ATOMIC_MOVE` żąda operacji atomowej: inne odczyty nie powinny obserwować częściowo podmienionego pliku. Nie każdy system plików obsługuje taką operację albo atomowe zastąpienie istniejącego celu. Wtedy zapis może zakończyć się błędem — celowo nie przechodzimy automatycznie na nieatomowy zapis.
-
-To **projekt edukacyjny dla jednej uruchomionej instancji**, nie pełny system bazodanowy. Nie zapewniamy blokad między procesami, ochrony przed wszystkimi rodzajami awarii sprzętu, synchronizacji danych na dysk po utracie zasilania ani automatycznych kopii zapasowych. Nie uruchamiaj dwóch kopii korzystających z tego samego pliku. Przed eksperymentami wykonaj kopię danych.
-
-Nie musisz jeszcze pamiętać całego API Files. Ważniejsze jest zrozumienie, dlaczego nie zastępujemy poprawnych danych na początku operacji.
-
-## 12. Projekt końcowy — kompletny program
-
-Utwórz osobny projekt Kotlin/JVM lub skorzystaj z poprzedniego, ale pracuj w nowym katalogu testowym. Wklej cały poniższy kod do jednego pliku `Main.kt`. To kompletny program; nie doklejaj wcześniejszych przykładów z klasą Gracz lub funkcją main.
+Możesz również pobrać [gotowy plik Main.kt](../projekty/13_rejestr_graczy/Main.kt).
 
 ```kotlin-run
 import java.io.File
 import java.io.IOException
-import java.nio.file.Files
-import java.nio.file.NoSuchFileException
-import java.nio.file.StandardCopyOption
 
-fun poprawnyNick(nick: String): Boolean {
-    return nick.length in 3..16 && nick.all { znak ->
-        znak in 'a'..'z' || znak in 'A'..'Z' || znak in '0'..'9' || znak == '_'
-    }
-}
+data class Gracz(val nick: String, val punkty: Int = 0)
 
-data class Gracz(val nick: String, val punkty: Int = 0) {
-    init {
-        require(poprawnyNick(nick)) { "Niepoprawny nick: $nick" }
-        require(punkty >= 0) { "Punkty nie mogą być ujemne." }
-    }
-}
+fun poprawnyNick(nick: String): Boolean =
+    nick.isNotBlank() && nick == nick.trim() && ';' !in nick && '\n' !in nick && '\r' !in nick
 
-interface MagazynGraczy {
-    fun odczytaj(): List<Gracz>
-    fun zapisz(gracze: List<Gracz>)
-}
+class RejestrGraczy(poczatkowi: List<Gracz> = emptyList()) {
+    private val gracze = poczatkowi.toMutableList()
 
-class PlikGraczy(private val plik: File) : MagazynGraczy {
-    override fun odczytaj(): List<Gracz> {
-        val linie = try {
-            Files.readAllLines(plik.toPath(), Charsets.UTF_8)
-        } catch (e: NoSuchFileException) {
-            return emptyList()
+    fun dodaj(nick: String, punkty: Int): Boolean {
+        if (!poprawnyNick(nick) || punkty < 0 || znajdz(nick) != null) {
+            return false
         }
-
-        val gracze = mutableListOf<Gracz>()
-        val nicki = mutableSetOf<String>()
-
-        for ((indeks, linia) in linie.withIndex()) {
-            val czesci = linia.split(';')
-            val punkty = czesci.getOrNull(1)?.toIntOrNull()
-            require(czesci.size == 2 && poprawnyNick(czesci[0]) &&
-                    punkty != null && punkty >= 0) {
-                "Niepoprawne dane w wierszu ${indeks + 1}."
-            }
-            require(nicki.add(czesci[0])) {
-                "Powtórzony nick w wierszu ${indeks + 1}."
-            }
-            gracze.add(Gracz(czesci[0], punkty))
-        }
-        return gracze
+        gracze.add(Gracz(nick, punkty))
+        return true
     }
-
-    override fun zapisz(gracze: List<Gracz>) {
-        val cel = plik.absoluteFile.toPath()
-        val tymczasowy = Files.createTempFile(cel.parent, "gracze-", ".tmp")
-        try {
-            val linie = gracze.map { "${it.nick};${it.punkty}" }
-            Files.write(tymczasowy, linie, Charsets.UTF_8)
-            Files.move(tymczasowy, cel,
-                StandardCopyOption.REPLACE_EXISTING,
-                StandardCopyOption.ATOMIC_MOVE)
-        } finally {
-            Files.deleteIfExists(tymczasowy)
-        }
-    }
-}
-
-sealed class Wynik {
-    data class Sukces(val komunikat: String) : Wynik()
-    data class Blad(val komunikat: String) : Wynik()
-}
-
-class RejestrGraczy(private val magazyn: MagazynGraczy) {
-    private var gracze = magazyn.odczytaj().toList()
-
-    fun lista(): List<Gracz> = gracze.sortedBy { it.nick }
 
     fun znajdz(nick: String): Gracz? = gracze.find { it.nick == nick }
 
-    fun dodaj(nick: String, punkty: Int): Wynik {
-        if (!poprawnyNick(nick)) return Wynik.Blad("Niepoprawny nick.")
-        if (punkty < 0) return Wynik.Blad("Punkty nie mogą być ujemne.")
-        if (znajdz(nick) != null) return Wynik.Blad("Gracz już istnieje.")
-        return zapiszZmiane(gracze + Gracz(nick, punkty), "Dodano: $nick")
+    fun lista(): List<Gracz> = gracze.toList()
+
+    fun zmienPunkty(nick: String, punkty: Int): Boolean {
+        val indeks = gracze.indexOfFirst { it.nick == nick }
+        if (indeks == -1 || punkty < 0) return false
+        gracze[indeks] = gracze[indeks].copy(punkty = punkty)
+        return true
     }
 
-    fun ustawPunkty(nick: String, punkty: Int): Wynik {
-        val gracz = znajdz(nick) ?: return Wynik.Blad("Nie znaleziono gracza.")
-        if (punkty < 0) return Wynik.Blad("Punkty nie mogą być ujemne.")
-        val nowaLista = gracze.map {
-            if (it.nick == nick) gracz.copy(punkty = punkty) else it
-        }
-        return zapiszZmiane(nowaLista, "Zmieniono punkty: $nick")
-    }
-
-    fun usun(nick: String): Wynik {
-        if (znajdz(nick) == null) return Wynik.Blad("Nie znaleziono gracza.")
-        val nowaLista = gracze.filter { it.nick != nick }
-        return zapiszZmiane(nowaLista, "Usunięto: $nick")
+    fun usun(nick: String): Boolean {
+        val gracz = znajdz(nick) ?: return false
+        return gracze.remove(gracz)
     }
 
     fun sumaPunktow(): Long = gracze.sumOf { it.punkty.toLong() }
+}
 
-    private fun zapiszZmiane(nowaLista: List<Gracz>, komunikat: String): Wynik {
-        return try {
-            magazyn.zapisz(nowaLista)
-            gracze = nowaLista
-            Wynik.Sukces(komunikat)
-        } catch (e: IOException) {
-            Wynik.Blad("Nie udało się zapisać danych: ${e.message}")
+class PlikGraczy(private val plik: File) {
+    fun odczytaj(): List<Gracz> {
+        if (!plik.exists()) return emptyList()
+        val rejestr = RejestrGraczy()
+        val linie = plik.readLines()
+
+        for (indeks in linie.indices) {
+            val czesci = linie[indeks].split(';')
+            val punkty = czesci.getOrNull(1)?.toIntOrNull()
+            if (czesci.size != 2 || punkty == null ||
+                !rejestr.dodaj(czesci[0], punkty)) {
+                throw IllegalArgumentException("Błędny wiersz ${indeks + 1}.")
+            }
         }
+        return rejestr.lista()
+    }
+
+    fun zapisz(gracze: List<Gracz>) {
+        val tekst = gracze.joinToString("\n") { "${it.nick};${it.punkty}" }
+        plik.writeText(tekst)
     }
 }
 
 class Menu(private val rejestr: RejestrGraczy) {
-    private fun nick(): String? {
+    private fun pobierzNick(): String? {
         print("Podaj nick: ")
         return readlnOrNull()?.trim()
     }
 
-    private fun punkty(): Int? {
+    private fun pobierzPunkty(): Int? {
         print("Podaj punkty: ")
-        val liczba = readlnOrNull()?.trim()?.toIntOrNull()
-        if (liczba == null) println("Niepoprawna liczba całkowita.")
-        return liczba
-    }
-
-    private fun pokazWynik(wynik: Wynik) {
-        when (wynik) {
-            is Wynik.Sukces -> println(wynik.komunikat)
-            is Wynik.Blad -> println("Błąd: ${wynik.komunikat}")
-        }
-    }
-
-    private fun dodaj() {
-        val n = nick() ?: return
-        val p = punkty() ?: return
-        pokazWynik(rejestr.dodaj(n, p))
+        val punkty = readlnOrNull()?.trim()?.toIntOrNull()
+        if (punkty == null) println("Niepoprawna liczba.")
+        return punkty
     }
 
     private fun pokazListe() {
         val gracze = rejestr.lista()
         if (gracze.isEmpty()) println("Rejestr jest pusty.")
-        for (gracz in gracze) println("${gracz.nick} — ${gracz.punkty} pkt.")
-        println("Liczba graczy: ${gracze.size}")
-    }
-
-    private fun wyszukaj() {
-        val n = nick() ?: return
-        val gracz = rejestr.znajdz(n)
-        if (gracz == null) println("Nie znaleziono gracza.")
-        else println("${gracz.nick} — ${gracz.punkty} pkt.")
-    }
-
-    private fun zmienPunkty() {
-        val n = nick() ?: return
-        val p = punkty() ?: return
-        pokazWynik(rejestr.ustawPunkty(n, p))
-    }
-
-    private fun usun() {
-        val n = nick() ?: return
-        pokazWynik(rejestr.usun(n))
+        for (gracz in gracze) println("${gracz.nick}: ${gracz.punkty} pkt.")
     }
 
     fun uruchom() {
         while (true) {
-            println("\n===== REJESTR GRACZY =====")
-            println("1. Dodaj gracza")
-            println("2. Pokaż graczy")
-            println("3. Wyszukaj gracza")
-            println("4. Zmień punkty")
-            println("5. Usuń gracza")
-            println("6. Suma punktów")
-            println("0. Zakończ")
-            print("Wybierz opcję: ")
+            println("\n1. Dodaj  2. Lista  3. Szukaj")
+            println("4. Zmień punkty  5. Usuń  6. Suma  0. Zakończ")
+            print("Wybierz: ")
+
             when (readlnOrNull()?.trim()) {
-                "1" -> dodaj()
+                "1" -> {
+                    val nick = pobierzNick() ?: continue
+                    val punkty = pobierzPunkty() ?: continue
+                    if (rejestr.dodaj(nick, punkty)) println("Dodano gracza.")
+                    else println("Nie można dodać gracza.")
+                }
                 "2" -> pokazListe()
-                "3" -> wyszukaj()
-                "4" -> zmienPunkty()
-                "5" -> usun()
+                "3" -> {
+                    val nick = pobierzNick() ?: continue
+                    val gracz = rejestr.znajdz(nick)
+                    if (gracz == null) println("Nie znaleziono gracza.")
+                    else println("${gracz.nick}: ${gracz.punkty} pkt.")
+                }
+                "4" -> {
+                    val nick = pobierzNick() ?: continue
+                    val punkty = pobierzPunkty() ?: continue
+                    if (rejestr.zmienPunkty(nick, punkty)) println("Zmieniono punkty.")
+                    else println("Nie można zmienić punktów.")
+                }
+                "5" -> {
+                    val nick = pobierzNick() ?: continue
+                    if (rejestr.usun(nick)) println("Usunięto gracza.")
+                    else println("Nie znaleziono gracza.")
+                }
                 "6" -> println("Suma punktów: ${rejestr.sumaPunktow()}")
                 "0", null -> break
                 else -> println("Nieznana opcja.")
             }
         }
-        println("Do zobaczenia!")
     }
 }
 
 fun main() {
     val plik = File("gracze.txt")
-    val rejestr = try {
-        RejestrGraczy(PlikGraczy(plik))
+    val magazyn = PlikGraczy(plik)
+    val gracze = try {
+        magazyn.odczytaj()
     } catch (e: IOException) {
-        println("Nie uruchomiono rejestru: ${e.message}")
+        println("Nie udało się odczytać pliku: ${e.message}")
         return
     } catch (e: IllegalArgumentException) {
-        println("Nie uruchomiono rejestru: ${e.message}")
+        println("Nie udało się wczytać danych: ${e.message}")
         return
     }
+
+    val rejestr = RejestrGraczy(gracze)
     println("Plik danych: ${plik.absolutePath}")
     Menu(rejestr).uruchom()
+
+    try {
+        magazyn.zapisz(rejestr.lista())
+        println("Dane zapisane. Do zobaczenia!")
+    } catch (e: IOException) {
+        println("Błąd zapisu: ${e.message}. Dane mogły nie zostać zapisane.")
+    }
 }
 ```
 
-### Jak prześledzić program bez czytania wszystkiego naraz?
+Nie zniechęcaj się długością programu. Większość instrukcji poznaliśmy w krótkich przykładach. Znajdź w kodzie cztery klasy i funkcję main. Spróbuj opisać je własnymi słowami.
 
-Zacznij od `main()`. Jest ostatnią funkcją w pliku, ale to od niej zaczyna się wykonanie.
+### Co dzieje się po uruchomieniu?
 
-1. `File("gracze.txt")` wskazuje plik w katalogu roboczym procesu. Sama konstrukcja File nie tworzy jeszcze pliku.
-2. Tworzymy `PlikGraczy`, a następnie przekazujemy go do `RejestrGraczy`.
-3. Podczas inicjalizacji rejestru magazyn próbuje odczytać listę. Brak pliku (`NoSuchFileException`) daje pustą listę. Inny błąd odczytu lub walidacji przerywa start programu.
-4. Jeżeli inicjalizacja się powiedzie, wyświetlamy absolutną ścieżkę pliku i uruchamiamy menu.
-5. `Menu` przechodzi do pętli i czeka na wybór użytkownika.
+Najpierw main tworzy obiekt PlikGraczy i próbuje odczytać dane. Jeśli odczyt się nie uda, program informuje o błędzie i kończy pracę bez uruchamiania menu. Jeśli pliku nie ma, otrzymuje pustą listę.
 
-Wczytywanie danych nie dzieje się po wybraniu opcji 2. Dane są wczytane podczas tworzenia rejestru, a opcja 2 wyświetla bieżący stan.
+Następnie tworzy rejestr, przekazując mu wczytane dane. Wyświetla pełną ścieżkę pliku, aby łatwo można go było znaleźć, i uruchamia menu.
 
-### Prześledź funkcję dodawania
+Podczas pracy menu wywołuje metody rejestru. Na przykład dodanie gracza zmienia listę w pamięci, a wyświetlenie listy ją odczytuje.
 
-Wpisujesz 1 w menu, potem nick Alex, potem 0 punktów. Menu odczytuje tekst i konwertuje punkty. Jeżeli konwersja się nie uda, kończy bieżącą operację.
+Gdy wybierzesz zero, menu kończy działanie. Dopiero wtedy main zapisuje bieżącą listę do pliku. Przy udanym zapisie otrzymasz komunikat „Dane zapisane. Do zobaczenia!”.
 
-W rejestrze metoda `dodaj` sprawdza nick, punkty i powtórzenia. Jeżeli wszystkie warunki są spełnione, przygotowuje nową listę. Metoda `zapiszZmiane` wywołuje zapis magazynu. Po sukcesie podmienia listę w pamięci i zwraca `Wynik.Sukces`.
+**Zapisujemy przy normalnym wyjściu, nie po każdej operacji.** To świadome uproszczenie tego ćwiczenia. Jeśli przerwiesz aplikację przyciskiem Stop, może nie dojść do zapisu. Zwykłe writeText nie jest też odporne na przerwanie podczas zapisywania. Dlatego pracuj na testowych danych, nie uruchamiaj dwóch kopii na tym samym pliku i zachowaj kopię ważnych informacji. Bardziej niezawodny zapis poznamy później.
 
-Menu nie zapisuje pliku samodzielnie. Otrzymuje wynik i pokazuje jego komunikat.
+## 12. Sprawdź program krok po kroku
 
-### Prześledź aktualizację i usuwanie
+### Próba 1 — dodaj dwóch graczy
 
-`ustawPunkty` najpierw znajduje gracza, a potem przygotowuje nową listę przez `map`. Kopiuje wyłącznie właściwy obiekt, zmieniając jego punkty.
+Rozpocznij w katalogu bez pliku gracze.txt.
 
-`usun` sprawdza, czy gracz istnieje. `filter` tworzy listę bez tego nicku. Obie operacje korzystają z tej samej funkcji `zapiszZmiane`. Nie powtarzamy kodu zapisu dla każdej komendy.
-
-### Prześledź odczyt pliku
-
-`withIndex()` pozwala otrzymać indeks wiersza i sam wiersz. Zapis `(indeks, linia)` rozdziela te dwie informacje. Indeks zaczyna się od zera, dlatego w komunikacie dodajemy jeden.
-
-Każdy wiersz musi zawierać dokładnie dwie części. Punkty muszą być liczbą i nie mogą być ujemne. Nick przechodzi tę samą walidację, co dane z menu.
-
-Zbiór nicków wykorzystuje `add`, które zwraca false, gdy element już istnieje. Dzięki temu wykrywamy duplikaty również podczas odczytu pliku.
-
-`require` powoduje przerwanie odczytu, gdy reguły nie zostały spełnione. Funkcja main przechwytuje `IllegalArgumentException` i informuje o problemie. Nie tworzy wtedy menu.
-
-### Gdzie znajduje się plik?
-
-Program wypisuje jego ścieżkę bezwzględną przy uruchomieniu. Otwórz wskazany plik po wykonaniu pierwszej poprawnej zmiany. W IntelliJ IDEA katalog roboczy można sprawdzić w konfiguracji Run/Debug. Nie zawsze jest to katalog, w którym znajduje się Main.kt.
-
-Nie zmieniaj ręcznie pliku, gdy program działa — rejestr przechowuje stan w pamięci i przy następnym zapisie mógłby nadpisać ręczne zmiany.
-
-## 13. Testujemy aplikację krok po kroku
-
-### Test A — od pustego rejestru do dwóch graczy
-
-Rozpocznij w nowym katalogu, w którym nie ma pliku gracze.txt.
-
-| Opcja | Wpisy | Oczekiwany rezultat |
+| Opcja | Co wpisujesz? | Co powinno się stać? |
 |---|---|---|
-| 2 | — | Rejestr jest pusty, liczba graczy: 0. |
-| 1 | Alex, 0 | Dodano: Alex. |
-| 1 | Maja, 15 | Dodano: Maja. |
-| 3 | Alex | Alex — 0 pkt. |
-| 4 | Alex, 20 | Zmieniono punkty: Alex. |
-| 6 | — | Suma punktów: 35. |
-| 2 | — | Alex — 20 pkt.; Maja — 15 pkt.; liczba graczy: 2. |
-| 0 | — | Do zobaczenia! |
+| 2 | — | Rejestr jest pusty. |
+| 1 | Alex, 0 | Dodano gracza. |
+| 1 | Maja, 15 | Dodano gracza. |
+| 3 | Alex | Alex: 0 pkt. |
+| 4 | Alex, 20 | Zmieniono punkty. |
+| 6 | — | Suma punktów: 35 |
+| 2 | — | Alex: 20 pkt. oraz Maja: 15 pkt. |
+| 0 | — | Dane zapisane. Do zobaczenia! |
 
-Po zakończeniu plik powinien zawierać dwa wiersze:
+Na ekranie zobaczysz menu pomiędzy operacjami. W tabeli pokazano najważniejsze komunikaty.
+
+Po wybraniu zera znajdź plik w katalogu wskazanym na początku programu. Jego treść powinna wyglądać tak:
 
 ```text
 Alex;20
 Maja;15
 ```
 
-Menu pojawia się po każdej operacji. W tabeli pokazujemy najważniejsze rezultaty, bez powtarzania całego menu.
+### Próba 2 — uruchom program drugi raz
 
-### Test B — restart i usuwanie
+Nie zmieniaj katalogu roboczego i nie usuwaj pliku. Wybierz 2 i 6. Powinni pojawić się Alex, Maja i suma 35.
 
-Uruchom aplikację ponownie w tym samym katalogu roboczym. Wybierz 2 i 6. Obie informacje muszą być takie same, jak przed zamknięciem: dwóch graczy i 35 punktów.
-
-Wybierz 5, wpisz Maja. Następnie ponownie wybierz 5 i wpisz Maja. Pierwsze usuwanie powinno się udać, drugie powinno zwrócić błąd. Wybierz 2 i sprawdź, czy pozostał wyłącznie Alex z 20 punktami. W pliku pozostanie:
+Następnie wybierz 5 i wpisz Maja. Wybierz 2. Pozostanie Alex z 20 punktami. Po wybraniu 0 plik będzie zawierał jeden wiersz:
 
 ```text
 Alex;20
 ```
 
-### Test C — nieprawidłowe dane
+### Próba 3 — błędne dane
 
-Wykonuj te próby pojedynczo, gdy istnieje Alex.
+Mając w rejestrze Alexa, spróbuj:
 
-| Próba | Oczekiwany rezultat |
+| Opcja i dane | Oczekiwany rezultat |
 |---|---|
-| 1, Alex, 99 | Błąd: Gracz już istnieje. |
-| 1, A;B, 5 | Błąd: Niepoprawny nick. |
-| 1, Lena, -5 | Błąd: Punkty nie mogą być ujemne. |
-| 1, Lena, kot | Niepoprawna liczba całkowita. |
-| 1, Lena, 2147483648 | Niepoprawna liczba całkowita (poza zakresem Int). |
-| 4, Lena, 7 | Błąd: Nie znaleziono gracza. |
+| 1, Alex, 99 | Nie można dodać gracza. |
+| 1, A;B, 5 | Nie można dodać gracza. |
+| 1, Lena, -5 | Nie można dodać gracza. |
+| 1, Lena, kot | Niepoprawna liczba. |
 | 3, Lena | Nie znaleziono gracza. |
+| 4, Lena, 7 | Nie można zmienić punktów. |
 | 9 | Nieznana opcja. |
 
-Plik i stan rejestru powinny pozostać bez zmian. Przy dodawaniu program najpierw pobiera oba pola, a dopiero później sprawdza reguły rejestru.
+Lista nadal powinna zawierać wyłącznie Alexa z 20 punktami.
 
-### Test D — duże wartości
+### Próba 4 — błędny plik
 
-Dodaj Lenę z 2147483647 punktami, gdy Alex ma 20 punktów. Wybierz 6.
-
-```text
-Suma punktów: 2147483667
-```
-
-Suma jest większa niż maksymalna dodatnia wartość Int. Dzięki konwersji składników na Long otrzymujemy poprawny wynik.
-
-### Test E — uszkodzony plik
-
-Zakończ program i wykonaj kopię pliku. Zastąp **wyłącznie testowy** plik gracze.txt następującą zawartością:
+Zakończ program, skopiuj plik testowy, a następnie zmień jego treść na:
 
 ```text
 Alex;20
 Maja;kot
 ```
 
-Po uruchomieniu programu oczekujemy:
+Uruchom aplikację. Oczekiwany komunikat:
 
 ```text
-Nie uruchomiono rejestru: Niepoprawne dane w wierszu 2.
+Nie udało się wczytać danych: Błędny wiersz 2.
 ```
 
-Menu nie powinno się pojawić. Sprawdź, czy oba wiersze nadal znajdują się w pliku.
+Menu nie powinno się uruchomić. Sprawdź, czy plik nadal ma oba wiersze. Po zakończeniu próby przywróć poprawną kopię.
 
-Wypróbuj również powtórzony nick:
+## 13. Porządkujemy pliki projektu
 
-```text
-Alex;20
-Alex;12
-```
-
-Oczekujemy komunikatu o powtórzonym nicku w wierszu 2. Po teście przywróć kopię prawidłowych danych.
-
-### Test F — co jeśli magazyn nie może zapisać danych?
-
-Nie musimy specjalnie psuć uprawnień do katalogu. Interfejs pozwala stworzyć implementację, która celowo zgłasza wyjątek.
-
-W projekcie, poza istniejącymi klasami, możesz dodać następujący fragment. Na czas próby **zastąp** funkcję main z projektu poniższą funkcją, a potem przywróć ją.
-
-```kotlin
-class NiedostepnyMagazyn : MagazynGraczy {
-    override fun odczytaj(): List<Gracz> =
-        listOf(Gracz("Alex", 20))
-
-    override fun zapisz(gracze: List<Gracz>) {
-        throw IOException("Testowy błąd zapisu")
-    }
-}
-
-fun main() {
-    val rejestr = RejestrGraczy(NiedostepnyMagazyn())
-    val wynik = rejestr.ustawPunkty("Alex", 99)
-
-    println(wynik)
-    println(rejestr.znajdz("Alex"))
-}
-```
-
-Wynik:
-
-```text
-Blad(komunikat=Nie udało się zapisać danych: Testowy błąd zapisu)
-Gracz(nick=Alex, punkty=20)
-```
-
-To celowo wywołany wyjątek przez `throw`. Nie zmieniamy prawdziwych plików. Sprawdzamy, czy rejestr właściwie reaguje na błąd magazynu. Punkty nadal wynoszą dwadzieścia, a operacja zwraca odmowę.
-
-To prosta forma sprawdzania zachowania programu z zastępczym obiektem. Do automatycznych testów jednostkowych wrócimy na dalszym etapie kursu.
-
-## 14. Rozdzielanie klas na pliki
-
-Dotychczas wszystkie klasy były w Main.kt, ponieważ dzięki temu można łatwo uruchomić pojedynczy przykład. W rzeczywistym projekcie wiele klas w jednym dużym pliku utrudnia nawigację.
-
-Gdy program działa, wykonaj porządkowanie bez zmiany zachowania:
+Kiedy program działa, możesz przenieść klasy do osobnych plików:
 
 ```text
 src/main/kotlin/
 ├── Main.kt
 ├── Gracz.kt
-├── MagazynGraczy.kt
-├── PlikGraczy.kt
-├── Wynik.kt
 ├── RejestrGraczy.kt
+├── PlikGraczy.kt
 └── Menu.kt
 ```
 
-Przenieś do Gracz.kt klasę Gracz oraz funkcję poprawnyNick. Do pozostałych plików przenieś odpowiadające im deklaracje. W Main.kt pozostaw funkcję main i importy File oraz IOException. PlikGraczy.kt potrzebuje importów File, Files, NoSuchFileException i StandardCopyOption. RejestrGraczy.kt potrzebuje IOException.
+W Gracz.kt umieść klasę Gracz. Funkcję poprawnyNick umieść razem z RejestrGraczy. W PlikGraczy.kt dodaj import java.io.File. W Main.kt zostaw funkcję main oraz oba importy.
 
-Zachowaj wszystkie pliki w tym samym pakiecie. Jeśli projekt nie ma deklaracji `package`, nie dodawaj jej tylko do części plików. Jeśli już jej używasz, zachowaj wspólną nazwę.
+Wszystkie pliki muszą należeć do tego samego pakietu. Jeśli wcześniej nie używałaś deklaracji package, nie musisz jej teraz dodawać.
 
-Usuń przeniesione definicje z Main.kt — w przeciwnym razie pojawi się konflikt deklaracji. Po rozdzieleniu uruchom program i powtórz test A i B w osobnym katalogu. Taką zmianę struktury bez zmiany zachowania nazywamy refaktoryzacją.
+Po przeniesieniu definicji usuń ich stare kopie z Main.kt. Uruchom program i powtórz próbę zapisu i odczytu. Przenoszenie działającego kodu w celu poprawy organizacji nazywamy refaktoryzacją. Nie zmieniamy w tym kroku zasad działania aplikacji.
 
-Na razie nie dzielimy projektu na moduły Gradle i nie budujemy dodatkowych warstw. Tematy warsztatu i budowania aplikacji są przewidziane w lekcji 14.
-
-## 15. Typowe problemy i debugowanie
+## 14. Gdy coś nie działa
 
 | Objaw | Co sprawdzić? |
 |---|---|
-| Rejestr po restarcie jest pusty | Sprawdź wypisaną absolutną ścieżkę pliku i katalog roboczy. |
-| Menu nie pojawia się | Przeczytaj komunikat startowy; nie zastępuj uszkodzonych danych pustą listą. |
-| Plik nie powstaje po samym uruchomieniu | W projekcie plik powstaje przy pierwszej udanej zmianie. |
-| Zapis zwraca błąd | Sprawdź uprawnienia, wolne miejsce i obsługę atomowej podmiany przez system plików. |
-| Nowy nick nie przechodzi walidacji | Sprawdź długość i dozwolone znaki. |
-| Usunięcie nie zmienia listy | Sprawdź dokładną pisownię nicku oraz wynik zapisu. |
-| Suma staje się ujemna przy dużych liczbach | Sprawdź, czy konwertujesz każdą liczbę na Long przed sumowaniem. |
-| Kompilator zgłasza konflikt deklaracji | Nie wklejaj obok siebie kilku kompletnych przykładów z własnym main. |
-| Po rozdzieleniu plików pojawia się Unresolved reference | Sprawdź importy, pakiety i czy przeniosłaś wszystkie definicje. |
+| Plik nie powstaje | Czy wybrałaś opcję 0 i pojawił się komunikat o zapisie? |
+| Po restarcie nie ma graczy | Czy uruchamiasz program w tym samym katalogu roboczym? |
+| Program nie może odczytać danych | Sprawdź numer błędnego wiersza, liczbę średników, punkty i powtórzone nicki. |
+| Dodawanie zwraca false | Sprawdź nick, punkty i czy gracz już istnieje. |
+| Kotlin zgłasza konflikt nazw | Upewnij się, że nie wkleiłaś kilku pełnych przykładów obok siebie. |
+| Nie można zapisać pliku | Sprawdź prawa zapisu do katalogu i komunikat błędu. |
 
-Jeżeli aktualizacja daje inny wynik, ustaw breakpoint na początku `zapiszZmiane`. Sprawdź aktualną listę `gracze` i przygotowaną `nowaLista`. Przejdź do zapisu, a następnie do instrukcji przypisania. Jeśli magazyn zgłosi błąd, wykonanie przejdzie do catch i przypisanie nie nastąpi.
+Jeżeli trudno Ci znaleźć błąd, wróć do małego przykładu z odpowiedniego etapu. Nie musisz analizować całej aplikacji naraz. Możesz też ustawić breakpoint w metodzie, która nie działa tak, jak oczekujesz, i sprawdzić wartości parametrów.
 
-Nie używaj debuggera tylko po to, aby obserwować program linia po linii. Najpierw określ, jakie zachowanie chcesz sprawdzić.
+## 15. Zadania do samodzielnego wykonania
 
-## 16. Zadania do samodzielnego wykonania
+Zadania 1–4 to krótkie ćwiczenia. Zadania 5–8 dotyczą kompletnego projektu. Najpierw spróbuj samodzielnie.
 
-Nie musisz wykonywać całego projektu od nowa. Zadania 1–3 to krótkie osobne programy, zadania 4–8 rozszerzają kompletny projekt z sekcji 12. Zrób kopię działającej wersji i testowych danych przed wprowadzaniem zmian.
+### Zadanie 1 — Własny gracz (łatwe)
 
-### Zadanie 1 — Walidacja nicku (łatwe)
+Utwórz obiekt Gracz z nickiem Lena i 10 punktami. Stwórz kopię z 25 punktami. Wyświetl obie liczby.
 
-Napisz funkcję sprawdzającą, czy nick ma od 3 do 16 znaków i składa się tylko z liter ASCII, cyfr i podkreślenia. Sprawdź „Alex”, „ab”, „Maja_1” oraz „A B”.
+### Zadanie 2 — Wyszukiwanie (łatwe)
 
-### Zadanie 2 — Kopia obiektu (łatwe)
+Utwórz listę graczy: Alex z 20 punktami i Maja z 15. Za pomocą find wyszukaj Maję, a potem Lenę. Wyświetl wyniki.
 
-Utwórz data class Gracz z nickiem i punktami. Stwórz Alexa z 10 punktami oraz jego kopię z 25 punktami. Wypisz oba obiekty i wyjaśnij różnicę między nimi.
+### Zadanie 3 — Przewidź wynik (łatwe)
 
-### Zadanie 3 — Przewidź wynik (średnie)
-
-Nie uruchamiaj programu przed zapisaniem odpowiedzi.
+Co wypisze program?
 
 ```kotlin
 data class Gracz(val nick: String, val punkty: Int)
@@ -910,261 +786,208 @@ fun main() {
     val gracze = listOf(Gracz("Alex", 0), Gracz("Maja", 15))
     println(gracze.find { it.nick == "Alex" }?.punkty)
     println(gracze.find { it.nick == "Lena" }?.punkty)
-    println(gracze.filter { it.punkty > 0 }.size)
 }
 ```
 
-### Zadanie 4 — Tylko aktywni gracze (średnie)
+### Zadanie 4 — Zamiana na tekst (średnie)
 
-Dodaj metodę rejestru `aktywni()`, zwracającą listę graczy mających więcej niż zero punktów, uporządkowaną według nicku. Sprawdź z Alexem (0), Mają (15) i Leną (5). Nie usuwaj żadnych wpisów.
+Zamień listę Alexa (20) i Leny (5) na dwa wiersze tekstu za pomocą joinToString. Oddziel nick od punktów średnikiem.
 
-### Zadanie 5 — Ranking punktów (średnie)
+### Zadanie 5 — Liczba graczy (średnie)
 
-Dodaj metodę `ranking()` zwracającą listę od największej do najmniejszej liczby punktów. Użyj `sortedByDescending`. Sprawdź Alexa (20), Maję (15) i Lenę (25). Dodaj opcję 7 do menu, która wypisze ranking.
+Dodaj do klasy RejestrGraczy metodę liczbaGraczy, która zwraca liczbę zapisanych osób. Wyświetl wynik na końcu metody pokazListe w Menu.
 
-### Zadanie 6 — Magazyn w pamięci (średnie)
+### Zadanie 6 — Sprawdzanie stanu (średnie)
 
-Zaimplementuj MagazynPamieci. Utwórz rejestr z tym magazynem i dodaj Alexa z 10 punktami. Utwórz drugi rejestr z **tym samym egzemplarzem** magazynu i odczytaj Alexa. Wyjaśnij, dlaczego utworzenie zupełnie nowego magazynu nie zachowa danych.
+Dodaj metodę aktywni, która zwraca graczy mających więcej niż zero punktów. Przetestuj z Alexem (0), Mają (15) i Leną (5). Nie usuwaj graczy z głównej listy.
 
-### Zadanie 7 — Test uszkodzonych danych (średnie)
+### Zadanie 7 — Ranking (średnie)
 
-W osobnym katalogu testowym zapisz plik z prawidłowym Alexem i błędną Mają. Sprawdź, czy program odmówi startu i nie nadpisze pliku. Następnie spróbuj z duplikatem nicku. Udokumentuj oba rezultaty.
+Dodaj do rejestru metodę ranking, która zwraca listę posortowaną od największej do najmniejszej liczby punktów. W menu dodaj opcję 7, która wyświetli tę listę. Użyj sortedByDescending.
 
-### Zadanie 8 — Rozbudowa projektu: dodawanie punktów (zaliczeniowe)
+### Zadanie 8 — Samodzielny zapis i odczyt (zaliczeniowe)
 
-Dodaj opcję 8: zwiększenie punktów istniejącego gracza o dodatnią liczbę całkowitą.
+Wykonaj pełną próbę działania projektu:
 
-Wymagania:
+1. Dodaj Lenę z 10 punktami.
+2. Zmień jej punkty na 25 i zakończ program opcją 0.
+3. Otwórz plik gracze.txt i sprawdź wpis Leny.
+4. Uruchom program ponownie i wyszukaj Lenę.
+5. Usuń Lenę, zapisz i uruchom aplikację trzeci raz. Sprawdź, czy jej nie ma.
+6. Wyjaśnij własnymi słowami, dlaczego samo dodanie gracza do listy nie zapisuje go jeszcze na dysku.
 
-1. Dodaj metodę `dodajPunkty(nick: String, ile: Int): Wynik` w RejestrGraczy.
-2. Odrzuć brak gracza oraz wartości mniejsze lub równe zero.
-3. Oblicz nową liczbę punktów jako Long, sprawdź, czy nie przekracza Int.MAX_VALUE, a dopiero potem zamień na Int.
-4. Skorzystaj z istniejącej metody ustawPunkty, aby nie powielać zapisu.
-5. Dodaj obsługę opcji 8 w menu.
-6. Sprawdź: Alex ma 20 punktów, dodanie 5 daje 25; dodanie 0 i minus 3 nie zmienia danych; dodanie Int.MAX_VALUE do istniejących 25 punktów jest odrzucane.
-7. Zamknij program, uruchom go ponownie i sprawdź, czy Alex nadal ma 25 punktów.
+Jeśli czujesz się pewnie, spróbuj uruchomić tę próbę również po rozdzieleniu klas na osobne pliki.
 
-## 17. Mini-test — sprawdź, czy rozumiesz
+## 16. Mini-test — sprawdź swoją wiedzę
 
-1. Dlaczego model Gracz ma właściwości val i korzystamy z copy?
-2. Która klasa odpowiada za pobieranie danych z konsoli?
-3. Po co przekazujemy MagazynGraczy do konstruktora RejestrGraczy?
-4. Dlaczego nickname musi być unikalny w tym projekcie?
-5. Czym różni się brak pliku przy pierwszym starcie od niepoprawnego wiersza w pliku?
-6. Co zwróci wyszukiwanie brakującego gracza?
-7. Dlaczego nową listę przygotowujemy przed zapisem i podmieniamy stan dopiero po jego udanym zakończeniu?
-8. Co oznacza Wynik.Blad i czy zawsze musi być wyjątkiem?
-9. Dlaczego łączna suma punktów ma typ Long?
-10. Co należy sprawdzić po rozdzieleniu klas na osobne pliki?
+1. Jakie informacje przechowuje klasa Gracz?
+2. Czy copy zmienia oryginalny obiekt?
+3. Dlaczego lista graczy jest prywatna?
+4. Dlaczego metoda dodaj zwraca Boolean zamiast Unit?
+5. Co zwraca find, gdy nie znajdzie elementu?
+6. Co oznacza minus jeden zwrócone przez indexOfFirst?
+7. Jaką funkcją zapisujemy tekst do pliku?
+8. Kiedy kompletny program zapisuje rejestr?
+9. Dlaczego nie uruchamiamy menu, gdy plik zawiera błędny wiersz?
+10. Którą klasę zmienimy, jeśli chcemy zmodyfikować zasady dodawania graczy?
 
-## 18. Zaliczenie Poziomu II
+## 17. Co powinno zostać w pamięci po Poziomie II?
 
-Na zakończenie drugiego poziomu spróbuj bez podglądania całego rozwiązania opowiedzieć, jak działa aplikacja od uruchomienia do zapisania danych.
+Na tym etapie nie musisz umieć napisać całej aplikacji z pamięci. Powinnaś jednak samodzielnie utworzyć klasę, przekazać dane w konstruktorze, wywołać metodę, przetwarzać listę i wyjaśnić, w jaki sposób obiekty współpracują.
 
-Sprawdź, czy potrafisz:
-
-- utworzyć własny model danych oraz odróżnić klasę od instancji (lekcja 9);
-- wyjaśnić enkapsulację, interfejs i dostęp do stanu (lekcja 10);
-- wybrać kompozycję zamiast dziedziczenia, gdy obiekt korzysta z innego obiektu, oraz modelować wyniki operacji (lekcja 11);
-- przetwarzać kolekcje, korzystając z lambd, i rozumieć podstawowe generyki (lekcja 12);
-- zbudować, uruchomić, przetestować i rozszerzyć aplikację z zapisem danych (lekcja 13).
-
-Zaliczenie polega na wykonaniu projektu, przeprowadzeniu testów A–F i samodzielnym wykonaniu zadania 8. Nie musisz odtwarzać wszystkich metod Files z pamięci. Musisz natomiast umieć wyjaśnić, co jest zapisywane, kiedy i co się stanie przy błędzie.
+Jeżeli potrafisz uruchomić projekt, dodać do niego metodę i sprawdzić zapis po restarcie, osiągnęłaś cel tej lekcji.
 
 ---
 
-## 19. Odpowiedzi i przykładowe rozwiązania
+## 18. Odpowiedzi i przykładowe rozwiązania
 
-### Zadanie 1 — walidacja nicku
+### Zadanie 1 — własny gracz
 
 ```kotlin-run
-fun poprawnyNick(nick: String): Boolean {
-    return nick.length in 3..16 && nick.all { znak ->
-        znak in 'a'..'z' || znak in 'A'..'Z' || znak in '0'..'9' || znak == '_'
-    }
-}
+data class Gracz(val nick: String, val punkty: Int = 0)
 
 fun main() {
-    for (nick in listOf("Alex", "ab", "Maja_1", "A B")) {
-        println("$nick: ${poprawnyNick(nick)}")
-    }
+    val lena = Gracz("Lena", 10)
+    val kopia = lena.copy(punkty = 25)
+
+    println(lena.punkty)
+    println(kopia.punkty)
 }
 ```
 
 Wynik:
 
 ```text
-Alex: true
-ab: false
-Maja_1: true
-A B: false
+10
+25
 ```
 
-### Zadanie 2 — kopia obiektu
+### Zadanie 2 — wyszukiwanie
 
 ```kotlin-run
 data class Gracz(val nick: String, val punkty: Int)
 
 fun main() {
-    val alex = Gracz("Alex", 10)
-    val kopia = alex.copy(punkty = 25)
+    val gracze = listOf(Gracz("Alex", 20), Gracz("Maja", 15))
 
-    println(alex)
-    println(kopia)
+    println(gracze.find { it.nick == "Maja" })
+    println(gracze.find { it.nick == "Lena" })
 }
 ```
 
 Wynik:
 
 ```text
-Gracz(nick=Alex, punkty=10)
-Gracz(nick=Alex, punkty=25)
+Gracz(nick=Maja, punkty=15)
+null
 ```
-
-Oryginalny obiekt nie zmienił się. Kopia zawiera tę samą nazwę i nową liczbę punktów.
 
 ### Zadanie 3 — przewidywanie wyniku
 
 ```text
 0
 null
-1
 ```
 
-Alex istnieje i ma zero punktów, Lena nie istnieje, a tylko Maja ma dodatnią liczbę punktów.
+Alex istnieje i ma zero punktów. Leny nie ma w rejestrze.
 
-### Zadanie 4 — aktywni gracze
+### Zadanie 4 — zamiana na tekst
 
-Dodaj do klasy RejestrGraczy:
+```kotlin-run
+data class Gracz(val nick: String, val punkty: Int)
 
-```kotlin
-fun aktywni(): List<Gracz> =
-    gracze.filter { it.punkty > 0 }.sortedBy { it.nick }
-```
-
-Wywołanie dla danych z zadania zwróci Lenę z 5 punktami oraz Maję z 15 punktami. Alex pozostanie w głównym rejestrze, ale nie będzie widoczny na liście aktywnych. Nie zapisujemy nowego stanu, ponieważ jest to wyłącznie raport.
-
-### Zadanie 5 — ranking
-
-W klasie RejestrGraczy dodaj:
-
-```kotlin
-fun ranking(): List<Gracz> =
-    gracze.sortedByDescending { it.punkty }
-```
-
-W klasie Menu dodaj:
-
-```kotlin
-private fun pokazRanking() {
-    for ((indeks, gracz) in rejestr.ranking().withIndex()) {
-        println("${indeks + 1}. ${gracz.nick} — ${gracz.punkty} pkt.")
-    }
-}
-```
-
-Dopisz `println("7. Pokaż ranking")` do menu oraz `"7" -> pokazRanking()` do when. Dla danych z zadania otrzymasz:
-
-```text
-1. Lena — 25 pkt.
-2. Alex — 20 pkt.
-3. Maja — 15 pkt.
-```
-
-Przy równych punktach nie ustaliliśmy dodatkowej reguły rozstrzygania kolejności. Można ją dodać później.
-
-### Zadanie 6 — magazyn w pamięci
-
-Dodaj klasę z sekcji 7 do projektu (nie dodawaj drugi raz Gracz ani MagazynGraczy), a na czas próby zastąp istniejący main:
-
-```kotlin
 fun main() {
-    val magazyn = MagazynPamieci()
-    val pierwszy = RejestrGraczy(magazyn)
-    println(pierwszy.dodaj("Alex", 10))
-
-    val drugi = RejestrGraczy(magazyn)
-    println(drugi.znajdz("Alex"))
-
-    val trzeci = RejestrGraczy(MagazynPamieci())
-    println(trzeci.znajdz("Alex"))
+    val gracze = listOf(Gracz("Alex", 20), Gracz("Lena", 5))
+    println(gracze.joinToString("\n") { "${it.nick};${it.punkty}" })
 }
 ```
 
 Wynik:
 
 ```text
-Sukces(komunikat=Dodano: Alex)
-Gracz(nick=Alex, punkty=10)
-null
+Alex;20
+Lena;5
 ```
 
-Dwa pierwsze rejestry korzystają z tego samego obiektu magazynu, trzeci otrzymał nowy pusty magazyn. Każdy rejestr wczytuje stan podczas konstrukcji; nie synchronizują się automatycznie.
+### Zadanie 5 — liczba graczy
 
-### Zadanie 7 — uszkodzony plik
-
-Dla pliku z wierszami Alex;20 i Maja;kot oczekujemy komunikatu o niepoprawnych danych w wierszu 2. Dla pliku z Alex;20 i Alex;12 oczekujemy informacji o powtórzonym nicku w wierszu 2. W obu przypadkach menu nie powinno się pojawić, a plik powinien zachować swoją treść. Przywróć kopię pliku po testach.
-
-### Zadanie 8 — dodawanie punktów
-
-Dodaj do klasy RejestrGraczy:
+Wewnątrz klasy RejestrGraczy dodaj:
 
 ```kotlin
-fun dodajPunkty(nick: String, ile: Int): Wynik {
-    val gracz = znajdz(nick) ?: return Wynik.Blad("Nie znaleziono gracza.")
-    if (ile <= 0) return Wynik.Blad("Dodawana liczba musi być dodatnia.")
+fun liczbaGraczy(): Int = gracze.size
+```
 
-    val razem = gracz.punkty.toLong() + ile.toLong()
-    if (razem > Int.MAX_VALUE.toLong()) {
-        return Wynik.Blad("Zbyt duża liczba punktów.")
+Na końcu pokazListe w klasie Menu dodaj:
+
+```kotlin
+println("Liczba graczy: ${rejestr.liczbaGraczy()}")
+```
+
+Dla dwóch graczy zobaczysz Liczba graczy: 2.
+
+### Zadanie 6 — aktywni gracze
+
+Wewnątrz klasy RejestrGraczy dodaj:
+
+```kotlin
+fun aktywni(): List<Gracz> = gracze.filter { it.punkty > 0 }
+```
+
+Dla danych z zadania wynik zawiera Maję i Lenę. Alex nadal pozostaje w głównej liście.
+
+### Zadanie 7 — ranking
+
+W klasie RejestrGraczy dodaj:
+
+```kotlin
+fun ranking(): List<Gracz> = gracze.sortedByDescending { it.punkty }
+```
+
+W menu dopisz informację o opcji 7, a w when dodaj:
+
+```kotlin
+"7" -> {
+    for (gracz in rejestr.ranking()) {
+        println("${gracz.nick}: ${gracz.punkty} pkt.")
     }
-
-    return ustawPunkty(nick, razem.toInt())
 }
 ```
 
-Dodaj do Menu:
+Dla Alexa (20), Mai (15) i Leny (25) kolejność to Lena, Alex, Maja.
 
-```kotlin
-private fun dodajPunkty() {
-    val n = nick() ?: return
-    val p = punkty() ?: return
-    pokazWynik(rejestr.dodajPunkty(n, p))
-}
+### Zadanie 8 — zapis i odczyt
+
+Przykładowy wpis po aktualizacji Leny i normalnym wyjściu:
+
+```text
+Lena;25
 ```
 
-W metodzie uruchom dodaj `println("8. Dodaj punkty")` przed opcją 0 oraz `"8" -> dodajPunkty()` w when.
-
-Dla Alexa z 20 punktami dodanie 5 daje komunikat Zmieniono punkty: Alex, a odczyt gracza pokazuje 25. Dla zera lub minus trzech dostaniemy błąd Dodawana liczba musi być dodatnia. Przy próbie dodania 2147483647 do 25 otrzymamy błąd Zbyt duża liczba punktów. Po restarcie odczyt nadal pokaże 25.
-
-Nie obliczamy najpierw sumy w Int, ponieważ mogłaby już być nieprawidłowa przed sprawdzeniem granicy.
+Po ponownym uruchomieniu wyszukiwanie wyświetli Lena: 25 pkt. Po usunięciu i ponownym zapisaniu wpis powinien zniknąć. Samo dodanie do kolekcji nie zmienia pliku, ponieważ kolekcja znajduje się w pamięci programu.
 
 ### Mini-test — odpowiedzi
 
-1. Chcemy tworzyć poprawny, niezmienny model i przygotować jego nową wersję bez przedwczesnej zmiany stanu.
-2. Menu.
-3. Rejestr zna umowę dotyczącą zapisu i odczytu, a nie konkretną implementację. Możemy podać np. magazyn plikowy lub testowy.
-4. Używamy nicku jako identyfikatora gracza; duplikat powodowałby niejednoznaczność operacji.
-5. Brak pliku oznacza rozpoczęcie od pustej listy. Niepoprawny wiersz jest błędem danych i przerywa start, bez nadpisywania zawartości.
-6. Null.
-7. Żeby po nieudanym zapisie nie informować o sukcesie ani nie zmieniać bieżącego stanu w pamięci.
-8. Oznacza nieudaną operację z komunikatem. Może być normalnym wynikiem walidacji, nie wyjątkiem.
-9. Suma wielu wartości Int może przekroczyć zakres pojedynczego Int.
-10. Kompilację, uruchomienie, importy, pakiety i te same zachowania co przed zmianą, w tym zapis i odczyt po restarcie.
+1. Nick i punkty.
+2. Nie, tworzy nowy egzemplarz.
+3. Żeby zmiany odbywały się przez metody rejestru.
+4. Aby przekazać informację, czy udało się dodać gracza.
+5. Null.
+6. Nie znaleziono pasującego elementu.
+7. writeText().
+8. Po normalnym zakończeniu menu, np. po wybraniu opcji 0.
+9. Żeby nie utracić części danych przez zapis niepełnej listy.
+10. RejestrGraczy.
 
 ---
 
 ## Dodatkowe źródła (dla chętnych)
 
 - [Kotlin — klasy danych](https://kotlinlang.org/docs/data-classes.html)
-- [Kotlin — interfejsy](https://kotlinlang.org/docs/interfaces.html)
-- [Kotlin — klasy sealed](https://kotlinlang.org/docs/sealed-classes.html)
-- [Kotlin — operacje na kolekcjach](https://kotlinlang.org/docs/collection-operations.html)
+- [Kotlin — kolekcje](https://kotlinlang.org/docs/collections-overview.html)
 - [Kotlin — wyjątki](https://kotlinlang.org/docs/exceptions.html)
-- [Java SE 25 — dokumentacja Files na platformie JVM](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html)
 
-**Gratulacje — to koniec Poziomu II: Programowanie obiektowe (lekcje 9–13).**
+**Gratulacje — ukończyłaś Poziom II: Programowanie obiektowe (lekcje 9–13).**
 
-Masz za sobą fundamenty i pierwszą aplikację z trwałym zapisem danych. Kolejny poziom poświęcimy narzędziom, silnikom serwerowym i przygotowaniu pierwszego pluginu. Lekcja 14 dotyczy warsztatu Kotlin/JVM, Gradle i budowania JAR, lekcja 15 silników i wyboru API, a w lekcji 16 powstanie pierwszy plugin Spigot.
+Zbudowałaś aplikację, która składa się z kilku współpracujących klas i potrafi zachowywać dane. Następny poziom zaczniemy od warsztatu Kotlin/JVM, Gradle i budowania plików JAR. Pierwszy plugin powstanie w lekcji 16.
 
 **Następna: Poziom III — Lekcja 1 (14) — Warsztat Kotlin/JVM.**

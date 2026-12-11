@@ -1,118 +1,110 @@
 Kotlin od zera — od pierwszego programu do pluginów Minecraft.
-Poziom drugi. Programowanie obiektowe. Lekcja piąta, czyli trzynasta lekcja całego kursu. Projekt obiektowy: konsolowy system graczy z zapisem danych.
+Poziom drugi. Programowanie obiektowe. Lekcja piąta, czyli trzynasta lekcja całego kursu. Projekt obiektowy: mój pierwszy rejestr graczy z zapisem danych.
 
-Witaj ponownie. Dotarłaś do ostatniej lekcji drugiego poziomu. W poprzednich spotkaniach nauczyliśmy się tworzyć własne klasy i obiekty, kontrolować ich stan, korzystać z interfejsów, modelować różne rodzaje wyników oraz przetwarzać kolekcje. Dzisiaj połączymy te umiejętności w jednej aplikacji.
+Witaj ponownie. Dzisiaj kończymy drugi poziom nauki Kotlina. Nie będziemy poznawać wielu nowych konstrukcji naraz. Zamiast tego wykorzystamy to, czego nauczyłaś się do tej pory, i połączymy znane elementy w jeden program.
 
-Przypomnij sobie rejestr graczy z ósmej lekcji. Potrafiliśmy dodawać graczy, wyszukiwać ich po nicku, zmieniać liczbę punktów i usuwać wpisy. Dane znajdowały się w mapie. Po zakończeniu programu wszystkie informacje znikały.
+Pamiętasz rejestr graczy z ósmej lekcji? Potrafiliśmy dodawać graczy, zmieniać ich punkty i wyświetlać zapisane informacje. Jednak po zamknięciu programu wszystkie dane znikały.
 
-Tym razem chcemy, aby po ponownym uruchomieniu programu rejestr nadal zawierał zapisanych graczy. Chcemy także uporządkować kod. Zamiast umieszczać całą logikę w jednej funkcji, przygotujemy kilka współpracujących klas.
+Wyobraź sobie teraz mały turniej. Alex zdobył dwadzieścia punktów, a Maja piętnaście. Chcesz wrócić do ich wyników następnego dnia, bez konieczności ponownego wpisywania danych. Do tego potrzebujemy zapisu w pliku.
 
-Nadal nie tworzymy pluginu Minecraft. Będzie to zwykły program konsolowy, który możemy uruchomić na własnym komputerze. Nie potrzebujemy serwera ani bazy danych. Wystarczy działający projekt Kotlina na platformie JVM.
+Nasz projekt nadal będzie zwykłym programem konsolowym, a nie pluginem Minecraft. Zbudujemy go krok po kroku. Najpierw przygotujemy model gracza, potem rejestr, następnie zapis danych, a na końcu menu.
 
-Zanim zaczniemy pisać kod, zastanówmy się nad wymaganiami. Nasze menu ma siedem opcji. Jedynka dodaje gracza. Dwójka pokazuje wszystkich graczy w kolejności nicków. Trójka wyszukuje gracza. Czwórka ustawia nową liczbę punktów. Piątka usuwa gracza. Szóstka oblicza łączną liczbę punktów. Zero kończy program.
+Zacznijmy od pojedynczego gracza. Potrzebujemy dwóch informacji: nicku i liczby punktów. Wykorzystamy klasę danych, czyli data class, którą poznaliśmy w pierwszej lekcji tego poziomu.
 
-Każdy gracz musi mieć nick o długości od trzech do szesnastu znaków. Dopuszczamy litery alfabetu łacińskiego od A do Z, zarówno małe, jak i wielkie, cyfry oraz podkreślenie. Rozróżniamy wielkość liter. Są to przyjęte przez nas zasady edukacyjnego rejestru, a nie pełny system tożsamości Minecraft.
+Tworzymy Alexa, nie podając liczby punktów. Otrzymuje domyślną wartość zero. Następnie tworzymy Maję z piętnastoma punktami. Każdy z tych obiektów przechowuje własne informacje.
 
-Nie możemy dodać dwóch graczy z identycznym nickiem. Punkty muszą być liczbą całkowitą typu Int, od zera wzwyż. Aktualizacja zastępuje wcześniejszą liczbę punktów. Jeżeli nie ma gracza, nie możemy zmienić jego punktów ani go usunąć. Każda udana zmiana zostaje zapisana do pliku gracze, z rozszerzeniem TXT.
+Obie właściwości oznaczamy słowem val. Nie zmieniamy ich bezpośrednio po utworzeniu obiektu. Gdy chcemy zmienić punkty Alexa na dwadzieścia, wykorzystujemy funkcję copy. Powstaje nowy obiekt, który ma ten sam nick, lecz nową liczbę punktów. Oryginalny Alex nadal ma zero punktów. W końcowym programie będziemy zastępować stary obiekt jego nową wersją.
 
-Pierwsza klasa w projekcie opisuje gracza. Jest to klasa danych, czyli data class. Zawiera nick oraz liczbę punktów. Obie właściwości oznaczamy słowem val, więc nie możemy dowolnie zmieniać ich wartości po utworzeniu obiektu.
+Mamy już jednego gracza. Teraz potrzebujemy miejsca, w którym przechowamy wielu graczy. Utworzymy klasę RejestrGraczy. Wewnątrz niej znajduje się modyfikowalna lista obiektów klasy Gracz.
 
-Wyobraź sobie Alexa z zerem punktów. Chcemy zmienić jego wynik na dwadzieścia. Używamy funkcji copy, która tworzy nowy obiekt na podstawie starego, z wybraną zmianą. Pierwszy Alex nadal ma zero punktów. Nowy Alex ma dwadzieścia. W naszym rejestrze będziemy zastępować stare obiekty nowymi dopiero wtedy, kiedy zmiany uda się zapisać.
+Na początek wystarczą dwie metody. Pierwsza dodaje gracza do listy, druga zwraca kopię tej listy. Tworzymy rejestr, dodajemy Alexa z dwudziestoma punktami i Maję z piętnastoma, a następnie przechodzimy przez listę za pomocą pętli for.
 
-Przejdźmy do walidacji. To sprawdzanie, czy dane spełniają ustalone zasady. Wykorzystamy funkcję all, którą poznaliśmy przy kolekcjach. Sprawdzi każdy znak nicku. Jeżeli choć jeden znak nie należy do dopuszczonego zestawu, nick jest niepoprawny. Sprawdzamy również jego długość.
+W konsoli zobaczymy oba nicki oraz ich wyniki. Zauważ, że funkcja main nie musi samodzielnie zajmować się wewnętrzną listą. To rejestr odpowiada za przechowywanie graczy. Lista jest prywatna, dlatego inne części programu nie mogą jej dowolnie modyfikować. Jest to przykład enkapsulacji.
 
-Alex i A, podkreślenie, jeden, przechodzą walidację. Nick Al jest za krótki. Nick zawierający literę A, średnik i literę B zawiera niedozwolony znak. Łukasz, zapisany z polską literą Ł, również nie pasuje do ustalonego formatu.
+Na razie metoda dodawania ma typ Unit. Wykonuje czynność, ale nie zwraca użytecznej informacji o jej wyniku. W kolejnym etapie zmienimy ją tak, żeby zwracała Boolean.
 
-W naszej klasie poznamy dodatkowo funkcję require. Pozwala wymagać spełnienia warunku. Jeżeli warunek nie jest prawdziwy, zgłasza wyjątek IllegalArgumentException z podanym komunikatem.
+Dlaczego? Wyobraź sobie, że próbujemy dodać Alexa drugi raz. Albo że ktoś próbuje przypisać graczowi ujemną liczbę punktów. Rejestr powinien umieć odmówić i poinformować nas, czy operacja się powiodła.
 
-W przykładzie tworzymy Alexa z zerem punktów. To poprawny obiekt. Następnie próbujemy stworzyć Maję z minusem pięć. Funkcja require nie pozwala na utworzenie takiego gracza. Przechwytujemy wyjątek i wyświetlamy informację, że punkty nie mogą być ujemne.
+Ustalimy proste zasady. Nick nie może być pusty ani składać się wyłącznie z białych znaków. Nie może też zaczynać się ani kończyć białymi znakami. Menu usunie je za pomocą trim. Nie dopuszczamy średnika ani znaku końca wiersza, ponieważ wykorzystamy je później podczas zapisywania danych. Nie dodajemy dwóch graczy z identycznym nickiem. Rozróżniamy wielkość liter, a punkty nie mogą być ujemne.
 
-W końcowej aplikacji sprawdzimy zarówno nick, jak i punkty w bloku inicjalizacyjnym. Nie oznacza to, że każdy błędny wpis użytkownika musi wywołać wyjątek. W menu spodziewamy się niepoprawnych danych i możemy zwyczajnie zwrócić czytelny komunikat odmowy. Require dodatkowo chroni model przed utworzeniem w niedozwolonym stanie.
+Wyszukiwanie wykonujemy za pomocą funkcji find. Jeżeli szukany gracz istnieje, otrzymujemy jego obiekt. W przeciwnym razie otrzymujemy null.
 
-Przypomnijmy sobie operacje na kolekcjach. Mamy listę zawierającą Alexa z zerem punktów i Maję z piętnastoma. Funkcja find znajduje Alexa. Funkcja map tworzy nową listę, w której zastępujemy Alexa jego kopią z dwudziestoma punktami. Pozostałe obiekty pozostają takie same. Następnie filter tworzy kolejną listę, tym razem bez Mai.
+Sprawdźmy działanie ulepszonej metody dodawania. Najpierw dodajemy Alexa z dwudziestoma punktami. Metoda zwraca true. Próba ponownego dodania Alexa z dziewięćdziesięcioma dziewięcioma punktami zwraca false. Próba dodania Mai z minusem pięć również zwraca false. Dopiero dodanie Mai z piętnastoma punktami się udaje.
 
-Oryginalna lista nadal zawiera Alexa z zerem punktów i Maję z piętnastoma. Lista po aktualizacji zawiera Alexa z dwudziestoma i Maję z piętnastoma. Po usunięciu Mai zostaje Alex z dwudziestoma.
+Ostatecznie mamy dwóch graczy: Alexa z dwudziestoma punktami i Maję z piętnastoma. Błędne operacje nie zmieniły listy. Zauważ, że wystarczył nam zwykły Boolean. Nie potrzebowaliśmy dodatkowych klas ani wyjątków do obsługi każdej odmowy.
 
-Wykorzystamy także sortedBy do uporządkowania graczy według nicku oraz sumOf do obliczenia sumy punktów. Dla Mai z piętnastoma punktami i Alexa z dwudziestoma otrzymamy kolejność Alex, Maja oraz sumę trzydzieści pięć. Każdy składnik sumy konwertujemy na Long, ponieważ suma wielu wartości Int może przekroczyć zakres tego typu.
+Nasz rejestr musi potrafić też zmieniać punkty, usuwać graczy i sumować wyniki.
 
-Teraz najważniejsza decyzja dotycząca budowy aplikacji. Podzielimy jej odpowiedzialności pomiędzy klasy.
+Do zmiany punktów wykorzystamy funkcję indexOfFirst. Zwraca ona pozycję pierwszego elementu, który spełnia podany warunek. Gdy nie znajdzie gracza, zwróci minus jeden. Nie próbujemy wtedy odczytywać elementu listy o takim indeksie.
 
-Gracz opisuje pojedynczą osobę. Rejestr Graczy odpowiada za operacje, takie jak dodawanie, aktualizowanie i wyszukiwanie. Magazyn Graczy to interfejs określający, jak odczytać i zapisać dane. Plik Graczy jest implementacją tego interfejsu i korzysta z dysku. Menu natomiast komunikuje się z użytkownikiem.
+Jeżeli gracz istnieje i nowa liczba punktów jest poprawna, zastępujemy jego obiekt kopią zawierającą nowe punkty. Pozostałe obiekty nie zmieniają się.
 
-Funkcja main tworzy potrzebne obiekty i uruchamia menu.
+Usuwanie jest jeszcze prostsze. Najpierw wyszukujemy gracza. Gdy go nie ma, zwracamy false. Gdy istnieje, usuwamy go za pomocą metody remove.
 
-Dlaczego taki podział ma znaczenie? Jeśli kiedyś zmienimy sposób przechowywania danych, menu nie powinno wymagać przebudowy. Jeśli zmienimy komunikaty, magazyn danych również nie powinien się zmienić. Każdy element ma własne zadanie.
+Do sumowania punktów korzystamy z sumOf. Każdą liczbę punktów zamieniamy na Long, aby móc sumować również większe wartości.
 
-Rejestr otrzymuje magazyn w konstruktorze. To przykład kompozycji. Rejestr korzysta z magazynu, ale sam nim nie jest. Nie potrzebujemy dziedziczenia.
+W przykładzie tworzymy Alexa z zerem punktów i Maję z piętnastoma. Wyszukujemy Alexa i otrzymujemy jego obiekt. Wyszukujemy Lenę, której nie ma, więc otrzymujemy null. Zmieniamy punkty Alexa na dwadzieścia. Suma wynosi trzydzieści pięć. Usuwamy Maję, a na liście pozostaje Alex z dwudziestoma punktami.
 
-W krótkim przykładzie tworzymy magazyn działający wyłącznie w pamięci. Zapisujemy w nim listę zawierającą Alexa z dwudziestoma punktami i następnie odczytujemy tę listę. Nie tworzymy żadnego pliku. Taki magazyn przyda nam się podczas sprawdzania logiki programu.
+Rejestr może przyjmować początkową listę graczy w konstruktorze. Jeżeli nie przekażemy żadnej listy, rozpocznie pracę od pustej kolekcji. Jeżeli przekażemy wczytane wcześniej dane, rejestr będzie mógł od nich rozpocząć pracę.
 
-Prawdziwy magazyn w projekcie będzie korzystał z prostego pliku tekstowego. Jeden wiersz odpowiada jednemu graczowi. W pierwszej części umieszczamy nick, po średniku liczbę punktów.
+Na tym etapie mamy działający rejestr. Nadal jednak wszystkie dane znajdują się w pamięci. Czas na jedyne większe nowe zagadnienie tej lekcji: zapis do pliku.
 
-Przykładowy plik zawiera dwa wiersze. W pierwszym znajduje się Alex, średnik, dwadzieścia. W drugim Maja, średnik, piętnaście. Ponieważ średnik nie jest dopuszczalnym znakiem w nicku, możemy jednoznacznie rozdzielić te informacje.
+Na platformie JVM możemy korzystać z klasy File. Umożliwia ona wskazanie pliku, odczytanie jego zawartości oraz zapisanie tekstu. Nie musimy instalować żadnej dodatkowej biblioteki.
 
-To nasz własny prosty format. Nie jest to uniwersalny format CSV, który pozwala przechowywać dowolne pola i teksty.
+W pierwszym przykładzie tworzymy specjalny plik tymczasowy. Za pomocą writeText zapisujemy w nim dwa wiersze. W pierwszym znajduje się Alex, średnik i dwadzieścia. W drugim Maja, średnik i piętnaście. Następnie odczytujemy tekst za pomocą readText i wyświetlamy go w konsoli. Na końcu próbujemy usunąć plik tymczasowy.
 
-W osobnym przykładzie poznajemy funkcje umożliwiające zapis i odczyt pliku. Tworzymy nowy katalog tymczasowy. Następnie zapisujemy dwa wspomniane wiersze do pliku i odczytujemy je. Korzystamy z kodowania UTF-8. Na końcu blok finally usuwa plik oraz katalog użyty podczas demonstracji.
+Zwróć uwagę, że writeText zastępuje zawartość pliku. Dlatego nie wykonuj takich prób na ważnych dokumentach. Pracuj w osobnym katalogu testowym.
 
-Praca z plikami wymaga odpowiednich uprawnień. Jeżeli edytor dostępny na stronie kursu nie pozwala zapisywać plików lub nie zachowuje ich pomiędzy uruchomieniami, uruchom te przykłady w IntelliJ IDEA.
+W końcowym programie użyjemy pliku o nazwie gracze.txt. Będzie znajdował się w katalogu roboczym programu. Samo utworzenie obiektu File nie tworzy jeszcze pliku. Dopiero zapis powoduje pojawienie się danych na dysku.
 
-Kiedy zapisujemy obiekt, musimy zamienić go na tekst. W przypadku Alexa z dwudziestoma punktami tworzymy wiersz zawierający Alex, średnik i dwadzieścia. Przy odczycie wykonujemy operację odwrotną. Funkcja split rozdziela tekst w miejscu średnika. Następnie próbujemy zamienić drugą część na liczbę przez toIntOrNull.
+Jak jednak zapisać obiekt klasy Gracz jako tekst? Plik nie wie, co oznacza nasza klasa. Sami musimy ustalić sposób zapisu.
 
-W pełnym projekcie sprawdzamy także, czy wiersz ma dokładnie dwie części, nick jest poprawny, punkty nie są ujemne, a nick nie wystąpił wcześniej. Jeśli którakolwiek z tych zasad zostanie naruszona, odczyt zostaje przerwany.
+Przyjęliśmy prostą zasadę. Jeden wiersz odpowiada jednemu graczowi. Nick od punktów oddzielamy średnikiem. Dla Alexa z dwudziestoma punktami zapisujemy Alex, średnik, dwadzieścia.
 
-Wyobraź sobie, że plik zawiera poprawnego Alexa z dwudziestoma punktami, lecz w drugim wierszu, zamiast punktów Mai, znajduje się słowo kot. Moglibyśmy pominąć niepoprawny wiersz. Ale wtedy podczas następnego zapisu utracilibyśmy informacje o Mai. Dlatego nie uruchamiamy menu i nie nadpisujemy danych. Wyświetlamy komunikat o błędzie w drugim wierszu.
+Funkcja joinToString pozwala połączyć listę obiektów w jeden tekst. Lambda określa, jak zamienić każdego gracza na napis. Poszczególne napisy oddzielamy znakiem nowego wiersza.
 
-Zupełny brak pliku przy pierwszym uruchomieniu jest czymś innym. Wtedy rozpoczynamy od pustego rejestru. Jeżeli istniejący plik jest nieczytelny lub zawiera niepoprawne dane, nie traktujemy go jak pustego pliku.
+Odczyt działa w przeciwnym kierunku. Funkcja split rozdziela tekst w miejscu średnika. Otrzymujemy dwa napisy. Pierwszy zawiera nick, drugi punkty. Za pomocą toIntOrNull próbujemy zamienić drugi napis na liczbę.
 
-Kolejny element projektu to wynik operacji. Pamiętasz klasy zamknięte, czyli sealed class? Użyjemy ich do reprezentowania dwóch możliwości: sukcesu i błędu. Oba rodzaje wyniku zawierają komunikat.
+Jeżeli w wierszu Alex zamiast dwudziestu punktów ma wpisane słowo kot, konwersja nie będzie możliwa. Program powinien rozpoznać ten problem.
 
-W przykładzie sprawdzamy punkty równe zero oraz minus pięć. Pierwsza operacja zwraca sukces z informacją, że punkty są poprawne. Druga zwraca błąd z komunikatem, że punkty nie mogą być ujemne.
+Wydzielimy teraz osobną klasę PlikGraczy. Otrzyma plik w konstruktorze i będzie odpowiadać tylko za zapis oraz odczyt danych.
 
-Rejestr zwraca wynik operacji, a menu decyduje, jak wyświetlić ten wynik. Dzięki temu kod odpowiedzialny za logikę nie musi bezpośrednio wypisywać informacji w konsoli.
+Przy odczycie najpierw sprawdzamy, czy plik istnieje. Jeżeli go jeszcze nie ma, zaczynamy od pustej listy. Jeżeli istnieje, pobieramy wszystkie wiersze. Rozdzielamy każdy z nich na nick i punkty, a następnie korzystamy z metody dodawania gracza. Dzięki temu ponownie wykorzystujemy te same zasady walidacji.
 
-Zajmijmy się teraz zapisem. To bardzo ważna część projektu. Załóżmy, że zmieniamy punkty Alexa z zera na dwadzieścia. Najpierw przygotowujemy nową listę z nowym obiektem. Następnie przekazujemy listę magazynowi. Dopiero gdy zapis się powiedzie, podmieniamy bieżącą listę w pamięci. Jeśli magazyn zgłosi wyjątek związany z zapisem, zwracamy błąd i nie podmieniamy stanu rejestru.
+Jeżeli trafimy na błędny wiersz, przerywamy odczyt. Nie chcemy po cichu pomijać niepoprawnych danych. Gdybyśmy wczytali tylko poprawną część pliku, a potem zapisali nową listę, moglibyśmy utracić pozostałe wpisy. W razie błędu program odmówi uruchomienia rejestru i pozostawi plik bez zmian.
 
-Magazyn plikowy również działa w określonej kolejności. Najpierw tworzy plik tymczasowy w tym samym katalogu. Zapisuje tam wszystkie dane. Kiedy nowa zawartość jest gotowa, próbuje atomowo zastąpić plik docelowy. Na końcu usuwa pozostały plik tymczasowy, jeśli taki istnieje.
+Zapis jest prostszy. Zamieniamy listę graczy na tekst za pomocą joinToString, a następnie zapisujemy ją za pomocą writeText.
 
-Atomowa podmiana ma zapobiec obserwowaniu częściowo podmienionego pliku. Nie każdy system plików obsługuje taką operację albo zastępowanie istniejącego celu w ten sposób. W przypadku błędu nie próbujemy automatycznie nadpisywać pliku mniej bezpieczną metodą. Informujemy o nieudanym zapisie.
+Zatrzymajmy się na chwilę. Nasza aplikacja składa się z czterech klas. Gracz opisuje dane jednej osoby. RejestrGraczy zarządza kolekcją oraz pilnuje reguł. PlikGraczy odczytuje i zapisuje dane. Menu pobiera polecenia użytkownika i wyświetla komunikaty. Funkcja main łączy te elementy.
 
-Pamiętaj jednak, że tworzymy aplikację edukacyjną. Nie zabezpiecza ona danych przed każdym rodzajem awarii sprzętu i nie posiada blokad chroniących przed równoczesnym uruchomieniem dwóch kopii. Nie zmieniaj ręcznie pliku, kiedy aplikacja działa. Przed eksperymentami wykonaj kopię testowych danych.
+Jeżeli zechcesz zmienić sposób wyświetlania komunikatu, zajrzysz do klasy Menu. Jeżeli chcesz zmienić zasady dodawania graczy, otworzysz RejestrGraczy. Właśnie po to dzielimy odpowiedzialności pomiędzy klasy.
 
-W wersji pisemnej znajdziesz cały program w jednym pliku Main.kt. Przygotowaliśmy też osobny plik z kodem projektu. Nie próbuj zapamiętać wszystkich instrukcji. Zacznij od funkcji main i prześledź, jak tworzone są obiekty.
+Pozostało przygotowanie menu. Znasz już pętlę while oraz instrukcję when. W krótkim przykładzie menu ma tylko trzy opcje. Jedynka dodaje Alexa z dwudziestoma punktami. Dwójka pokazuje listę. Zero kończy program. Po wybraniu jedynki, a następnie dwójki, zobaczysz obiekt Alexa.
 
-Najpierw wskazujemy plik gracze.txt w katalogu roboczym programu. Tworzymy magazyn plikowy, przekazujemy go do rejestru i podczas tworzenia rejestru odczytujemy dane. Jeżeli odczyt się nie powiedzie, wypisujemy komunikat i kończymy funkcję main. Jeśli wszystko przebiegnie prawidłowo, wypisujemy pełną ścieżkę do pliku i uruchamiamy menu.
+W pełnej wersji jedynka poprosi o nick oraz punkty. Dwójka wyświetli wszystkich graczy, trójka wyszuka gracza, czwórka zmieni jego punkty, piątka go usunie, szóstka pokaże sumę punktów, a zero zakończy program.
 
-Menu działa w pętli while. Instrukcja when wybiera funkcję zależnie od wpisanej opcji. Wybranie zera lub zakończenie wejścia przerywa pętlę.
+Prześledź działanie całej aplikacji. Najpierw funkcja main odczytuje dane z pliku. Następnie przekazuje wczytaną listę do rejestru i uruchamia menu. Podczas pracy zmieniamy wyłącznie listę w pamięci. Dopiero po normalnym zakończeniu menu zapisujemy bieżące dane na dysku.
 
-Prześledźmy działanie aplikacji na konkretnych danych. Rozpoczynamy w nowym katalogu, w którym nie ma jeszcze pliku. Wybieramy opcję dwa. Program informuje, że rejestr jest pusty, a liczba graczy wynosi zero.
+To świadome uproszczenie naszego ćwiczenia. Jeśli zamkniesz program przyciskiem Stop, może nie dojść do zapisu. Zwykłe writeText nie chroni też przed przerwaniem zapisu w trakcie jego wykonywania. Dlatego ćwicz na testowych danych i kończ program opcją zero. Bardziej niezawodne mechanizmy przechowywania danych poznamy później.
 
-Dodajemy Alexa z zerem punktów. Następnie Maję z piętnastoma. Wyszukujemy Alexa. Program pokazuje, że ma zero punktów. Nie mylimy tej liczby z brakiem gracza. Następnie wybieramy opcję cztery i ustawiamy Alexowi dwadzieścia punktów. Opcja sześć pokazuje sumę trzydzieści pięć. Opcja dwa wyświetla dwóch graczy.
+Teraz sprawdźmy naszą aplikację. Rozpoczynamy bez pliku gracze.txt. Program informuje, że rejestr jest pusty. Dodajemy Alexa z zerem punktów oraz Maję z piętnastoma. Wyszukujemy Alexa i widzimy jego zero punktów. Następnie zmieniamy jego wynik na dwadzieścia. Suma wynosi trzydzieści pięć.
 
-Zamykamy program i uruchamiamy go jeszcze raz w tym samym katalogu roboczym. Nadal powinniśmy otrzymać dwóch graczy oraz sumę trzydzieści pięć. To właśnie test trwałego zapisu.
+Wybieramy zero i otrzymujemy komunikat o zapisaniu danych. W pliku powinny znajdować się dwa wiersze. Alex z dwudziestoma punktami i Maja z piętnastoma.
 
-Teraz usuwamy Maję. Pierwsza próba kończy się sukcesem, druga zwraca informację, że nie znaleziono gracza. W rejestrze pozostaje Alex z dwudziestoma punktami.
+Uruchamiamy aplikację ponownie w tym samym katalogu. Nadal widzimy dwóch graczy i sumę trzydzieści pięć. Usuwamy Maję i zapisujemy dane. W pliku pozostaje tylko Alex z dwudziestoma punktami.
 
-Musimy również sprawdzić nieprawidłowe dane. Próba ponownego dodania Alexa z dziewięćdziesięcioma dziewięcioma punktami nie powinna zmienić jego dotychczasowych punktów. Nick zawierający średnik zostanie odrzucony. Lena nie zostanie dodana, jeśli podamy minus pięć punktów, słowo kot lub liczbę przekraczającą zakres typu Int. Nieznana opcja menu również nie powoduje zmiany danych.
+Sprawdzamy także niepoprawne dane. Próba dodania Alexa drugi raz, nicku zawierającego średnik albo Leny z minusem pięć nie powinna zmienić rejestru. Wpisanie słowa kot zamiast punktów powinno wyświetlić informację o niepoprawnej liczbie.
 
-Sprawdźmy jeszcze dużą liczbę punktów. Jeśli Alex ma dwadzieścia punktów, a Lena dwa miliardy sto czterdzieści siedem milionów czterysta osiemdziesiąt trzy tysiące sześćset czterdzieści siedem, suma wyniesie dwa miliardy sto czterdzieści siedem milionów czterysta osiemdziesiąt trzy tysiące sześćset sześćdziesiąt siedem. Ta liczba nie mieści się już w typie Int, dlatego sumujemy wartości typu Long.
+Na koniec wykonujemy próbę błędnego pliku, korzystając z kopii testowych danych. W drugim wierszu zapisujemy Maję ze słowem kot zamiast punktów. Po uruchomieniu aplikacja informuje o błędnym wierszu drugim. Menu nie pojawia się, a zawartość pliku pozostaje bez zmian. Po próbie przywracamy poprawną kopię.
 
-Następny test dotyczy uszkodzonego pliku. Zatrzymujemy aplikację, wykonujemy kopię danych i przygotowujemy testowy plik, w którym Alex ma dwadzieścia punktów, a zamiast punktów Mai wpisujemy słowo kot. Aplikacja informuje o błędzie w drugim wierszu i odmawia uruchomienia rejestru. Plik nadal zawiera oba wiersze. Podobnie zachowuje się, gdy w drugim wierszu pojawia się Alex po raz drugi, tym razem z dwunastoma punktami.
+Kiedy projekt działa, możesz przenieść poszczególne klasy do osobnych plików. Nie zmieniasz ich działania, tylko porządkujesz kod. Taką zmianę nazywamy refaktoryzacją. Po przeniesieniu klas warto ponownie sprawdzić, czy program zapisuje i odczytuje dane.
 
-Możemy również sprawdzić, co stanie się przy błędzie zapisu, bez uszkadzania prawdziwego pliku. Przygotujemy zastępczy magazyn, który przy próbie zapisu celowo zgłosi wyjątek. Początkowo Alex ma w nim dwadzieścia punktów. Próbujemy ustawić dziewięćdziesiąt dziewięć. Rejestr zwraca błąd, a Alex nadal ma dwadzieścia punktów. To kolejny przykład tego, jak przydatny jest interfejs magazynu.
+Jeżeli coś nie działa, nie próbuj od razu naprawiać całej aplikacji. Zastanów się, która klasa odpowiada za daną czynność. Wróć do małego przykładu z odpowiedniego etapu i sprawdź, czy rozumiesz jego działanie.
 
-Kiedy aplikacja działa, warto rozdzielić klasy na osobne pliki. Gracz znajdzie się w pliku Gracz.kt, interfejs w MagazynGraczy.kt, implementacja plikowa w PlikGraczy.kt, wynik w Wynik.kt, logika rejestru w RejestrGraczy.kt, a obsługa menu w Menu.kt. W Main.kt pozostanie funkcja startowa. Wspólny pakiet i właściwe importy pozwolą kompilatorowi odnaleźć potrzebne deklaracje.
+Po przeczytaniu lekcji wykonaj ćwiczenia. Spróbuj dodać metodę zliczającą graczy, przygotować listę osób z dodatnimi punktami i wyświetlić ranking. W ramach zadania zaliczeniowego dodaj Lenę z dziesięcioma punktami, zmień jej wynik na dwadzieścia pięć i zapisz dane. Po ponownym uruchomieniu wyszukaj ją. Następnie usuń ją, zapisz i sprawdź, czy wpis zniknął.
 
-Taka zmiana organizacji kodu bez zmieniania jego zachowania nazywa się refaktoryzacją. Po rozdzieleniu plików uruchom program i powtórz test dodawania graczy oraz ponownego odczytu po restarcie.
+To koniec drugiego poziomu kursu. Nie musisz odtwarzać całego projektu z pamięci. Najważniejsze, abyś potrafiła wyjaśnić, jak obiekty ze sobą współpracują, samodzielnie dodać prostą metodę i sprawdzić jej działanie.
 
-Jeżeli po ponownym uruchomieniu rejestr jest pusty, najpierw sprawdź ścieżkę wyświetloną przy starcie. Być może uruchomiłaś program z innego katalogu roboczego. Jeżeli menu się nie pojawia, przeczytaj komunikat startowy. Jeśli zapis zwraca błąd, sprawdź prawa zapisu oraz możliwości systemu plików. Nie usuwaj istniejących danych tylko po to, aby pozbyć się komunikatu.
-
-W ramach zaliczenia spróbuj rozszerzyć projekt o dodatkowe operacje. Przygotuj listę aktywnych graczy, ranking według liczby punktów oraz magazyn w pamięci. Najważniejsze zadanie polega na dodaniu opcji ósmej, która zwiększa liczbę punktów istniejącego gracza o dodatnią liczbę. Pamiętaj, aby sprawdzić zakres wyniku przed konwersją na Int oraz wykorzystać istniejący mechanizm zapisu. Sprawdź również dane po ponownym uruchomieniu. Szczegółowe wymagania i rozwiązania znajdziesz w wersji pisemnej, ale spróbuj najpierw samodzielnie.
-
-Dotarłaś do końca drugiego poziomu kursu. Potrafisz już tworzyć modele danych, korzystać z klas, metod, interfejsów, kompozycji i klas zamkniętych. Umiesz przetwarzać kolekcje i budować aplikacje składające się z kilku współpracujących elementów. Wiesz też, że działający program powinien reagować na błędne dane i że po wprowadzeniu zmiany trzeba sprawdzić jego zachowanie.
-
-Nie musisz odtwarzać całej aplikacji z pamięci. Na tym etapie ważniejsze jest rozumienie odpowiedzialności poszczególnych klas oraz samodzielne wprowadzanie i sprawdzanie nowych funkcji. Do profesjonalnego testowania oraz bardziej rozbudowanych sposobów przechowywania danych wrócimy później.
-
-Gratulacje. Za nami trzynaście lekcji. Kolejny poziom poświęcimy narzędziom, silnikom serwerowym i przygotowaniu pierwszego pluginu. W lekcji czternastej przyjrzymy się warsztatowi Kotlina na platformie JVM, Gradle i budowaniu plików JAR. W piętnastej poznamy rodzaje silników Minecraft i wybór API. W szesnastej stworzymy pierwszy plugin dla Spigot.
+Gratulacje. Za nami trzynaście lekcji. Na kolejnym poziomie przygotujemy warsztat Kotlina na platformie JVM, poznamy Gradle i budowanie plików JAR, a następnie silniki Minecraft. W lekcji szesnastej stworzymy pierwszy plugin dla Spigot.
 
 Do usłyszenia na trzecim poziomie.
