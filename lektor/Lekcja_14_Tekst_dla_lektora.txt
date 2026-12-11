@@ -1,0 +1,106 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom trzeci. Narzędzia, silniki serwerowe i pierwszy plugin. Lekcja pierwsza, czyli czternasta lekcja całego kursu. Warsztat Kotlina na platformie JVM: Gradle, JAR, Git i GitHub.
+
+Witaj ponownie. Za nami dwa poziomy nauki programowania. Potrafisz już tworzyć własne klasy, przetwarzać dane i przygotować aplikację konsolową z zapisem do pliku. Od dzisiaj zaczynamy przygotowania do pisania pluginów Minecraft. Zanim jednak stworzymy pierwszy plugin, musimy dobrze poznać narzędzia, których będziemy używać.
+
+Do tej pory pisałaś kod i uruchamiałaś go za pomocą zielonej strzałki w IntelliJ IDEA. Dzisiaj dowiesz się, co dzieje się pomiędzy zapisaniem programu a jego uruchomieniem.
+
+Kod Kotlina zapisujemy w plikach z rozszerzeniem KT. Kompilator zamienia ten kod na kod bajtowy, który może zostać zapisany w plikach z rozszerzeniem class. Maszyna wirtualna JVM wykonuje skompilowany program.
+
+Plik JAR jest archiwum, w którym możemy umieścić skompilowane klasy oraz inne zasoby. Nie każdy plik JAR jest jednak samodzielnie uruchamialną aplikacją. Dokładniej zajmiemy się tym później w tej lekcji.
+
+IntelliJ IDEA pomaga nam pisać kod, uruchamiać go i znajdować błędy. JDK dostarcza narzędzia potrzebne do pracy na platformie JVM. Gradle automatyzuje proces budowania projektu. Może pobierać potrzebne biblioteki, uruchamiać kompilator i przygotowywać pliki wynikowe. Git natomiast przechowuje historię zmian kodu, a GitHub pozwala wysłać tę historię do repozytorium dostępnego przez internet.
+
+To różne narzędzia, które współpracują ze sobą. Nie trzeba poznawać wszystkich ich możliwości od razu.
+
+Przygotujemy osobny projekt o nazwie WarsztatKotlin. Nie będziemy zmieniać działającego rejestru z poprzedniej lekcji. W kreatorze IntelliJ IDEA wybierz zwykły projekt Kotlin na platformie JVM, z Gradle i Kotlin DSL. Podobnie jak w pierwszej lekcji korzystamy z JDK w wersji dwadzieścia pięć.
+
+W głównym katalogu projektu zobaczysz pliki build.gradle.kts oraz settings.gradle.kts. Zobaczysz też pliki Gradle Wrappera. Kod programu będziemy umieszczać w katalogu src, następnie main, a następnie kotlin.
+
+W pliku Main.kt napiszemy na początek najprostszy program. Zapisujemy imię Ola i wyświetlamy powitanie: Witaj w warsztacie, Ola! Sprawdź, czy program uruchamia się w IntelliJ IDEA. Jeśli tak, możemy przejść do konfiguracji.
+
+Gradle również ma swoje wersje. Gdyby każdy programista korzystał z przypadkowej wersji, projekt mógłby działać u jednej osoby, a u innej nie. Dlatego korzystamy z Gradle Wrappera. Jest to mechanizm uruchamiający wersję Gradle wskazaną w konfiguracji projektu. Jeśli ta wersja nie jest jeszcze dostępna na komputerze, Wrapper może ją pobrać.
+
+Na Linuksie i macOS używamy skryptu gradlew, na Windows gradlew.bat. W terminalu możemy wywołać go z opcją version, poprzedzoną dwoma myślnikami. Dzięki temu sprawdzimy wersję Gradle oraz środowisko JVM, którego używa.
+
+Dla naszego ćwiczenia wybraliśmy konkretny zestaw wersji. JDK dwadzieścia pięć, Gradle dziewięć kropka trzy kropka zero oraz Kotlin dwa kropka trzy kropka dwadzieścia. Nie oznacza to, że musimy zawsze korzystać właśnie z tych wersji. Ważne, żeby były ze sobą zgodne. Jeżeli masz już prawidłowo działający, nowszy zestaw, nie musisz go zmieniać tylko dla tego ćwiczenia. W materiale pisemnym znajdziesz instrukcję sprawdzenia i ewentualnej aktualizacji Wrappera.
+
+Teraz otwórz plik build.gradle.kts. To skrypt, w którym opisujemy sposób budowania projektu. Kotlin DSL oznacza, że konfigurację Gradle zapisujemy przy użyciu składni Kotlina.
+
+Pierwsza część skryptu, plugins, pozwala wybrać rozszerzenia Gradle. Wtyczka Kotlin JVM umożliwia kompilowanie naszego kodu. Wtyczka application pozwala uruchamiać i pakować zwykłą aplikację. Słowo wtyczka oznacza tutaj rozszerzenie Gradle, nie plugin Minecraft.
+
+Następnie ustawiamy group oraz version. Group to identyfikator projektu, a version oznacza wersję naszego programu. W naszym przykładzie jest to jeden kropka zero kropka zero. Nie pomyl jej z wersją Kotlina.
+
+W bloku repositories wskazujemy Maven Central, publiczne repozytorium bibliotek. W bloku kotlin ustalamy JDK za pomocą jvmToolchain. W bloku application wskazujemy klasę startową MainKt. Kotlin kompiluje funkcję main z naszego pliku Main.kt do klasy o tej nazwie. Jeżeli dodamy deklarację pakietu, nazwa klasy startowej będzie zawierała również nazwę pakietu. W dzisiejszym projekcie używamy pliku bez pakietu.
+
+Gradle musi poznać zmienioną konfigurację, dlatego po zapisaniu skryptu wykonujemy synchronizację w IDE.
+
+Poznajmy teraz zadania Gradle. Zadanie tasks pokazuje dostępne zadania. Zadanie run kompiluje program w razie potrzeby i uruchamia go z potrzebnymi bibliotekami. Zadanie build buduje projekt oraz wykonuje skonfigurowane sprawdzenia, na przykład testy. Zadanie jar tworzy archiwum z klasami i zasobami. Zadanie clean usuwa wygenerowany katalog build. Nie musimy usuwać tego katalogu przy każdym uruchomieniu programu.
+
+Po wykonaniu zadania możemy zobaczyć komunikat BUILD SUCCESSFUL, czyli informację o pomyślnym zakończeniu. Nie oznacza to jednak, że program nie ma żadnych błędów logicznych. Nadal musimy sprawdzić, czy daje poprawne wyniki.
+
+Czas na biblioteki. Do tej pory korzystaliśmy z funkcji takich jak map, filter czy uppercase. Są częścią biblioteki standardowej Kotlina. Możemy również korzystać z kodu napisanego przez innych programistów.
+
+Dodamy jedną zewnętrzną bibliotekę: Apache Commons Lang w wersji trzy kropka dwadzieścia kropka zero. W skrypcie Gradle zapisujemy jej grupę, nazwę oraz wersję w bloku dependencies, korzystając z deklaracji implementation. Gradle pobierze bibliotekę z Maven Central.
+
+Samo dodanie zależności nie wystarcza do korzystania z krótkiej nazwy klasy. W pliku Main.kt dodajemy import klasy StringUtils. W ten sposób wskazujemy klasę, której chcemy użyć.
+
+Przetestujmy funkcję center. Przekazujemy napis Kotlin, docelową długość dziesięć i znak równości. Kotlin ma sześć znaków, więc biblioteka dodaje dwa znaki równości po lewej i dwa po prawej. Zmiana docelowej długości na czternaście daje cztery znaki równości po każdej stronie.
+
+To prosty przykład działania zewnętrznej biblioteki. Nie chodzi o to, że nie potrafimy sami wyśrodkować tekstu. Chodzi o zrozumienie, w jaki sposób udostępnić projektowi kod napisany przez kogoś innego.
+
+Deklaracja implementation zapewnia bibliotece miejsce wśród zależności potrzebnych do kompilacji i uruchomienia projektu. Nie oznacza jednak, że wszystkie jej klasy automatycznie znajdą się w naszym zwykłym pliku JAR.
+
+W przyszłości przy pluginach spotkamy również deklarację compileOnly. Udostępnia ona zależność do kompilacji, lecz nie zapewnia jej podczas wykonywania programu. Przykładowo API Spigot dostarcza serwer. Dzisiaj nie zmieniamy naszej biblioteki na compileOnly, ponieważ nasza zwykła aplikacja potrzebuje jej również podczas działania.
+
+Przygotujmy mały raport wyników graczy. Zamiast kolejnego rozbudowanego rejestru stworzymy krótki program, którego budowanie i uruchamianie będziemy mogli łatwo prześledzić.
+
+Tworzymy klasę danych Gracz z nickiem i punktami. Lista zawiera Alexa z dwudziestoma punktami, Maję z piętnastoma oraz Lenę z pięcioma. Funkcja sumOf oblicza sumę, a maxByOrNull wybiera gracza z największą liczbą punktów. Gdyby lista była pusta, ta druga funkcja zwróciłaby null.
+
+Za pomocą biblioteki Commons Lang wyśrodkujemy nagłówek WYNIKI w napisie o długości czternastu znaków. Po obu stronach nagłówka pojawią się cztery znaki równości. Następnie wypiszemy każdego gracza, sumę czterdzieści i najlepszy wynik należący do Alexa.
+
+To będzie nasza aplikacja ćwiczeniowa. Większość jej kodu już rozumiesz, dzięki czemu możesz skupić się na obsłudze narzędzi.
+
+Wróćmy na chwilę do debuggera z ósmej lekcji. Ustaw breakpoint przy instrukcji obliczania sumy i uruchom program w trybie Debug. Sprawdź zawartość listy graczy. Po wykonaniu instrukcji za pomocą Step Over zobaczysz sumę czterdzieści. Po wykonaniu kolejnej instrukcji sprawdzisz, że najlepszym graczem jest Alex z dwudziestoma punktami.
+
+Spróbuj zmienić punkty Leny na trzydzieści. Teraz suma powinna wynosić sześćdziesiąt pięć, a najlepszy wynik ma Lena. Po próbie przywróć pięć punktów. Debugger przydaje się nie tylko wtedy, kiedy program się psuje. Pozwala także sprawdzić, czy rzeczywiście rozumiemy jego działanie.
+
+Teraz zbudujemy plik JAR. W terminalu uruchom zadanie jar przez Wrapper. W katalogu build, a następnie libs, powinien pojawić się plik WarsztatKotlin z numerem wersji jeden kropka zero kropka zero i rozszerzeniem JAR. Polecenie jar z opcją tf pozwoli zobaczyć zawartość tego archiwum. Znajdziesz w nim między innymi skompilowane klasy MainKt i Gracz.
+
+Czy wystarczy wpisać java, myślnik jar i nazwę tego pliku, żeby go uruchomić? Nie zawsze. Nasz zwykły JAR nie ma skonfigurowanego wpisu wskazującego klasę startową w manifeście. Nie zawiera także automatycznie zewnętrznych bibliotek. Brak możliwości uruchomienia tego konkretnego JAR-a w taki sposób nie oznacza błędu kompilacji.
+
+Do uruchomienia naszej zwykłej aplikacji poza IntelliJ IDEA wykorzystamy zadanie installDist. Przygotowuje katalog dystrybucji. W katalogu bin znajdują się skrypty uruchomieniowe, a w katalogu lib plik JAR naszej aplikacji oraz potrzebne biblioteki.
+
+Wśród nich znajdziemy bibliotekę standardową Kotlina i Commons Lang. Biblioteka standardowa jest zwykle automatycznie dodawana przez wtyczkę Kotlin JVM. Jest potrzebna podczas wykonywania wielu instrukcji skompilowanego programu.
+
+Uruchom skrypt odpowiedni dla swojego systemu. Powinien pokazać taki sam raport: Alex dwadzieścia, Maja piętnaście, Lena pięć, suma czterdzieści i najlepszy wynik Alexa. Cały katalog dystrybucji możesz przenieść w inne miejsce. Nadal potrzebujesz zgodnego środowiska JVM. Dystrybucja nie zawiera automatycznie samej maszyny wirtualnej.
+
+W przyszłości nauczymy się także przygotowywać JAR-y zawierające potrzebne biblioteki. Na razie zapamiętaj różnicę między zwykłym archiwum klas a aplikacją przygotowaną do uruchomienia. Plugin Minecraft będzie ładowany przez serwer, dlatego jego pakowanie będzie wyglądało inaczej.
+
+Przejdźmy do Git. Wyobraź sobie, że po kilku zmianach kod przestaje działać. Dzięki Git możemy sprawdzić historię wcześniejszych wersji programu. Każdy zapis historii nazywamy commitem. Git działa lokalnie i nie wymaga do tego konta GitHub.
+
+Najpierw sprawdź, czy masz zainstalowany Git, i czy terminal znajduje się w katalogu projektu WarsztatKotlin. Utwórz repozytorium tylko wtedy, gdy jeszcze go nie ma. Wybierz gałąź main i ustaw dane autora dla tego repozytorium.
+
+Nie wszystkie pliki powinny być zapisywane w historii. W pliku gitignore wskazujemy między innymi katalog build i lokalne ustawienia IDE. Zapisujemy natomiast kod źródłowy, konfigurację Gradle oraz pliki Wrappera. Nie zapisujemy haseł ani tokenów.
+
+Polecenie git status pokazuje stan plików. Git add przygotowuje zmiany do commita. Przed zapisaniem sprawdzamy, co zostało przygotowane. Git commit zapisuje wersję kodu z opisem. Git log pokazuje historię.
+
+W naszym ćwiczeniu zapisujemy pierwszą wersję raportu. Następnie zmieniamy nagłówek z WYNIKI na RAPORT. Pozostałe dane są takie same. Sprawdzamy zmianę, przygotowujemy zmieniony plik i wykonujemy drugi commit. Teraz mamy dwie wersje programu zapisane w historii.
+
+GitHub pozwala przechowywać tę historię na zdalnym serwerze. Jeśli masz konto, utwórz własne prywatne repozytorium WarsztatKotlin. Nie dodawaj w kreatorze dodatkowego pliku README, ponieważ mamy już lokalną historię. Połącz lokalne repozytorium z właściwym adresem i wyślij commity za pomocą git push.
+
+Pamiętaj o uwierzytelnieniu. Możesz skorzystać z obsługi GitHub w IntelliJ IDEA lub z odpowiedniego narzędzia do logowania. Nie umieszczaj tokenów w kodzie. Sprawdź też, czy adres wskazuje Twoje własne repozytorium, a nie repozytorium kursu.
+
+Commit zapisuje wersję lokalnie, push wysyła commity, pull pobiera i integruje zmiany, a clone tworzy lokalną kopię istniejącego repozytorium.
+
+Jeżeli nie masz jeszcze konta GitHub, możesz wykonać całą lokalną część lekcji bez niego.
+
+Na zakończenie spróbuj samodzielnie wykonać ćwiczenia z wersji pisemnej. Sprawdź wersje narzędzi, zmień nagłówek raportu, przeanalizuj wartości w debuggerze, zbuduj JAR i zapisz zmiany w Git.
+
+W zadaniu zaliczeniowym dodaj do raportu informację o liczbie graczy. Przy oryginalnych danych oczekujemy trzech graczy, sumy czterdzieści oraz najlepszego wyniku Alexa. Przygotuj dystrybucję, skopiuj jej cały katalog w nowe miejsce i uruchom aplikację bez IntelliJ IDEA. Następnie zapisz zmianę w historii Git.
+
+Dzisiaj nauczyłaś się nie tylko pisać program, ale także przygotować jego projekt, dodać bibliotekę, zbudować go i uruchomić poza środowiskiem programistycznym. Nie musisz znać na pamięć wszystkich poleceń. Ważne, aby rozumieć, do czego służą.
+
+W następnej lekcji zajmiemy się rodzajami silników Minecraft i świadomym wyborem API. Dowiesz się, czym różnią się między innymi Spigot, Paper, mody i proxy. Potem będziemy mogli stworzyć pierwszy plugin.
+
+Do usłyszenia w drugiej lekcji trzeciego poziomu.

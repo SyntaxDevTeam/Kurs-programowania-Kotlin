@@ -47,6 +47,12 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 **Poziom II — Programowanie obiektowe: ukończony (5/5 lekcji).**
 
+### Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin
+
+- [Lekcja 1 (14) — warsztat Kotlin/JVM](lekcje/14_WARSZTAT_KOTLIN_JVM.md) — Gradle, Kotlin DSL, Wrapper, zależności, JAR, biblioteki uruchomieniowe, debugger, Git i GitHub, **8 ćwiczeń**, mini-test i raport wyników. [Wersja lektorska (TXT)](lektor/Lekcja_14_Tekst_dla_lektora.txt).
+
+**Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin: 1/3 lekcji.**
+
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 
 ## Jak pracować z lekcją?

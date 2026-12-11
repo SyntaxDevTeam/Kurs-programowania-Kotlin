@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–13 (cały Poziom I i II); pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–14 (cały Poziom I i II oraz pierwsza lekcja Poziomu III); pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -55,7 +55,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 **Cel:** rozumienie, dla jakiej platformy powstaje plugin, oraz uruchomienie pierwszego JAR-a.
 
-14. **Warsztat Kotlin/JVM.** IntelliJ IDEA, Gradle i Kotlin DSL (`build.gradle.kts`), zależności, Gradle Wrapper, budowanie JAR, biblioteki uruchomieniowe Kotlina, debugger, podstawy Git i GitHub.
+14. **Warsztat Kotlin/JVM.** IntelliJ IDEA, Gradle i Kotlin DSL (`build.gradle.kts`), zależności, Gradle Wrapper, budowanie JAR, biblioteki uruchomieniowe Kotlina, debugger, podstawy Git i GitHub. *Dokument dostępny. Poziom III — lekcja 1 (14).*
 15. **Rodzaje silników Minecraft i wybór API — osobna lekcja.** Vanilla; Bukkit (historyczny projekt i API); Spigot; Paper; Purpur; Folia; Fabric, Forge/NeoForge (mody); Velocity i BungeeCord (proxy). Różnica między **silnikiem**, **API**, **pluginem**, **modem** i **proxy**; co znaczy `spigot-api` lub `paper-api` w Gradle; `plugin.yml` vs `paper-plugin.yml`; zależność kompatybilności od użytych metod, formatu pluginu, wersji serwera, Javy i wątków. Zadanie: dobrać API dla kilku rzeczywistych scenariuszy.
 16. **Pierwszy plugin na Spigot API.** Projekt Kotlin + Gradle z zależnością `org.spigotmc:spigot-api` w zakresie `compileOnly`, klasa `JavaPlugin`, `onEnable()`, `onDisable()`, `plugin.yml`, logi, poprawne spakowanie Kotlin runtime i instalacja na testowym Spigot.
 
@@ -136,4 +136,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–13. **Poziom I — Fundamenty Kotlina oraz Poziom II — Programowanie obiektowe są kompletne. Lekcje 14–36 będą opracowywane pojedynczo**, zgodnie z programem.
+**Stan realizacji:** przygotowane: plan, lekcje 1–14. **Poziom I — Fundamenty Kotlina oraz Poziom II — Programowanie obiektowe są kompletne; Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin: 1/3 lekcji. Lekcje 15–36 będą opracowywane pojedynczo**, zgodnie z programem.
