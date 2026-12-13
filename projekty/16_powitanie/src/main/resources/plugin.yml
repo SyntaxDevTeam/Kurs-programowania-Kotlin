@@ -1,0 +1,5 @@
+name: Powitanie
+version: '1.0.0'
+main: pl.nauka.powitanie.Powitanie
+api-version: '1.21.11'
+description: Pierwszy plugin edukacyjny

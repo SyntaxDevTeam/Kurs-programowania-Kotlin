@@ -1,0 +1,88 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom trzeci. Lekcja trzecia, czyli szesnasta lekcja całego kursu. Mój pierwszy plugin Minecraft.
+
+Witaj ponownie. Dzisiaj po raz pierwszy uruchomimy własny kod na serwerze Minecraft. Za nami nauka języka Kotlin, poznanie silników i ich API oraz przygotowanie projektu w IntelliJ IDEA. Teraz wykorzystamy to wszystko w praktyce.
+
+Nie tworzymy kolejnego projektu. Otwieramy Powitanie z poprzedniej lekcji. Nadal korzystamy ze Spigot w wersji jeden kropka dwadzieścia jeden kropka jedenaście, JDK dwadzieścia jeden oraz konfiguracji Gradle przygotowanej wcześniej.
+
+Na początku nasz plugin będzie wykonywał dwie proste czynności. Przy włączeniu wypisze w konsoli informację, że działa. Przy wyłączeniu wypisze informację o zakończeniu pracy. Nie będzie jeszcze wysyłał wiadomości do gracza w czacie. Tę funkcję dodamy podczas kolejnej lekcji, gdy poznamy zdarzenia.
+
+Przypomnij sobie, jak działały nasze aplikacje konsolowe. Zaczynały wykonywanie od funkcji main. W pluginie sytuacja wygląda inaczej. Serwer jest już działającym programem, który odnajduje, ładuje i uruchamia rozszerzenia. To on decyduje, kiedy wykonać określone metody naszego kodu.
+
+Otwórz projekt Powitanie. W katalogu kodu Kotlin odszukaj klasę Powitanie, a w zasobach plik plugin kropka YML. To dwa najważniejsze pliki dzisiejszego ćwiczenia.
+
+Pamiętasz dziedziczenie z drugiego poziomu? Klasa może rozszerzać inną klasę i korzystać z jej możliwości. Spigot API udostępnia klasę JavaPlugin. Nasza klasa Powitanie po niej dziedziczy. Dzięki temu otrzymuje dostęp do funkcji związanych z działaniem pluginu. Nie tworzymy samodzielnie obiektu klasy Powitanie. Zajmie się tym serwer.
+
+Nazwa JavaPlugin nie oznacza, że zmieniamy język programowania. Nadal piszemy w Kotlinie.
+
+Poznajmy cykl życia pluginu. Gdy serwer odnajduje plik JAR i jego metadane, może załadować plugin. Metoda onLoad jest związana z etapem ładowania. Nie będziemy jej dzisiaj nadpisywać.
+
+Metoda onEnable jest wywoływana podczas włączania pluginu. W przyszłości będziemy w niej przygotowywać między innymi zdarzenia i komendy. Po włączeniu plugin może wykonywać swoje zadania. Gdy serwer normalnie wyłącza aktywny plugin, wywołuje metodę onDisable. W większych projektach przyda się ona do zamykania zasobów i kończenia zadań. Nie zakładaj jednak, że awaryjnie przerwany proces zdąży wykonać tę metodę.
+
+Otwórz plik Powitanie.kt. W wersji pisemnej znajdziesz kompletny kod klasy. Na początku deklarujemy pakiet pl kropka nauka kropka powitanie. Następnie importujemy klasę JavaPlugin z API Bukkit. Import nie pobiera biblioteki. Gradle udostępnił nam ją już dzięki konfiguracji z poprzedniej lekcji.
+
+W deklaracji klasy wykorzystujemy dwukropek i nazwę klasy JavaPlugin. Wewnątrz klasy nadpisujemy dwie metody. Słowo override oznacza, że zmieniamy zachowanie metody odziedziczonej z klasy bazowej. To dokładnie ta sama konstrukcja, którą poznaliśmy przy programowaniu obiektowym.
+
+W metodzie onEnable wywołujemy logger.info z komunikatem: Witaj! Mój pierwszy plugin działa. W onDisable wypisujemy: Powitanie zostało wyłączone. W kodzie lekcji zapisaliśmy te komunikaty bez polskich znaków, aby łatwo rozpoznawać je w różnych terminalach.
+
+Obie metody mają typ Unit. Wykonują czynność, ale nie zwracają użytecznej wartości. Możemy pominąć jawne zapisanie typu Unit.
+
+Dlaczego korzystamy z loggera zamiast zwykłego println? Na serwerze może działać wiele pluginów. Logger pomaga określić, od którego pluginu pochodzi wiadomość oraz jaki ma poziom. Info służy do zwykłych informacji. Warning do ostrzeżeń. Severe informuje o poważnych błędach. Nie używamy poważnego poziomu logowania tylko po to, aby wyróżnić tekst.
+
+Sprawdź teraz plugin kropka YML. Nazwa pluginu to Powitanie, wersja to jeden kropka zero kropka zero, a klasa główna to pl kropka nauka kropka powitanie kropka Powitanie. Pamiętaj, że ostatnie słowo rozpoczyna się wielką literą. Wartość main musi dokładnie odpowiadać nazwie pakietu i klasy. Nie dodajemy do niej rozszerzenia KT.
+
+Pole api-version pozostaje takie jak w poprzedniej lekcji, jeden kropka dwadzieścia jeden kropka jedenaście. Nie określa ono wersji maszyny wirtualnej. Nie dodajemy jeszcze komend ani uprawnień, ponieważ nie potrzebujemy ich w tej wersji.
+
+Czas ponownie zbudować projekt. W konfiguracji Gradle nadal korzystamy ze Spigot API przez compileOnly i z biblioteki standardowej Kotlina dołączanej przez Shadow. Nie pakujemy do pluginu całego API serwera.
+
+W terminalu IntelliJ IDEA wykonaj zadania clean i build za pomocą Wrappera. Po komunikacie BUILD SUCCESSFUL odszukaj katalog build, następnie libs. Wybierz plik Powitanie, jeden kropka zero kropka zero, all, z rozszerzeniem JAR. To wersja zawierająca również Kotlin runtime. Nie instalujemy jednocześnie zwykłego JAR-a.
+
+Możesz sprawdzić zawartość archiwum narzędziem jar. Powinno zawierać metadane pluginu, skompilowaną klasę Powitanie i klasy biblioteki Kotlina. Sukces kompilacji nie dowodzi jednak, że plugin potrafi działać na serwerze. Musimy to sprawdzić.
+
+Przygotujemy teraz lokalny serwer Spigot. Potrzebujemy serwera, a nie samej biblioteki API. Oficjalne narzędzie do budowania serwera nazywa się BuildTools.
+
+Utwórz osobny katalog BuildTools oraz katalog SerwerTestowy, obok projektu Powitanie. Dzięki temu nie będziemy mieszać źródeł pluginu z plikami serwera i świata. W terminalu sprawdź wersję Java oraz dostępność Git. Korzystamy z JDK dwadzieścia jeden. Ustawienie JDK w IntelliJ nie musi automatycznie zmieniać wersji Javy w terminalu systemowym.
+
+Pobierz BuildTools.jar z oficjalnej strony SpigotMC. W materiale pisemnym znajduje się adres oraz polecenie uruchomienia. Pamiętaj, aby jawnie wskazać wersję jeden kropka dwadzieścia jeden kropka jedenaście. Proces pobiera potrzebne pliki i buduje serwer. Może wymagać pewnego czasu, dostępu do internetu i wolnego miejsca na dysku. Jeżeli wystąpi błąd, sprawdź logi i oficjalną instrukcję.
+
+Po pomyślnym zakończeniu odszukaj plik spigot, jeden kropka dwadzieścia jeden kropka jedenaście, JAR. Skopiuj go do katalogu SerwerTestowy. Nie wybieraj pliku Spigot API ani CraftBukkit.
+
+Uruchom serwer za pomocą polecenia z wersji pisemnej. Przyjmujemy jeden gigabajt początkowej pamięci sterty i dwa gigabajty maksymalnej. To przykładowa konfiguracja małego testu, którą można dostosować do możliwości komputera. Opcja nogui oznacza, że serwer będzie działał w terminalu, bez dodatkowego okna graficznego.
+
+Przy pierwszym uruchomieniu serwer zwykle utworzy plik eula.txt i zatrzyma się. Przeczytaj warunki Minecraft EULA. Jeżeli je akceptujesz, ustaw wartość eula na true.
+
+Następnie przygotuj ustawienia lokalnego serwera. Adres serwera ustawiamy na sto dwadzieścia siedem kropka zero kropka zero kropka jeden. To adres własnego komputera. Port pozostawiamy dwadzieścia pięć tysięcy pięćset sześćdziesiąt pięć, jeśli jest wolny. Online mode pozostaje true. Korzystamy z normalnego uwierzytelnionego konta Minecraft. Nie przekierowujemy portów i nie udostępniamy serwera w internecie.
+
+Uruchom serwer ponownie. Przy pierwszym pełnym starcie powstaną potrzebne pliki i świat. Gdy zobaczysz komunikat Done, serwer zakończył start. W konsoli wpisz stop i pozwól mu normalnie zapisać dane oraz zakończyć proces.
+
+Mamy już przygotowany serwer. Teraz zainstalujemy nasz plugin. Otwórz katalog build i libs w projekcie Powitanie. Skopiuj archiwum z końcówką all do katalogu plugins zatrzymanego serwera testowego. Kopiujemy wyłącznie jedną wersję pluginu.
+
+Uruchom serwer ponownie. Podczas startu odszukaj wpis informujący o włączaniu Powitanie w wersji jeden kropka zero kropka zero. Następnie znajdź własny komunikat: Witaj! Mój pierwszy plugin działa. Pierwsza informacja pochodzi od serwera, a druga z naszej metody onEnable.
+
+Jeżeli widzisz własny tekst i nie ma błędu włączania, masz pierwszy dowód działania kodu. Polecenie plugins w konsoli pozwoli sprawdzić listę pluginów. Upewnij się, że Powitanie jest włączone.
+
+Możesz także połączyć się z serwerem za pomocą klienta Minecraft Java Edition w tej samej wersji. Wybierz tryb wieloosobowy, następnie połączenie bezpośrednie lub dodanie serwera. Wprowadź lokalny adres i port z naszych ustawień. W materiale pisemnym znajdziesz dokładny adres oraz ilustrację menu multiplayer.
+
+Nie oczekuj jeszcze wiadomości w czacie. Własny komunikat pojawia się w konsoli przy włączeniu pluginu. Nie jest reakcją na dołączenie gracza.
+
+Wróć do konsoli i wpisz stop. Podczas normalnego wyłączania szukaj komunikatu Disabling Powitanie oraz naszego tekstu o wyłączeniu. W ten sposób sprawdzisz drugą metodę cyklu życia.
+
+Teraz najważniejsza próba samodzielna. Zmień komunikat uruchamiania na: Druga wersja mojego pierwszego pluginu! Zmień też wersję w konfiguracji Gradle i plugin kropka YML na jeden kropka zero kropka jeden.
+
+Ponownie zbuduj projekt. Zatrzymaj serwer, jeśli nadal działa, usuń poprzedni plik Powitanie z katalogu plugins i skopiuj nowy JAR z końcówką all. Uruchom serwer. Powinien pokazać nową wersję i nowy tekst. Komunikat wyłączenia pozostaje taki sam.
+
+Zauważ, że samo zapisanie pliku Kotlin w IntelliJ nie zmienia kodu uruchomionego na serwerze. Musisz zbudować nowe archiwum i je zainstalować. W naszym ćwiczeniu nie używamy polecenia reload. Zatrzymanie i ponowne uruchomienie serwera pozwala przeprowadzić przewidywalną próbę nowej wersji.
+
+Jeśli coś nie działa, nie usuwaj całego projektu. Najpierw ustal etap, na którym pojawił się błąd. Brak pliku JAR może oznaczać problem z budowaniem. Brak klasy Kotlin może wskazywać na użycie niewłaściwego archiwum lub brak potrzebnej biblioteki. Błąd odnalezienia klasy głównej może wynikać z niepoprawnego pola main lub brakującej klasy w archiwum. Problem z wersją JVM może oznaczać, że serwer używa starszego środowiska.
+
+W katalogu logs serwera znajdziesz plik latest.log. Przeczytaj komunikat, odszukaj nazwę pluginu i przyczynę błędu. Nie każdy komunikat ostrzegawczy dotyczy Twojego projektu.
+
+Na koniec zapisz zmiany w Git. Pamiętaj, aby robić to w katalogu Powitanie, nie w katalogu serwera. Zapisujemy źródła, konfigurację i historię kodu, a nie świat Minecraft, serwerowe archiwa lub lokalne logi.
+
+W ramach ćwiczeń spróbuj zmienić komunikaty, porównać poziomy loggera i przygotować prywatną metodę, która zostanie wywołana przez onEnable. Zadaniem zaliczeniowym jest samodzielne przygotowanie wersji jeden kropka zero kropka dwa, zbudowanie jej, wymiana JAR-a, sprawdzenie startu i stopu oraz zapisanie zmian w Git. Jeśli możesz, sprawdź także połączenie klientem.
+
+To koniec trzeciego poziomu. Potrafisz już wybrać platformę, przygotować projekt, napisać klasę główną pluginu i uruchomić ją na lokalnym serwerze. Nie musisz znać jeszcze całego API. Najważniejsze, że rozumiesz drogę od własnego kodu do działającego pluginu.
+
+Zachowaj Powitanie i SerwerTestowy. W pierwszej lekcji czwartego poziomu poznamy zdarzenia, graczy i listenery. Wtedy nasz plugin zacznie rzeczywiście reagować na wejście gracza do świata.
+
+Do usłyszenia na czwartym poziomie.
