@@ -1,0 +1,53 @@
+name: Narracja kursu (MP3)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lektor/*.txt'
+      - 'tools/generate_audio.py'
+      - '.github/workflows/course-audio.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: course-audio
+  cancel-in-progress: false
+
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install edge-tts
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Generate narration
+        id: generate
+        run: python tools/generate_audio.py --workers 3
+      - name: Commit and push successful recordings
+        if: ${{ !cancelled() && (steps.generate.outcome == 'success' || steps.generate.outcome == 'failure') }}
+        run: |
+          if [ ! -d lektor/audio ]; then exit 0; fi
+          git add -- 'lektor/audio/*.mp3' 'lektor/audio/manifest.json' 2>/dev/null || {
+            git add -- lektor/audio/
+          }
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update course narration MP3"
+          git push origin HEAD:main
