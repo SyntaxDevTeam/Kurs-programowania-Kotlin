@@ -25,6 +25,51 @@ def run(command, timeout):
                           text=True, timeout=timeout)
 
 
+def generate_with_progress(source, audio, target, voice, rate, attempt):
+    command = ["edge-tts", "--voice", voice, f"--rate={rate}",
+               "--file", str(source), "--write-media", str(audio)]
+    print(f"[{target.name}] START próba {attempt}/3 | {source.stat().st_size} B tekstu",
+          flush=True)
+    started = last_growth = last_report = time.monotonic()
+    previous_size = 0
+    with tempfile.TemporaryFile() as diagnostics:
+        with subprocess.Popen(command, stdout=diagnostics, stderr=diagnostics) as process:
+            try:
+                while process.poll() is None:
+                    now = time.monotonic()
+                    size = audio.stat().st_size if audio.exists() else 0
+                    if size > previous_size:
+                        previous_size = size
+                        last_growth = now
+                    elapsed = int(now - started)
+                    idle = int(now - last_growth)
+                    if now - last_report >= 10:
+                        status = "odbieranie audio" if size else "oczekiwanie na pierwsze dane"
+                        print(f"[{target.name}] {status} | {size / 1024:.1f} KiB | "
+                              f"czas {elapsed}s | bez nowych danych {idle}s", flush=True)
+                        last_report = now
+                    if now - last_growth >= 120:
+                        raise RuntimeError(f"Brak nowych danych audio przez {idle}s "
+                                           f"(odebrano {size} B)")
+                    if now - started >= 1800:
+                        raise RuntimeError(f"Przekroczono limit czasu ({elapsed}s)")
+                    time.sleep(1)
+                if process.returncode:
+                    diagnostics.seek(0)
+                    detail = diagnostics.read().decode("utf-8", errors="replace")
+                    raise RuntimeError(f"edge-tts exit={process.returncode}: {detail[-2000:]}")
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+    print(f"[{target.name}] ODEBRANO {audio.stat().st_size / 1024:.1f} KiB "
+          f"w {time.monotonic() - started:.1f}s; walidacja FFmpeg", flush=True)
+
+
 def synthesize(data, target, voice, rate):
     for attempt in range(1, 4):
         try:
@@ -32,8 +77,7 @@ def synthesize(data, target, voice, rate):
                 source = Path(directory) / "source.txt"
                 audio = Path(directory) / "audio.mp3"
                 source.write_text(data.decode("utf-8-sig"), encoding="utf-8")
-                run(["edge-tts", "--voice", voice, f"--rate={rate}",
-                     "--file", str(source), "--write-media", str(audio)], 1800)
+                generate_with_progress(source, audio, target, voice, rate, attempt)
                 if not 1024 < audio.stat().st_size < MAX_BYTES:
                     raise RuntimeError("Plik pusty lub przekracza limit rozmiaru.")
                 run(["ffmpeg", "-nostdin", "-v", "error", "-xerror",
@@ -89,6 +133,9 @@ def main():
     if not sources:
         raise RuntimeError("Nie znaleziono tekstów lektorskich")
     jobs, failures, skipped = {}, [], 0
+    successful = 0
+    print(f"START: {len(sources)} lekcji | {args.workers} workerów | "
+          f"{args.voice} | tempo {args.rate}", flush=True)
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         for number, source in sorted(sources.items()):
             data = source.read_bytes()
@@ -118,9 +165,14 @@ def main():
                                       "audio_sha256": audio_hash,
                                       "voice": args.voice, "rate": args.rate}
                 save_state(state_path, state)
-                print(f"GOTOWE {target.name}", flush=True)
+                successful += 1
+                print(f"GOTOWE {target.name} | {target.stat().st_size / 1024 / 1024:.2f} MiB", flush=True)
             except Exception as exc:
                 failures.append(f"{target.name}: {exc}")
+                print(f"BŁĄD {target.name}: {exc}", flush=True)
+            completed = successful + skipped + len(failures)
+            print(f"POSTĘP: {completed}/{len(sources)} ({completed / len(sources):.0%}) | "
+                  f"nowe: {successful} | aktualne: {skipped} | błędy: {len(failures)}", flush=True)
     for failure in failures:
         print(f"BŁĄD {failure}", flush=True)
     print(f"Lekcje: {len(sources)}, pominięte: {skipped}, błędy: {len(failures)}", flush=True)
