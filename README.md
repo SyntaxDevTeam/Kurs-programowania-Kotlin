@@ -55,6 +55,12 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 **Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin: ukończony (3/3 lekcji).**
 
+### Poziom IV — Praktyczne pluginy Spigot
+
+- [Lekcja 1 (17) — Zdarzenia i gracze](lekcje/17_ZDARZENIA_I_GRACZE.md) — `Listener`, `@EventHandler`, rejestracja, `Player`, UUID, join/quit, anulowanie `BlockBreakEvent`, **8 ćwiczeń**, mini-test i rozbudowa Powitanie. [Wersja lektorska (TXT)](lektor/Lekcja_17_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.1.0](projekty/17_powitanie/).
+
+**Poziom IV — Praktyczne pluginy Spigot: 1/8 lekcji.**
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.

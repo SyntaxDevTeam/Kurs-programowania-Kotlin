@@ -1,0 +1,110 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja pierwsza, czyli siedemnasta lekcja całego kursu. Zdarzenia i gracze.
+
+Witaj ponownie. Na poprzednim poziomie stworzyłaś swój pierwszy plugin i nauczyłaś się uruchamiać go na lokalnym serwerze. Dzisiaj wreszcie sprawimy, aby jego działanie było widoczne w grze. Nadal korzystamy z projektu Powitanie i serwera Spigot jeden kropka dwadzieścia jeden kropka jedenaście. Nie musimy ponownie tworzyć projektu ani zmieniać zależności.
+
+Nasz plugin dotychczas wypisywał informacje podczas włączenia i wyłączenia. Nie reagował jednak na wejście gracza. Metoda onEnable jest wywoływana podczas włączenia pluginu, a nie za każdym razem, kiedy ktoś dołącza do serwera.
+
+Wyobraź sobie dzwonek przy drzwiach. Zamiast nieustannie sprawdzać, czy ktoś przyszedł, otrzymujemy sygnał w odpowiednim momencie. Podobny mechanizm występuje w Spigot. Serwer informuje nasze rozszerzenie o sytuacjach, które mają miejsce w grze. Nazywamy je zdarzeniami, po angielsku events.
+
+PlayerJoinEvent informuje o wejściu gracza. PlayerQuitEvent dotyczy wyjścia. BlockBreakEvent dotyczy niszczenia bloku, a BlockPlaceEvent jego umieszczania. Istnieje wiele innych zdarzeń. Dzisiaj nie musisz znać ich wszystkich.
+
+Aby nasz plugin mógł zareagować na zdarzenie, potrzebujemy listenera. Jest to obiekt zawierający odpowiednie metody obsługi. W pakiecie naszego projektu utworzymy klasę GraczListener. Będzie implementować interfejs Listener.
+
+Pamiętasz interfejsy z drugiego poziomu? W tym przypadku Listener jest interfejsem znacznikowym. Nie wymaga napisania konkretnej metody. Oznacza klasę, która może zawierać handlery zdarzeń.
+
+Nie dziedziczymy w tej klasie po JavaPlugin. Główna klasa Powitanie nadal zarządza uruchomieniem pluginu. GraczListener będzie odpowiadać za zachowanie związane z graczami.
+
+Napiszemy pierwszą metodę o nazwie onJoin. Nad jej deklaracją umieścimy adnotację EventHandler. Jest to oznaczenie informujące mechanizm zdarzeń, że metoda powinna obsługiwać odpowiednie zdarzenie.
+
+Nazwa onJoin nie jest tutaj specjalnym słowem. Możemy ją zmienić, pod warunkiem zachowania adnotacji, poprawnego parametru i rejestracji. To typ parametru mówi, na jakie zdarzenie reagujemy. W naszym przypadku będzie to PlayerJoinEvent.
+
+Serwer przekazuje do metody obiekt zdarzenia. Z niego pobieramy gracza przez event.player. Następnie wywołujemy na tym graczu metodę sendMessage. Jeżeli do gry wejdzie Alex, na swoim czacie zobaczy tekst: Witaj, Alex!
+
+Nie używamy tutaj loggera, ponieważ chcemy wysłać wiadomość do gry, a nie zapisać informację w konsoli. Wywołanie sendMessage na konkretnym graczu kieruje komunikat właśnie do niego.
+
+Sama klasa i adnotacja jeszcze nie wystarczą. Musimy poinformować serwer, że nasz listener istnieje. Robimy to w metodzie onEnable klasy Powitanie.
+
+Uzyskujemy dostęp do serwera oraz jego menedżera pluginów. Wywołujemy metodę registerEvents, przekazując nowy obiekt GraczListener oraz słowo this, czyli bieżący obiekt pluginu. Dzięki temu serwer wie, które metody obsługi ma wywoływać i do którego pluginu należą.
+
+Rejestrację wykonujemy podczas włączania pluginu, a nie przy każdym dołączeniu gracza. Gdy plugin zostanie normalnie wyłączony, serwer usuwa jego zarejestrowane listenery.
+
+Przejdź do pierwszej próby. Zmień wersję projektu na jeden kropka jeden kropka zero, zarówno w Gradle, jak i w pliku plugin kropka YML. Zbuduj nowe archiwum, zatrzymaj serwer i wymień poprzedni plik Powitanie na wersję z końcówką all. Uruchom serwer i połącz się z nim zgodnym klientem Minecraft.
+
+W konsoli znajdziesz informację o rejestracji listenera. Po wejściu do gry zobaczysz prywatne powitanie. Wyjdź i wejdź ponownie, bez restartowania serwera. Powitanie powinno się powtórzyć, ale komunikat o rejestracji listenera nie. To dwa różne etapy działania.
+
+Poznajmy teraz obiekt Player. Jest to interfejs API reprezentujący gracza. Nie tworzymy samodzielnie takiego obiektu. Otrzymujemy go od serwera.
+
+Możemy odczytać z niego aktualny nick, identyfikator UUID, świat oraz tryb gry. Możemy także wywoływać metody, takie jak sendMessage.
+
+Rozbudujmy na chwilę nasz handler. Oprócz powitania wypiszmy nazwę świata oraz tryb gry. Dla Alexa w świecie world i trybie Survival zobaczymy powitanie, informację o świecie world oraz tryb Survival. Na Twoim serwerze świat lub tryb gry mogą mieć inne wartości.
+
+Teraz ważna różnica między nickiem a identyfikatorem. W poprzednim rejestrze graczy rozpoznawaliśmy ludzi po nickach. W Minecraft nazwa konta może zostać zmieniona. Dlatego warto identyfikować graczy za pomocą UUID.
+
+UUID jest identyfikatorem o długości stu dwudziestu ośmiu bitów. W zapisie tekstowym zawiera cyfry szesnastkowe i myślniki. Przy prawidłowym uwierzytelnianiu konta Java Edition jego UUID pozostaje taki sam po zmianie nicku. Nie oznacza to, że dowolny tryb uwierzytelniania serwera zachowa te same identyfikatory.
+
+W materiale pisemnym znajduje się krótki samodzielny program z Kotlina. Tworzymy w nim zbiór UUID i dodajemy do niego dwa razy ten sam identyfikator. Pierwsze dodanie zwraca true, drugie false, a rozmiar zbioru wynosi jeden. To znana nam właściwość zbioru: nie zawiera duplikatów.
+
+W pluginie nie generujemy identyfikatora samodzielnie. Pobieramy go z właściwości uniqueId gracza.
+
+Przygotujemy teraz powitanie dla nowych i powracających osób. W klasie GraczListener dodamy prywatny zbiór o nazwie odwiedzajacy. Będzie przechowywać UUID graczy, którzy weszli od momentu włączenia pluginu.
+
+Kiedy gracz wchodzi, próbujemy dodać jego UUID do zbioru. Jeżeli operacja zwróci true, wysyłamy dłuższą wiadomość: Witaj, Alex! To Twoja pierwsza wizyta w tej sesji serwera. Jeżeli operacja zwróci false, wysyłamy: Witaj ponownie, Alex!
+
+Zbiór umieszczamy w klasie, poza metodą. Gdyby powstawał wewnątrz handlera, przy każdym wejściu byłby pusty. Nie usuwamy także identyfikatora przy wyjściu gracza, ponieważ chcemy pamiętać jego wcześniejsze odwiedziny w bieżącej sesji.
+
+Wyobraź sobie, że Alex wchodzi, wychodzi i wchodzi ponownie. Najpierw zobaczy dłuższe powitanie, a później powitanie dla powracającego gracza. Jeżeli zatrzymamy i uruchomimy cały serwer ponownie, zbiór będzie pusty. Alex znów zobaczy dłuższą wiadomość.
+
+To ważne: pierwsza wizyta w bieżącej sesji nie oznacza pierwszej wizyty w historii serwera. Dane przechowujemy w pamięci, nie w pliku. Spigot posiada również metodę hasPlayedBefore, dotyczącą wcześniejszej gry na serwerze według zapisanych danych. W naszym ćwiczeniu celowo stosujemy własny zbiór, aby utrwalić kolekcje i UUID. Trwałe przechowywanie danych poznamy później.
+
+Do tej pory wysyłaliśmy wiadomość prywatną. Serwer może jednak wysyłać także publiczne ogłoszenie o wejściu lub wyjściu gracza.
+
+W zdarzeniu PlayerJoinEvent możemy ustawić właściwość joinMessage. Dodamy komunikat zaczynający się od plusa w nawiasach kwadratowych, a następnie nick i informację o dołączeniu do gry.
+
+Dodamy też drugą metodę obsługującą PlayerQuitEvent. Ustawimy właściwość quitMessage na komunikat zaczynający się od minusa w nawiasach kwadratowych, z nickiem gracza i informacją o opuszczeniu gry.
+
+Nie musimy ponownie rejestrować klasy. Nasz GraczListener został już zarejestrowany. Serwer odnajdzie w nim obie metody oznaczone EventHandler.
+
+Jeśli Alex wejdzie, otrzyma prywatne powitanie, a obecni na serwerze gracze zobaczą publiczną informację o dołączeniu. Gdy Alex wyjdzie, publiczne ogłoszenie będzie widoczne dla pozostałych graczy. Alex nie zobaczy go na swoim odłączonym już kliencie.
+
+Możemy też ustawić komunikat wejścia albo wyjścia na null. Wówczas standardowe ogłoszenie nie zostanie wysłane. Nie oznacza to jednak anulowania samego wejścia lub wyjścia. Te zdarzenia nie implementują interfejsu Cancellable.
+
+Przejdziemy teraz do anulowania zdarzeń. Niektóre zdarzenia pozwalają zatrzymać domyślne działanie serwera. Przykładem jest BlockBreakEvent, czyli próba zniszczenia bloku przez gracza.
+
+Utworzymy drugą klasę, OchronaListener. Tak jak poprzednia, będzie implementować Listener i zawierać metodę z adnotacją EventHandler. Parametrem tej metody będzie BlockBreakEvent.
+
+Z obiektu zdarzenia pobieramy blok i jego materiał. Porównujemy go ze stałą GOLD_BLOCK, oznaczającą pełny blok złota. Pamiętasz typy wyliczeniowe? Material jest właśnie takim typem.
+
+Jeżeli gracz próbuje zniszczyć blok złota, ustawiamy właściwość isCancelled na true. Informujemy również gracza, że nie może zniszczyć tego bloku. Jeżeli próbuje zniszczyć inny materiał, nasz kod nie ingeruje w zdarzenie.
+
+W adnotacji podajemy ignoreCancelled równe true. Oznacza to, że metoda nie zostanie wywołana, jeśli zdarzenie jest już anulowane w chwili jej obsługi. Nie oznacza to zatrzymania wszystkich pozostałych listenerów. Nie ustawiamy również anulowania na false w przypadku innego materiału, ponieważ moglibyśmy w ten sposób cofnąć decyzję innego pluginu.
+
+To prosta reguła edukacyjna, a nie gotowa ochrona działek. Dotyczy niszczenia bloków złota przez graczy w każdym świecie. Nie zapewnia ochrony przed innymi sposobami zniszczenia bloku, na przykład eksplozją.
+
+W końcowej wersji rejestrujemy GraczListener oraz OchronaListener w klasie Powitanie. Mamy więc trzy klasy. Pierwsza uruchamia plugin i rejestruje listenery. Druga odpowiada za wejścia, wyjścia i zapamiętywanie odwiedzających. Trzecia odpowiada za ochronę wybranego materiału.
+
+W pliku plugin kropka YML pozostaje jedna klasa główna, Powitanie. Listenery nie są osobnymi pluginami. Nie potrzebujemy też nowych zależności Gradle.
+
+Zbuduj końcowy projekt i wdróż go na lokalnym serwerze. Przed wymianą pliku zatrzymujemy serwer, a po skopiowaniu nowego archiwum uruchamiamy go ponownie.
+
+Najpierw sprawdź powitanie przy pierwszym i drugim wejściu oraz po restarcie. Następnie sprawdź ochronę bloku. Na własnym świecie testowym, poza standardową ochroną spawnu, postaw blok ziemi i pełny blok złota. Możesz użyć trybu Creative i istniejących komend serwera opisanych w lekcji.
+
+Spróbuj zniszczyć ziemię. Powinna zniknąć. Następnie spróbuj zniszczyć złoto. Blok powinien pozostać na miejscu, a gracz otrzyma wiadomość, że nie może go zniszczyć. W trybie Creative nie oczekujemy dropu przedmiotu. Sprawdzamy sam efekt anulowania zdarzenia.
+
+Jeżeli nie możesz zniszczyć również ziemi, nie zakładaj od razu, że działa nasz plugin. Sprawdź tryb gry i ochronę spawnu. Po teście przywróć poprzedni tryb gry.
+
+Na koniec zatrzymaj serwer i sprawdź log wyłączenia. W materiale pisemnym przygotowaliśmy tabelę oczekiwanych wyników. Uzupełnij ją własnymi obserwacjami.
+
+Pamiętaj o typowych błędach. Jeśli powitanie się nie pojawia, sprawdź rejestrację i adnotację. Jeśli wiadomość pojawia się dwukrotnie, sprawdź, czy listener nie został zarejestrowany dwa razy. Jeśli gracz zawsze otrzymuje pierwsze powitanie, upewnij się, że zbiór nie powstaje ponownie przy każdym zdarzeniu.
+
+Handlery powinny szybko kończyć pracę. Nie umieszczamy w nich długiego oczekiwania, operacji sieciowych ani blokującego dostępu do danych. Do schedulerów i wątków wrócimy w lekcji dwudziestej drugiej.
+
+W ramach ćwiczeń zmień nazwę handlera, dodaj informację o świecie, przygotuj licznik unikalnych odwiedzających oraz rozszerz ochronę o blok diamentu. Spróbuj też napisać samodzielny listener reagujący na umieszczenie bloku złota.
+
+Zadanie zaliczeniowe polega na przygotowaniu wersji jeden kropka jeden kropka jeden. Ma zachować komunikaty wejścia i wyjścia, wyświetlać nazwę świata oraz liczbę różnych odwiedzających w bieżącej sesji, a także chronić bloki złota i diamentu, pozostawiając ziemię bez ochrony. Zbuduj i przetestuj projekt, a następnie zapisz jego kod w Git.
+
+Dzisiaj Twój plugin po raz pierwszy zareagował na zachowanie gracza. Poznałaś listenery, adnotacje, obiekty graczy, UUID oraz anulowanie zdarzeń. Wykorzystałaś wiedzę z poprzednich poziomów w rzeczywistym środowisku Minecraft.
+
+W następnej lekcji zajmiemy się komendami, argumentami i uprawnieniami. Nauczymy się wywoływać własne funkcje pluginu za pomocą poleceń wpisywanych przez gracza lub administratora.
+
+Do usłyszenia.
