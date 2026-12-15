@@ -117,5 +117,19 @@
     "source": "Lekcja_17_Tekst_dla_lektora.txt",
     "source_sha256": "e99a7e38bdec1df41c1d9afefa7a6b721751f1e05ec68f3b13423162e6ef597f",
     "voice": "pl-PL-MarekNeural"
+  },
+  "Lekcja_18.mp3": {
+    "audio_sha256": "fee96507fc18c8bc6c2f328fad646797bd08253ea7e7351aea723ee0df3b3c1e",
+    "rate": "+15%",
+    "source": "Lekcja_18_Tekst_dla_lektora.txt",
+    "source_sha256": "f61aef48b5273cdbd1d47717aef7f03889339b40e5f716ce8d9cc47060541631",
+    "voice": "pl-PL-MarekNeural"
+  },
+  "Lekcja_19.mp3": {
+    "audio_sha256": "df89ac6c876bf5633c2f618af61a78cedd701598057b7193966112e4883419e4",
+    "rate": "+15%",
+    "source": "Lekcja_19_Tekst_dla_lektora.txt",
+    "source_sha256": "61d81b6cecbd9578257660793a0fedab52f3da4408955d55a8a13369f2d1067d",
+    "voice": "pl-PL-MarekNeural"
   }
 }
