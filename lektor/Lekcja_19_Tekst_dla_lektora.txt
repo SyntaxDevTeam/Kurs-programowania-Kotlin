@@ -1,0 +1,76 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja trzecia, czyli dziewiętnasta lekcja całego kursu. Konfiguracja YAML i komunikaty.
+
+Witaj ponownie. W poprzedniej lekcji dodaliśmy do pluginu Powitanie własne komendy, argumenty, uprawnienia i podpowiedzi TAB. Dzisiaj zajmiemy się czymś, co bardzo ułatwia późniejsze korzystanie z pluginu przez administratorów serwera.
+
+Do tej pory część tekstów i ustawień była zapisana bezpośrednio w kodzie. Jeśli właściciel serwera chciał zmienić powitanie, kolor wiadomości albo wyłączyć ochronę bloków złota, potrzebował zmiany kodu i ponownego budowania pluginu. To nie jest wygodne.
+
+Przeniesiemy te dane do pliku config kropka YML. Administrator będzie mógł edytować go zwykłym edytorem tekstu, bez otwierania IntelliJ.
+
+Zaczniemy od YAML. To tekstowy format zapisu danych. Spotkasz go między innymi w plikach konfiguracyjnych pluginów. W YAML bardzo ważne są wcięcia. Używamy spacji, a nie tabulatorów. Wartości tekstowe zapisujemy w cudzysłowach, zwłaszcza gdy zawierają znaki specjalne. Wartości logiczne true i false zapisujemy bez cudzysłowów. Znak kratki rozpoczyna komentarz.
+
+W konfiguracji Powitanie przygotujemy trzy główne grupy. Prefix będzie zawierał wspólny początek wiadomości. Settings przechowa przełączniki funkcji, a messages będzie zawierać teksty wysyłane graczom.
+
+W ustawieniach umieścimy możliwość wyłączenia prywatnego powitania, ogłoszeń wejścia i wyjścia oraz ochrony bloków złota. Dzięki temu administrator będzie mógł samodzielnie zdecydować, które funkcje mają działać.
+
+W IntelliJ otwórz src, main, resources. Obok plugin kropka YML utwórz nowy plik config kropka YML. Wklej zawartość z lekcji. Zwróć uwagę na wcięcia i cudzysłowy. Znaczniki w klamrach, takie jak player i prefix, nie są specjalnymi funkcjami YAML. To nazwy, które nasz kod będzie rozpoznawał i zamieniał na wartości.
+
+Plik znajdujący się w resources trafi do wnętrza JAR-a. Chcemy jednak, aby właściciel serwera miał własną kopię w folderze pluginu. Dlatego w metodzie onEnable klasy Powitanie wywołamy saveDefaultConfig.
+
+Ta metoda kopiuje domyślny config z JAR-a do katalogu danych pluginu, jeśli plik jeszcze nie istnieje. Po pierwszym uruchomieniu serwera powinien pojawić się folder plugins, Powitanie, a w nim config kropka YML.
+
+Istotne jest to, że saveDefaultConfig nie nadpisuje istniejącego pliku. Administrator może zmieniać ustawienia i nie straci ich tylko dlatego, że zainstalował nowszą wersję pluginu. Nie oznacza to jednak automatycznego dopisywania nowych kluczy do istniejącego pliku. Brakujące wartości możemy odczytywać z domyślnej konfiguracji dołączonej do JAR-a, ale nie muszą pojawić się w pliku na dysku.
+
+Do odczytywania ustawień używamy getConfig. Zwraca obiekt FileConfiguration. Wartości pobieramy przez ścieżki. Jeżeli w YAML mamy grupę settings, a w niej protect-gold-blocks, cała ścieżka to settings, kropka, protect myślnik gold myślnik blocks.
+
+Do tekstów używamy getString. Do wartości logicznych getBoolean. Są też metody do liczb i list. Warto znać operator Elvis. Jeśli odczyt tekstu zwróci null, możemy podstawić wartość zastępczą.
+
+W samodzielnym przykładzie tworzymy zmienną tekstową, której wartość wynosi null. Dzięki operatorowi Elvis otrzymujemy domyślny prefiks serwera. W prawdziwym pluginie tekst będzie pochodził z config kropka YML.
+
+Nie chcemy powtarzać kodu odpowiedzialnego za pobieranie wiadomości, podstawianie nicku i zamianę kolorów w każdej klasie. Dlatego dodamy do głównej klasy Powitanie metodę message.
+
+Metoda otrzymuje klucz wiadomości i opcjonalną mapę placeholderów. Najpierw pobiera tekst ze ścieżki messages i podanej nazwy. Jeśli go nie znajdzie, zwraca czytelny tekst zastępczy. Następnie zamienia prefix na wartość z konfiguracji. Potem przechodzi przez mapę i zamienia znaczniki na przekazane wartości.
+
+Na końcu używamy ChatColor, translateAlternateColorCodes. Metoda zamienia alternatywne kody kolorów, na przykład ampersand a albo ampersand c, na format rozumiany przez Bukkit.
+
+To starszy system kolorów. Nie jest to MiniMessage. Do nowoczesnych komponentów Adventure i MiniMessage przejdziemy później, podczas nauki Paper.
+
+Przykładowo metoda może otrzymać klucz first-join oraz mapę, w której player ma wartość Alex. Jeśli konfiguracja zawiera tekst z placeholderem player, zostanie on zastąpiony nickiem. Wysyłamy gotową wiadomość przez sendMessage.
+
+Teraz zaktualizujemy GraczListener. Wcześniej tworzyliśmy go bez parametrów. Teraz potrzebuje dostępu do konfiguracji i metody message, dlatego przekażemy mu obiekt głównego pluginu przez konstruktor.
+
+W metodzie onJoin nadal zapisujemy UUID odwiedzającego w zbiorze. Jeśli prywatne powitanie jest włączone, wybieramy komunikat first-join lub join-again i wysyłamy go graczowi. Treść pobieramy z konfiguracji.
+
+Ogłoszenia wejścia i wyjścia sprawdzają ustawienie broadcast-join-quit. Gdy jest włączone, przypisujemy wiadomość do zdarzenia. Gdy jest wyłączone, przypisujemy null, aby serwer nie wysłał ogłoszenia.
+
+Podobnie zmienimy OchronaListener. Na początku obsługi sprawdzimy protect-gold-blocks. Jeśli ustawienie jest wyłączone, kończymy metodę. Jeśli jest włączone, blok złota nadal zostaje chroniony, a komunikat pobieramy z konfiguracji.
+
+Następnie aktualizujemy PowitanieCommand. Przekażemy główny plugin do konstruktora, tak jak w listenerach. Zastąpimy wpisane na stałe wiadomości wywołaniami plugin dot message.
+
+Dodamy też podkomendę reload. Przed jej wykonaniem sprawdzimy uprawnienie powitanie kropka reload. Domyślnie otrzymają je operatorzy. Jeśli nadawca nie ma dostępu, otrzyma odpowiednią wiadomość. Jeśli ma dostęp, wywołamy reloadConfig i poinformujemy o sukcesie.
+
+Dodajemy reload również do pomocy i podpowiedzi TAB, ale tylko dla osób z odpowiednim uprawnieniem. Pamiętaj, że ukrycie podpowiedzi nie zastępuje kontroli uprawnień podczas wykonywania komendy.
+
+W klasie głównej musimy teraz przekazać this do konstruktorów. Tworzymy PowitanieCommand z aktualnym obiektem pluginu, a następnie rejestrujemy GraczListener i OchronaListener również z tym obiektem. Nie tworzymy nowej instancji klasy Powitanie. Serwer już nią zarządza.
+
+Na początku onEnable wywołujemy saveDefaultConfig. Dzięki temu plik istnieje, zanim inne klasy zaczną odczytywać ustawienia.
+
+Warto odróżnić trzy metody. SaveDefaultConfig kopiuje domyślny plik, jeśli nie istnieje. ReloadConfig odczytuje plik z dysku i odrzuca niezapisany stan konfiguracji w pamięci. SaveConfig zapisuje aktualny obiekt konfiguracji z pamięci do pliku.
+
+W tej lekcji nie zmieniamy ustawień programowo, więc nie musimy wywoływać saveConfig. Wystarczy odczyt konfiguracji i jej przeładowanie.
+
+Zbuduj nową wersję pluginu Powitanie, jeden kropka trzy kropka zero. Zatrzymaj serwer, wymień JAR i uruchom serwer ponownie. Sprawdź, czy powstał plik plugins, Powitanie, config kropka YML.
+
+Teraz wykonaj pierwszą próbę. Zmień prefiks oraz tekst powitania. Zapisz plik i wpisz powitanie reload. Nowe wiadomości powinny już korzystać ze zmienionych wartości, bez restartu serwera.
+
+W kolejnych próbach wyłącz publiczne ogłoszenia. Prywatne powitanie powinno nadal działać. Następnie wyłącz prywatne powitanie i sprawdź, że publiczne ogłoszenie nadal jest widoczne. Na koniec wyłącz ochronę złota i sprawdź, czy blok można zniszczyć. Po ponownym włączeniu ochrony powinien być znowu zabezpieczony.
+
+Sprawdź też uprawnienia. Zwykły gracz nie powinien móc przeładowywać konfiguracji. Operator powinien mieć taką możliwość. Po restarcie serwera sprawdź, czy ustawienia nadal obowiązują. Plik na dysku przechowuje je niezależnie od pamięci procesu.
+
+Jeżeli konfiguracja nie działa, sprawdź wcięcia, nazwy kluczy i logi serwera. Upewnij się, że plik znajduje się w resources, a nie w niewłaściwym katalogu. Jeśli widzisz tekst placeholdera, sprawdź nazwę przekazywaną do mapy. Jeżeli widzisz ampersand zamiast koloru, sprawdź translator kodów kolorów.
+
+W zadaniach samodzielnie zmienisz prefiks i tekst powitania, wyłączysz poszczególne funkcje, dodasz ustawienie kontrolujące wyświetlanie UUID oraz własny komunikat statusu. Zadanie zaliczeniowe polega na przygotowaniu własnej konfiguracji, przeładowaniu jej bez restartu i potwierdzeniu, że ustawienia pozostają po ponownym uruchomieniu serwera.
+
+Dzisiaj nauczyłaś się tworzyć domyślną konfigurację, odczytywać wartości, przygotowywać wiadomości z placeholderami i przeładowywać ustawienia bez restartowania serwera. W następnej lekcji zajmiemy się przedmiotami i ekwipunkami. Poznasz ItemStack, ItemMeta, tworzenie własnych przedmiotów, Inventory, obsługę kliknięć w GUI i PersistentDataContainer.
+
+Do usłyszenia.

@@ -61,7 +61,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 2 (18) — Komendy, argumenty i uprawnienia](lekcje/18_KOMENDY_ARGUMENTY_I_UPRAWNIENIA.md) — `CommandExecutor`, `CommandSender`, argumenty, `plugin.yml`, aliasy, uprawnienia, `TabCompleter`, **8 ćwiczeń**, mini-test i Powitanie 1.2.0. [Wersja lektorska (TXT)](lektor/Lekcja_18_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.2.0](projekty/18_powitanie/).
 
-**Poziom IV — Praktyczne pluginy Spigot: 2/8 lekcji.**
+- [Lekcja 3 (19) — Konfiguracja YAML i komunikaty](lekcje/19_KONFIGURACJA_YAML_I_KOMUNIKATY.md) — `config.yml`, `saveDefaultConfig()`, `getConfig()`, `reloadConfig()`, placeholdery, kolory, konfigurowalne eventy i komenda `/powitanie reload`, **8 ćwiczeń**, mini-test i Powitanie 1.3.0. [Wersja lektorska (TXT)](lektor/Lekcja_19_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.3.0](projekty/19_powitanie/).
+
+**Poziom IV — Praktyczne pluginy Spigot: 3/8 lekcji.**
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
