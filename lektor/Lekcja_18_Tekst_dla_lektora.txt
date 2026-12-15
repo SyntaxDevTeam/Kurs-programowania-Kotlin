@@ -1,0 +1,90 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja druga, czyli osiemnasta lekcja całego kursu. Komendy, argumenty i uprawnienia.
+
+Witaj ponownie. W poprzedniej lekcji nasz plugin Powitanie zaczął reagować na wejście i wyjście gracza oraz chronić pełne bloki złota. Dzisiaj nauczymy się wywoływać funkcje pluginu przez własne komendy. Nadal korzystamy z tego samego projektu i lokalnego serwera Spigot jeden kropka dwadzieścia jeden kropka jedenaście.
+
+Zdarzenie to informacja przekazana przez serwer, gdy w grze coś się dzieje. Komenda natomiast pozwala nadawcy samodzielnie wybrać operację. Gracz wpisuje polecenie na czacie, zwykle zaczynając od ukośnika. Administrator może wpisywać polecenia także w konsoli, zazwyczaj bez ukośnika.
+
+Naszą główną komendą będzie powitanie. Bez argumentów wyświetli pomoc. Opcja pomoc zrobi to samo. Opcja info pokaże informacje o własnej postaci. Opcja witaj, z nickiem gracza, pozwoli wysłać mu powitanie. Będzie wymagać dodatkowego uprawnienia. Dodamy także alias, czyli krótszą nazwę: pe wu.
+
+Zacznijmy od deklaracji w pliku plugin kropka YML. W sekcji commands umieszczamy nazwę powitanie, opis, instrukcję użycia oraz alias. Nie wpisujemy ukośnika w nazwie komendy. Wartość usage zawiera znacznik command w nawiasach ostrych, który serwer może zastąpić użytym aliasem. Zwróć uwagę na wcięcia YAML. W tym formacie struktura zależy od spacji.
+
+Ustaw wersję projektu na jeden kropka dwa kropka zero, zarówno w Gradle, jak i w metadanych. Nie zmieniamy wersji API ani pozostałych zależności.
+
+Sama deklaracja nie wystarczy do wykonania naszego kodu. Utworzymy klasę PowitanieCommand w tym samym pakiecie co poprzednie listenery. Będzie implementowała interfejs CommandExecutor.
+
+Interfejs ten wymaga metody onCommand. Ma cztery parametry. Sender reprezentuje źródło komendy, na przykład gracza albo konsolę. Command reprezentuje obiekt zarejestrowanego polecenia. Label informuje, jakiej nazwy lub aliasu użyto. Args jest tablicą napisów zawierającą argumenty.
+
+Na początku nie będziemy używać wszystkich parametrów. Wystarczy, że wyślemy nadawcy wiadomość: Komenda Powitanie działa! W kodzie lekcji komunikaty zapisujemy bez polskich znaków, tak jak wcześniej.
+
+Metoda onCommand zwraca Boolean. Zwrócenie true oznacza, że nie potrzebujemy dodatkowej instrukcji użycia. Zwrócenie false pozwala serwerowi wyświetlić usage z plugin kropka YML. Nie każda odmowa powinna zwracać false. Jeżeli już wysłaliśmy konkretny komunikat o problemie, możemy zakończyć obsługę wartością true.
+
+W metodzie onEnable klasy Powitanie pobierzemy naszą komendę przez getCommand. Funkcja checkNotNull sprawdzi, czy została znaleziona. Jeśli nie, zgłosi czytelny błąd konfiguracji zamiast pomijać problem. Następnie metoda setExecutor połączy komendę z obiektem PowitanieCommand. Zachowamy obie wcześniejsze rejestracje listenerów.
+
+Zbuduj projekt, zatrzymaj serwer, wymień JAR i uruchom serwer ponownie. Korzystamy z Powitanie w wersji jeden kropka dwa kropka zero z końcówką all. Wpisz powitanie, a następnie alias pe wu. Oczekujemy takiej samej wiadomości. Przetestuj także konsolę.
+
+Poznajmy argumenty. Gdy gracz wpisze powitanie witaj Alex, nazwa komendy nie jest elementem tablicy args. Tablica zawiera dwa napisy. Pod indeksem zero jest witaj, pod indeksem jeden Alex.
+
+Co jeśli użytkownik wpisze samo powitanie? Tablica będzie pusta. Nie wolno wtedy bez sprawdzenia odczytywać elementu o indeksie zero.
+
+W krótkim przykładzie Kotlina tworzymy tablicę z napisami witaj i Alex. Wyświetlamy jej rozmiar, potem odczytujemy elementy za pomocą getOrNull. Otrzymujemy dwa, witaj, Alex oraz null dla nieistniejącego trzeciego elementu. Próba pobrania pierwszego elementu pustej tablicy przez firstOrNull również zwraca null.
+
+Możemy używać isEmpty oraz size, aby sprawdzać liczbę argumentów. W naszym projekcie opcja info wymaga dokładnie jednego argumentu, natomiast witaj dokładnie dwóch. Nie ignorujemy zbędnych argumentów.
+
+Pora na różnicę między CommandSender a Player. CommandSender reprezentuje źródło polecenia. Nie zawsze jest graczem. Konsola może wysłać wiadomość i posiadać uprawnienia, ale nie ma świata ani UUID gracza.
+
+Gdy chcemy wyświetlić informacje o postaci, musimy sprawdzić typ nadawcy. Jeśli sender nie jest Player, wysyłamy informację, że opcja jest dostępna tylko w grze, i kończymy metodę. Po tym sprawdzeniu Kotlin rozpoznaje, że sender jest graczem. Możemy bezpiecznie odczytać jego nick, UUID i nazwę świata.
+
+W drugim etapie nasza komenda obsługuje opcję info. Jeżeli gracz Alex korzysta z niej w świecie world, zobaczy swój nick, rzeczywisty UUID i nazwę świata. Jeżeli konsola wpisze powitanie info, otrzyma czytelną odmowę. Błędna opcja albo dodatkowy argument spowodują wyświetlenie instrukcji użycia.
+
+Nie rzutujemy bez sprawdzenia typu nadawcy na Player. Konsola mogłaby wówczas spowodować błąd.
+
+Teraz uprawnienia. Chcemy rozdzielić podstawowy dostęp do komendy od funkcji administracyjnej. Wprowadzimy dwa węzły: powitanie kropka uzyj oraz powitanie kropka witaj.
+
+Pierwsze uprawnienie będzie domyślnie dostępne dla wszystkich, a drugie domyślnie dla operatorów. W pliku metadanych opisujemy je w sekcji permissions. W deklaracji głównej komendy wskazujemy powitanie kropka uzyj, aby serwer sprawdzał podstawowy dostęp.
+
+Sama deklaracja drugiego uprawnienia nie zabezpiecza podkomendy. W naszym executorze sprawdzimy hasPermission przed wykonaniem witaj. Jeżeli nadawca nie ma dostępu, otrzyma komunikat o braku uprawnienia. Zakończymy obsługę, nie wyszukując odbiorcy ani nie wysyłając wiadomości.
+
+Nie musimy sprawdzać wyłącznie statusu operatora. Dzięki nazwanym uprawnieniom administrator może później przyznać dostęp konkretnej randze, nie nadając jej wszystkich praw.
+
+Jak znajdziemy odbiorcę powitania? Użyjemy metody Bukkit.getPlayerExact z pełnym nickiem. Zwróci ona gracza online albo null. W przeciwieństwie do niektórych metod wyszukiwania nie dopasowuje jedynie początku nazwy. W przypadku nadawcy będącego graczem sprawdzimy również, czy może zobaczyć odbiorcę.
+
+Jeśli gracz nie jest dostępny, nadawca otrzyma informację, że nie znaleziono gracza online. Jeżeli konsola przywita Alexa, Alex zobaczy wiadomość powitalną z nazwą nadawcy, a konsola otrzyma potwierdzenie. Możemy także przywitać samego siebie. W naszym ćwiczeniu jest to dozwolone.
+
+Poznajmy teraz podpowiedzi komend. Gdy wpisujesz fragment polecenia i naciskasz TAB, klient może wyświetlić propozycje dokończenia. Interfejs TabCompleter pozwoli nam określić te propozycje.
+
+Klasa PowitanieCommand będzie teraz implementowała zarówno CommandExecutor, jak i TabCompleter. Pierwszy odpowiada za wykonanie komendy, drugi za przygotowanie listy podpowiedzi.
+
+Metoda onTabComplete otrzymuje tablicę argumentów, która obejmuje również ostatni, częściowo wpisany argument. Po spacji może to być pusty napis. Najpierw sprawdzamy rozmiar tablicy.
+
+Dla pierwszego argumentu przygotujemy listę opcji. Pomoc jest dostępna każdemu, kto ma podstawowy dostęp. Info pokazujemy graczowi, a witaj tylko nadawcy z odpowiednim uprawnieniem. Funkcja filter razem ze startsWith pozwala zostawić jedynie propozycje zaczynające się od wpisanego tekstu, bez rozróżniania wielkości liter.
+
+W samodzielnym przykładzie filtrujemy listę pomoc, info, witaj. Dla wielkiej litery W otrzymamy witaj. Dla litery X otrzymamy pustą listę.
+
+Przy drugim argumencie podkomendy witaj pobierzemy graczy online. Odfiltrujemy graczy niewidocznych dla nadawcy, zamienimy obiekty graczy na ich nazwy za pomocą map, dopasujemy początek nazwy i posortujemy wynik. Bez uprawnienia zwrócimy pustą listę.
+
+Dlaczego nie zwracamy null? Null może uruchomić domyślne podpowiedzi API. Pusta lista oznacza, że nie chcemy proponować żadnej wartości.
+
+Pamiętaj jednak, że ukrycie opcji w podpowiedziach nie zabezpiecza polecenia. Gracz nadal może próbować wpisać je ręcznie. Dlatego niezależne sprawdzenie uprawnień w onCommand jest konieczne.
+
+W końcowej wersji klasy używamy when, aby wybrać działanie na podstawie pierwszego argumentu. Jeśli argumentu nie ma lub jest to pomoc, wyświetlamy dostępne opcje. Info wywołuje prywatną metodę pokazInfo, a witaj po sprawdzeniu uprawnienia i argumentów wywołuje metodę przywitaj. Nieznana opcja zwraca false.
+
+Metody prywatne mają własne zadania. PokazPomoc wyświetla dostępne polecenia. PokazInfo sprawdza nadawcę i pokazuje jego dane. Przywitaj wyszukuje odbiorcę i wysyła komunikaty. Dzięki temu główny handler pozostaje czytelniejszy.
+
+W klasie Powitanie tworzymy jeden obiekt obsługi. Przekazujemy go jako executor i tab completer. Nadal rejestrujemy GraczListener oraz OchronaListener. Nie dodajemy żadnych nowych zależności.
+
+Zbuduj końcowy projekt i wdróż go. Zacznij testy od zwykłego gracza bez operatora. Na własnym serwerze możesz czasowo odebrać sobie OP w konsoli. Sprawdź pomoc, informacje o postaci oraz odmowę wykonania witaj. Podpowiedzi nie powinny zawierać niedostępnej opcji.
+
+Następnie na czas ćwiczenia nadaj sobie OP. Powtórz próbę. Powitanie wskazanego gracza powinno działać, jeżeli jest online. Wpisz też nieistniejący nick, pomiń argument oraz dodaj zbędne słowo. Sprawdź, czy otrzymujesz odpowiednie komunikaty zamiast błędów w konsoli.
+
+Sprawdź polecenia z konsoli. Pomoc i witaj mogą działać bez obiektu Player. Info powinno odmówić. Po testach przywróć pierwotny status operatora i sprawdź, czy wcześniejsze powitania oraz ochrona złota nadal działają.
+
+Jeśli komenda nie działa, zacznij od logów. Sprawdź deklarację w pliku metadanych, rejestrację executora, rozmiar tablicy argumentów i warunki uprawnień. Przy podpowiedziach upewnij się, że zarejestrowałaś tab completer. Nie naprawiaj problemu przez przyznawanie wszystkim praw operatora.
+
+W ćwiczeniach dodasz kolejny alias, informację o trybie gry oraz podkomendę online. Następnie przygotujesz podkomendę powtorz, która przyjmuje liczbę od jednego do pięciu i tyle razy wyświetla prywatne powitanie. Sprawdzisz poprawność liczby przed wykonaniem pętli, dodasz osobne uprawnienie i podpowiedzi liczb. Zadanie zaliczeniowe polega na połączeniu tych rozszerzeń w wersję jeden kropka dwa kropka jeden. Sprawdź także błędne dane i brak uprawnienia. Zapisz zmiany w Git.
+
+Dzisiaj nauczyłaś się samodzielnie tworzyć komendy, kontrolować argumenty, odróżniać gracza od konsoli oraz sprawdzać dostęp do funkcji. Umiesz przygotować podpowiedzi i wiesz, że nie zastępują one kontroli uprawnień.
+
+W następnej lekcji zajmiemy się konfiguracją YAML i komunikatami. Zamiast wpisywać wszystkie teksty i ustawienia na stałe do kodu, przygotujemy plik konfiguracji.
+
+Do usłyszenia.

@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–17 (cały Poziom I, II oraz III i pierwsza lekcja Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–18 (cały Poziom I, II oraz III i dwie pierwsze lekcje Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -66,7 +66,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 **Cel:** samodzielny plugin użytkowy oparty na przenośnym rdzeniu Bukkit/Spigot.
 
 17. **Zdarzenia i gracze.** `Listener`, `@EventHandler`, rejestracja listenerów, join/quit, `Player`, UUID i anulowanie eventów. *Dokument dostępny. Poziom IV — lekcja 1 (17).*
-18. **Komendy, argumenty i uprawnienia.** `CommandExecutor`, `TabCompleter`, `CommandSender`, `plugin.yml`, obsługa błędnych danych i permissions.
+18. **Komendy, argumenty i uprawnienia.** `CommandExecutor`, `TabCompleter`, `CommandSender`, `plugin.yml`, obsługa błędnych danych i permissions. *Dokument dostępny. Poziom IV — lekcja 2 (18).*
 19. **Konfiguracja YAML i komunikaty.** `config.yml`, `saveDefaultConfig()`, odczyt wartości, odświeżanie danych i komunikaty graczom.
 20. **Przedmioty i ekwipunki.** `ItemStack`, `ItemMeta`, `Inventory`, `PersistentDataContainer` i zdarzenia kliknięcia.
 21. **Światy, bloki i teleportacja.** `World`, `Location`, bezpieczne teleporty, spawn, domy i warpy.
@@ -137,4 +137,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–17. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 1/8 lekcji; lekcje 18–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji:** przygotowane: plan, lekcje 1–18. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 2/8 lekcji; lekcje 19–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.

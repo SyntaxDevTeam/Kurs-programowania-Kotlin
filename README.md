@@ -59,7 +59,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 1 (17) — Zdarzenia i gracze](lekcje/17_ZDARZENIA_I_GRACZE.md) — `Listener`, `@EventHandler`, rejestracja, `Player`, UUID, join/quit, anulowanie `BlockBreakEvent`, **8 ćwiczeń**, mini-test i rozbudowa Powitanie. [Wersja lektorska (TXT)](lektor/Lekcja_17_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.1.0](projekty/17_powitanie/).
 
-**Poziom IV — Praktyczne pluginy Spigot: 1/8 lekcji.**
+- [Lekcja 2 (18) — Komendy, argumenty i uprawnienia](lekcje/18_KOMENDY_ARGUMENTY_I_UPRAWNIENIA.md) — `CommandExecutor`, `CommandSender`, argumenty, `plugin.yml`, aliasy, uprawnienia, `TabCompleter`, **8 ćwiczeń**, mini-test i Powitanie 1.2.0. [Wersja lektorska (TXT)](lektor/Lekcja_18_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.2.0](projekty/18_powitanie/).
+
+**Poziom IV — Praktyczne pluginy Spigot: 2/8 lekcji.**
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
