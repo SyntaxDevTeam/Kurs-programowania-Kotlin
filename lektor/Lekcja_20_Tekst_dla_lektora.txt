@@ -1,0 +1,74 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja czwarta, czyli dwudziesta lekcja całego kursu. Przedmioty i ekwipunki.
+
+Witaj ponownie. W poprzedniej lekcji przenieśliśmy komunikaty i ustawienia do pliku config kropka YML. Dzisiaj rozbudujemy plugin Powitanie o interfejs graficzny, z którego gracz będzie mógł korzystać bez wpisywania kolejnych poleceń.
+
+Stworzymy menu otwierane komendą powitanie menu. Będą w nim dwa przyciski. Pierwszy pokaże informacje o graczu, a drugi wyświetli skonfigurowane powitanie. Przyciski będą przedmiotami Minecraft, ale plugin musi wiedzieć, który przedmiot odpowiada konkretnej akcji. Do tego wykorzystamy Persistent Data Container.
+
+Zaczniemy od ItemStack. Ta klasa reprezentuje stos przedmiotów. Przykładowo możemy utworzyć trzy diamenty, przekazując Material.DIAMOND i liczbę trzy. Material określa rodzaj przedmiotu. W kodzie nazwy materiałów zapisujemy wielkimi literami, a poszczególne wyrazy oddzielamy podkreśleniem.
+
+ItemStack pozwala odczytywać i zmieniać liczbę przedmiotów. Możemy również utworzyć kopię istniejącego stosu. Pamiętaj, że nie każdy blok jest przedmiotem, który da się trzymać w ekwipunku.
+
+Sam materiał to często za mało. Chcemy zmienić nazwę przedmiotu albo dodać mu opis. Do tego służy ItemMeta. Pobieramy metadane przez item dot itemMeta. Ważna rzecz: otrzymujemy kopię metadanych. Po zmianie nazwy lub opisu musimy przypisać je ponownie do przedmiotu przez item dot itemMeta równa się meta.
+
+Nazwę ustawiamy metodą setDisplayName. Opis, nazywany lore, jest listą tekstów. Każdy element listy to osobna linia wyświetlana pod nazwą przedmiotu. Możemy używać poznanych już kodów kolorów.
+
+Nie chcemy jednak rozpoznawać przycisków po ich nazwach. Gracz może zmienić nazwę przedmiotu w kowadle, a inny plugin może modyfikować jego wygląd. Potrzebujemy niezależnego identyfikatora.
+
+W tym celu wykorzystamy PersistentDataContainer. Jest to mechanizm przechowywania własnych danych w obiektach obsługujących odpowiedni interfejs. ItemMeta obsługuje PersistentDataHolder, dlatego możemy zapisać własne dane bezpośrednio w metadanych.
+
+Każdy znacznik potrzebuje klucza NamespacedKey. Tworzymy go, przekazując instancję pluginu i nazwę, na przykład menu underscore action. Przestrzeń nazw pochodzi z pluginu, a nazwa klucza jest nasza.
+
+Do zapisu używamy persistentDataContainer dot set. Przekazujemy klucz, typ danych i wartość. W tej lekcji przechowujemy tekst. Dla książki zapisujemy info, a dla szmaragdu welcome.
+
+Odczyt odbywa się przez get. Jeżeli znacznik nie istnieje, otrzymamy null. Możemy również sprawdzić jego obecność przez has albo usunąć go przez remove.
+
+Pamiętaj, że PersistentDataContainer nie jest szyfrowaniem ani podpisem kryptograficznym. Pozwala rozpoznać przedmiot oznaczony przez plugin, ale nie chroni samodzielnie przed kopiowaniem. Uprawnienia i skutki akcji nadal trzeba sprawdzać po stronie serwera.
+
+Teraz przejdziemy do Inventory. Ta klasa reprezentuje ekwipunek, który może przechowywać przedmioty. Możemy utworzyć wirtualny ekwipunek metodą Bukkit, createInventory. Wybieramy właściciela, rozmiar i tytuł.
+
+W tej lekcji użyjemy dwudziestu siedmiu slotów. Skrzyniowy ekwipunek musi mieć rozmiar będący wielokrotnością dziewięciu. Typowe rozmiary to dziewięć, osiemnaście, dwadzieścia siedem, trzydzieści sześć, czterdzieści pięć i pięćdziesiąt cztery.
+
+Przedmiot umieszczamy w konkretnym slocie przez setItem. Sloty numerujemy od zera. Aby wyświetlić menu, wywołujemy player dot openInventory. Nie potrzebujemy fizycznej skrzyni w świecie.
+
+Chcemy jednak poprawnie rozpoznawać nasze menu. Nie wystarczy porównywać jego tytułu. Dwa różne pluginy mogą stworzyć GUI o identycznym tytule. Dlatego stworzymy własną klasę implementującą InventoryHolder.
+
+InventoryHolder wiąże ekwipunek z obiektem, który go reprezentuje. Nasza klasa przechowa referencję do ekwipunku i zwróci ją przez getInventory. Ponieważ najpierw tworzymy holder, a dopiero potem inventory, użyjemy właściwości lateinit i metody attach.
+
+W klasie PowitanieMenu utworzymy obiekt holder, a następnie przekażemy go do Bukkit, createInventory. Po utworzeniu ekwipunku przypiszemy go do holdera. W ten sposób później możemy sprawdzić, czy inventory dot holder jest typu PowitanieMenuHolder.
+
+Wypełnimy menu szarymi szybami. Następnie umieścimy książkę i szmaragd w wybranych slotach. Każdy przycisk otrzyma nazwę i opis z config kropka YML. Do jego metadanych zapiszemy akcję w PersistentDataContainer.
+
+Teraz potrzebujemy obsługi kliknięć. Służy do tego InventoryClickEvent. Zdarzenie poinformuje nas, że gracz kliknął konkretny slot.
+
+Najpierw sprawdzimy górny ekwipunek widoku. Jeżeli nie jest to nasze menu, zakończymy obsługę. Następnie anulujemy zdarzenie. Dzięki temu Minecraft nie przeniesie przycisku do ekwipunku gracza.
+
+Po anulowaniu sprawdzimy, czy kliknięto górny ekwipunek, a nie dolną część należącą do gracza. Następnie pobierzemy gracza i kliknięty przedmiot. Odczytamy akcję z PDC i użyjemy when, aby zdecydować, co wykonać.
+
+Dla akcji info wyślemy nick, UUID i świat. Dla welcome wyślemy komunikat z konfiguracji i podstawimy nick gracza.
+
+Jest jeszcze jeden ważny szczegół. InventoryClickEvent nie obsługuje przeciągania przedmiotów. Do tego służy InventoryDragEvent. Dlatego zarejestrujemy również jego obsługę i anulujemy przeciąganie, jeśli otwarte jest nasze menu.
+
+Nie otwieraj ani nie zamykaj ekwipunku bezpośrednio podczas obsługi InventoryClickEvent. Zdarzenie jest wywoływane w trakcie modyfikacji ekwipunku. Jeżeli w przyszłości będziesz chciała przechodzić z jednego menu do drugiego, taką operację należy zaplanować na następny tick. Do schedulera wrócimy w lekcji dwudziestej drugiej.
+
+Następnie dodamy komendę powitanie menu. Konsola nie ma własnego ekwipunku gracza, dlatego sprawdzimy, czy nadawca jest typu Player. Jeżeli nie, wyświetlimy komunikat player-only. Dodamy też opcję do pomocy i podpowiedzi TAB, ale tylko dla graczy.
+
+W klasie głównej utworzymy jeden obiekt PowitanieMenu. Przekażemy go do komendy i listenera. Nie tworzymy osobnego menu w każdym miejscu. Dzięki temu wszystkie klasy korzystają z tej samej instancji.
+
+Dodamy do config kropka YML tytuł menu, nazwy przycisków, opisy i wiadomość powitalną. Zmienimy wersję pluginu na jeden kropka cztery kropka zero w plugin kropka YML oraz w build kropka Gradle kropka KTS. Nie potrzebujemy żadnej nowej biblioteki.
+
+Po zbudowaniu projektu i podmianie JAR-a uruchom lokalny serwer. Wpisz powitanie menu. Powinny pojawić się dwa przyciski.
+
+Kliknij książkę. Plugin powinien wyświetlić nick, UUID i nazwę świata. Kliknij szmaragd. Powinieneś otrzymać powitanie z nickiem podstawionym do placeholdera.
+
+Teraz przetestuj zabezpieczenia. Spróbuj wyciągnąć przycisk, użyć Shift i kliknięcia, kliknąć slot klawiszem numerycznym oraz przeciągnąć przedmiot. Żadna z tych operacji nie powinna przenieść przycisku.
+
+Kliknij też szare szyby. Nie powinny wykonywać żadnej akcji. Sprawdź, czy konsola otrzymuje komunikat o tym, że menu jest dostępne tylko w grze.
+
+Zmień treść menu-welcome-message w konfiguracji i wykonaj powitanie reload. Po ponownym kliknięciu szmaragdu powinien pojawić się nowy tekst. Jeśli zmienisz tytuł lub nazwę przycisku, zamknij i ponownie otwórz menu.
+
+W zadaniach samodzielnych utworzysz własny przedmiot, dodasz znaczniki PDC, zmienisz materiał przycisku, dodasz status serwera i rozbudujesz GUI do pięćdziesięciu czterech slotów. Zadanie zaliczeniowe polega na przygotowaniu czterech przycisków, przechowywaniu akcji w PDC i zabezpieczeniu całego menu przed przenoszeniem przedmiotów.
+
+Dzisiaj nauczyłaś się tworzyć własne przedmioty, modyfikować ich metadane, przechowywać własne znaczniki, tworzyć wirtualne ekwipunki i obsługiwać kliknięcia. W następnej lekcji zajmiemy się światami, blokami i teleportacją. Poznasz World, Location, bezpieczne teleporty, spawn, domy i warpy.
+
+Do usłyszenia.

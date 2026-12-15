@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–19 (cały Poziom I, II oraz III i trzy pierwsze lekcje Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–20 (cały Poziom I, II oraz III i cztery pierwsze lekcje Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -68,7 +68,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 17. **Zdarzenia i gracze.** `Listener`, `@EventHandler`, rejestracja listenerów, join/quit, `Player`, UUID i anulowanie eventów. *Dokument dostępny. Poziom IV — lekcja 1 (17).*
 18. **Komendy, argumenty i uprawnienia.** `CommandExecutor`, `TabCompleter`, `CommandSender`, `plugin.yml`, obsługa błędnych danych i permissions. *Dokument dostępny. Poziom IV — lekcja 2 (18).*
 19. **Konfiguracja YAML i komunikaty.** `config.yml`, `saveDefaultConfig()`, odczyt wartości, odświeżanie danych i komunikaty graczom. *Dokument dostępny. Poziom IV — lekcja 3 (19).*
-20. **Przedmioty i ekwipunki.** `ItemStack`, `ItemMeta`, `Inventory`, `PersistentDataContainer` i zdarzenia kliknięcia.
+20. **Przedmioty i ekwipunki.** `ItemStack`, `ItemMeta`, `Inventory`, `PersistentDataContainer` i zdarzenia kliknięcia. *Dokument dostępny. Poziom IV — lekcja 4 (20).*
 21. **Światy, bloki i teleportacja.** `World`, `Location`, bezpieczne teleporty, spawn, domy i warpy.
 22. **Scheduler, wydajność i wątki.** Zadania opóźnione/cykliczne w modelu Spigot, co musi działać na głównym wątku, czego nie robić przy I/O.
 23. **Trwałe dane pluginu.** YAML/JSON, ścieżki plików, zapis i odczyt, obsługa błędów i ochrona przed utratą danych.
@@ -108,6 +108,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 | 15 | Gotowy projekt pluginu w IDE, pierwszy zbudowany szablon JAR |
 | 16 | Pierwszy uruchomiony plugin **Spigot** |
 | 19 | Plugin Spigot z eventem, komendą, uprawnieniem i konfiguracją |
+| 20 | Plugin Spigot z własnymi przedmiotami, oznaczaniem PDC i zabezpieczonym GUI |
 | 24 | Samodzielny plugin użytkowy dla **Spigot API** |
 | 25 | Zrozumienie procesu przenoszenia pluginu na **Paper** |
 | 31 | Większy plugin Paper z bazą danych i testami |
@@ -137,4 +138,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–19. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 3/8 lekcji; lekcje 20–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji:** przygotowane: plan, lekcje 1–20. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 4/8 lekcji; lekcje 21–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
