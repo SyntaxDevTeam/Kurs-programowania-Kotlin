@@ -1,0 +1,90 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja piąta, czyli dwudziesta pierwsza lekcja całego kursu. Światy, bloki i teleportacja.
+
+Witaj ponownie. W poprzedniej lekcji stworzyłaś własne przedmioty i pierwsze menu pluginu. Dzisiaj zajmiemy się światem Minecraft. Zobaczymy, jak odczytać miejsce, w którym znajduje się gracz, jak sprawdzić bloki oraz jak przenieść gracza w inne miejsce.
+
+Rozwijamy Powitanie do wersji jeden kropka pięć kropka zero. Dodamy siedem nowych opcji naszej komendy. Pozycja pokaże współrzędne. Blok pokaże materiał znajdujący się jeden poziom poniżej stóp. Spawn pozwoli wrócić na zapisany spawn aktualnego świata. Ustawdom zapamięta pozycję, a dom pozwoli do niej wrócić. Ustawwarp zapisze publiczny punkt pod nazwą, a warp pozwoli go odwiedzić.
+
+Na razie przechowujemy te punkty tylko w pamięci. Przeładowanie konfiguracji nie usunie naszych map, ale restart serwera tak. Do trwałego zapisu wrócimy w lekcji dwudziestej trzeciej.
+
+Zacznijmy od świata. Serwer Minecraft może mieć kilka światów. Każdy z nich ma własne bloki, granice, wysokość i spawn. Interfejs World reprezentuje załadowany świat. Gdy mamy gracza, możemy pobrać jego świat przez player kropka world.
+
+Nazwa świata nie zawsze będzie world. Możemy pobrać listę załadowanych światów albo wyszukać konkretny świat za pomocą Bukkit getWorld. Jeżeli świat nie jest załadowany lub nie istnieje, metoda może zwrócić null. Każdy świat ma również własny UUID. To identyfikator, którego użyjemy do przechowywania punktów podróży.
+
+Teraz poznamy Location. Obiekt ten opisuje pozycję we wskazanym świecie. Współrzędne X i Z określają miejsce w poziomie. Y określa wysokość. Yaw opisuje obrót w poziomie, a pitch nachylenie głowy.
+
+Włącz ekran debugowania klawiszem F trzy. Zobacz, jak zmieniają się wartości XYZ podczas chodzenia. Nie musisz znać na pamięć wszystkich kierunków świata. Najważniejsze jest zrozumienie, że Y odpowiada wysokości, a X oraz Z określają położenie w poziomie.
+
+Współrzędne pozycji gracza są liczbami z częścią ułamkową. Gdy gracz ma X równe dwanaście i osiem dziesiątych, współrzędna bloku wynosi dwanaście. A co, jeśli X wynosi minus zero i dwie dziesiąte? Współrzędna bloku wynosi minus jeden.
+
+W krótkim przykładzie Kotlina porównujemy toInt z funkcją floor. ToInt dla minus zero i dwóch dziesiątych zwraca zero, natomiast floor zaokrągla w dół i po zamianie na liczbę całkowitą otrzymujemy minus jeden. W Bukkit możemy po prostu użyć właściwości blockX, blockY oraz blockZ. Nie musimy sami wykonywać przeliczeń.
+
+Możemy utworzyć własną lokalizację. Przykładowe współrzędne dziesięć i pół, sześćdziesiąt pięć, pięć i pół wskazują środek bloku w poziomie. Utworzenie obiektu Location nie przesuwa gracza. To tylko informacja o miejscu.
+
+Location można modyfikować. Metoda add przesuwa zapisaną pozycję. Jeśli chcesz zachować oryginał, najpierw użyj clone. W przykładzie tworzymy kopię miejsca i przesuwamy ją o jeden blok w górę. Sam gracz nadal stoi w pierwotnym miejscu.
+
+Pora na bloki. Obiekt Block reprezentuje blok w świecie. Jego właściwość type zwraca materiał. Gdy pobierzesz blok z lokalizacji gracza, często otrzymasz powietrze. Dzieje się tak dlatego, że lokalizacja opisuje położenie stóp. Podłoże znajduje się wtedy o jeden poziom niżej.
+
+Żeby sprawdzić materiał poniżej stóp, pobierzemy współrzędne bloku i zmniejszymy Y o jeden. Pamiętaj jednak, że gracz może latać albo pływać. Wtedy ten blok może być powietrzem lub wodą. Nasza metoda nie wyszukuje najbliższej powierzchni.
+
+API pozwala też zmieniać materiał bloku. To rzeczywista zmiana świata. W lekcji pokazujemy prosty fragment, który zamienia wybrane powietrze na kamień. Nie dodajemy takiej komendy do naszego pluginu. Jeśli będziesz próbować modyfikować bloki, rób to wyłącznie w odizolowanym świecie testowym. System podróży tylko odczytuje teren.
+
+Każdy świat ma własne granice wysokości. MinHeight oznacza najniższy dozwolony poziom, a maxHeight pierwszą wysokość już poza światem. Na przykład dla wartości minus sześćdziesiąt cztery i trzysta dwadzieścia poprawne Y bloków kończy się na trzysta dziewiętnaście. Nie wpisujemy tych granic na stałe.
+
+Minecraft dzieli świat na chunki, czyli pionowe kolumny o podstawie szesnastu na szesnaście bloków. Jeżeli chcemy obliczyć współrzędną chunka, musimy poprawnie uwzględnić ujemne liczby. Użyjemy Math floorDiv. W przykładzie blok minus siedemnaście należy do chunka minus dwa, bloki minus szesnaście i minus jeden należą do chunka minus jeden, zero i piętnaście do chunka zero, a szesnaście do chunka jeden.
+
+Nie wszystkie chunki są załadowane. Pobieranie bloków z niezaładowanego obszaru może wymagać wczytania lub wygenerowania terenu. W naszym ćwiczeniu odmówimy teleportacji, jeśli chunk docelowy nie jest już załadowany. To świadome ograniczenie. Sama teleportacja nadal może wymagać dodatkowej pracy silnika.
+
+Teleportowanie gracza jest proste. Metoda teleport otrzymuje lokalizację i zwraca Boolean. True oznacza powodzenie operacji według API, a false oznacza brak wykonania. Inny plugin może na przykład anulować zdarzenie teleportacji.
+
+Nie możemy jednak uznać każdej lokalizacji za odpowiedni cel. Mogłaby znajdować się w ścianie, w lawie lub poza granicą świata. Przygotujemy własną kontrolę.
+
+Wyobraź sobie trzy bloki ustawione jeden nad drugim. Na dole jest pełny kamień. Nad nim powietrze na wysokości stóp i powietrze na wysokości głowy. Dla stóp na wysokości sześćdziesiąt pięć podłoże znajduje się na sześćdziesiąt cztery, a głowa na sześćdziesiąt sześć.
+
+Najpierw odnajdziemy załadowany świat po UUID. Sprawdzimy granice wysokości, następnie dostępność chunka. Utworzymy lokalizację w środku bloku i sprawdzimy dwa przeciwległe punkty przy narożnikach względem granicy świata. Dopiero potem odczytamy trzy materiały.
+
+W naszym przykładzie dozwolonym podłożem jest kamień, bruk, blok trawy, ziemia albo dębowe deski. Wymagamy także dwóch bloków powietrza. Gdy na wysokości głowy znajduje się kamień, odmawiamy teleportacji. Jeżeli podłoże jest lawą, również odmawiamy. Nawet niektóre poprawne miejsca, takie jak schody i płyty, zostaną odrzucone.
+
+To prosty algorytm edukacyjny, a nie gwarancja bezpiecznej teleportacji w każdej sytuacji. Nie sprawdza wszystkich zagrożeń, na przykład mobów, sąsiedniego ognia, ochrony regionów czy zmian miejsca docelowego przez inne pluginy.
+
+Poznajmy różnicę między spawnem, domem i warpem. Spawn to punkt aktualnego świata. Nie zmieniamy go i nie korzystamy z łóżka gracza. Dom jest prywatną pozycją. Każdy gracz może zapamiętać jeden dom. Warp jest punktem publicznym, zapisanym pod nazwą.
+
+Przygotujemy dwie mapy. W pierwszej kluczem jest UUID gracza, a wartością punkt. W drugiej kluczem jest tekstowa nazwa warpa. Nazwy normalizujemy do małych liter. Rynek pisany wielką literą i rynek pisany małą literą będą oznaczały to samo miejsce.
+
+Nazwy sprawdzimy prostym wyrażeniem regularnym. Dopuszczamy od jednego do dwudziestu czterech znaków. Mogą to być litery od a do z, cyfry, podkreślenie albo myślnik. Przykłady Rynek i portal podkreślenie dwa są prawidłowe. Rynek z wykrzyknikiem, pusty napis oraz nazwa z dwudziestu pięciu liter są nieprawidłowe.
+
+Punkt będzie klasą danych z niezmiennymi właściwościami. Przechowa UUID świata, całkowite współrzędne oraz kierunek patrzenia. Nie przechowujemy obiektu Player i nie polegamy na starym obiekcie świata.
+
+Utwórz klasę Podroze. Zacznij od poznania jej poszczególnych metod. PokazPozycje pobiera współrzędne. PokazBlok sprawdza granice i dostępność chunka, a następnie odczytuje materiał poniżej stóp.
+
+Metoda punkt zamienia Location na naszą klasę danych. BezpiecznyCel sprawdza miejsce i zwraca lokalizację albo null. Teleportuj używa tego wyniku. Jeżeli miejsce nie jest dostępne, wysyła komunikat o odmowie. W przeciwnym razie wywołuje teleport z przyczyną PLUGIN i sprawdza wynik.
+
+Metody ustawDom i ustawWarp sprawdzają miejsce przed zapisaniem. Jeżeli nowe miejsce nie spełnia warunków, nie nadpisujemy poprzedniego zapisu. Metody dom i warp pobierają punkt z mapy i korzystają ze wspólnej kontroli teleportacji. Sprawdzamy miejsce ponownie przy każdym użyciu, bo teren mógł się zmienić.
+
+Metoda spawn pobiera spawn aktualnego świata i również korzysta z tej samej kontroli. Nie powtarzamy mechanizmu sprawdzania bloków w każdej komendzie.
+
+W klasie Powitanie utworzymy jeden obiekt Podroze obok obiektu menu. Przekażemy go do konstruktora PowitanieCommand. Ważne, żeby nie tworzyć nowej instancji dla każdego polecenia, bo mielibyśmy wtedy puste mapy.
+
+W executorze dodamy wspólną gałąź dla siedmiu nowych opcji. Sprawdzimy liczbę argumentów i czy nadawca jest graczem. Dla ustawwarp wymagamy dodatkowego uprawnienia powitanie kropka ustawwarp. Operatorzy otrzymują je domyślnie, ale może je otrzymać także konkretna ranga. Użytkownik bez tego uprawnienia może korzystać z istniejących warpów, ale nie może ich tworzyć.
+
+W pomocy i podpowiedziach pokazujemy dostępne opcje. Podczas wpisywania nazwy warpa dopasujemy zapisane nazwy do wpisanego początku. Nie udostępniamy prywatnych domów.
+
+Dodaj komunikaty do istniejącej sekcji messages w config kropka YML, a nowe uprawnienie do sekcji permissions w plugin kropka YML. Zmień wersję projektu na jeden kropka pięć kropka zero w Gradle i w plugin kropka YML. Nie zmieniamy zależności i nie usuwamy klas GUI.
+
+Zbuduj projekt, zatrzymaj lokalny serwer i wymień JAR. Przygotuj płaską, bezpieczną powierzchnię testową. Porównaj pozycję z ekranem F trzy i sprawdź materiał pod stopami.
+
+Następnie wywołaj dom przed zapisaniem punktu. Powinien pojawić się komunikat o braku domu. Stań na kamiennej platformie, zapisz dom, odejdź kilka bloków i wróć poleceniem dom. Zapisz nowy punkt, aby sprawdzić zastąpienie poprzedniego.
+
+Sprawdź też zmianę terenu. Postaw blok w miejscu stóp zapisanego punktu. Próba teleportacji ma zostać odrzucona. Usuń przeszkodę i spróbuj ponownie. To pokazuje, dlaczego sprawdzamy miejsce także podczas teleportowania.
+
+Jako operator utwórz warp Rynek i użyj polecenia warp rynek. Sprawdź wielkość liter, podpowiedzi, nieistniejący warp i błędną nazwę. Potem na własnym serwerze testowym sprawdź zachowanie bez OP. Zwykły gracz nie powinien móc zapisać publicznego warpa, ale może użyć istniejącego. Przywróć wcześniejszy status operatora.
+
+Sprawdź spawn w świecie, który spełnia warunki naszego algorytmu. Jeśli jego chunk nie jest załadowany lub podłoże jest inne, odmowa jest zamierzona.
+
+Na końcu zapisz dom i warp, przeładuj konfigurację i sprawdź, że oba punkty nadal istnieją. Po restarcie serwera znikną. To normalne, ponieważ mapy nie są jeszcze zapisywane do pliku.
+
+W ćwiczeniach dodasz kierunek patrzenia, podłoże z cegieł, dodatkowy odczyt bloku, usuwanie domu, listę warpów oraz usuwanie publicznego warpa. W zadaniu zaliczeniowym połączysz rozszerzenia w wersję jeden kropka pięć kropka jeden. Sprawdzisz poprawne operacje, błędne argumenty, uprawnienia i ponowną kontrolę celu.
+
+Dzisiaj nauczyłaś się odczytywać świat i współrzędne, pracować z blokami, tworzyć lokalizacje oraz budować prosty system podróży. W następnej lekcji poznamy scheduler, ticki, zadania opóźnione i cykliczne oraz zasady bezpiecznej pracy z głównym wątkiem serwera.
+
+Do usłyszenia.

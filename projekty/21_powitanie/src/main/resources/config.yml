@@ -1,0 +1,63 @@
+# Ustawienia pluginu Powitanie.
+# Zmiany w tym pliku zastosujesz komenda /powitanie reload.
+
+prefix: "&8[&aPowitanie&8]&r "
+
+settings:
+  send-private-welcome: true
+  broadcast-join-quit: true
+  protect-gold-blocks: true
+
+messages:
+  first-join: "{prefix}&aWitaj, {player}! To Twoja pierwsza wizyta w tej sesji serwera."
+  join-again: "{prefix}&aWitaj ponownie, {player}!"
+  join-broadcast: "&8[&a+&8] &f{player} dolaczyl do gry."
+  quit-broadcast: "&8[&c-&8] &f{player} opuscil gre."
+
+  no-permission: "{prefix}&cNie masz uprawnienia do tej komendy."
+  reload-no-permission: "{prefix}&cNie masz uprawnienia do przeladowania konfiguracji."
+  player-only: "{prefix}&cTa opcja jest dostepna tylko w grze."
+  player-not-found: "{prefix}&cNie znaleziono gracza online."
+
+  info-name: "{prefix}&7Nick: &f{player}"
+  info-uuid: "{prefix}&7UUID: &f{uuid}"
+  info-world: "{prefix}&7Swiat: &f{world}"
+
+  welcome-received: "{prefix}&aWitaj, {player}! Pozdrowienia od {sender}."
+  welcome-sent: "{prefix}&aWyslano powitanie do {player}."
+  gold-block-protected: "{prefix}&cTego bloku zlota nie mozesz zniszczyc."
+  reload-success: "{prefix}&aKonfiguracja zostala przeladowana."
+
+  menu-title: "&8&lMenu Powitanie"
+  menu-info-name: "&bInformacje o graczu"
+  menu-info-lore: "&7Kliknij, aby zobaczyc swoje dane."
+  menu-welcome-name: "&aPrzywitaj mnie"
+  menu-welcome-lore: "&7Kliknij, aby otrzymac wiadomosc powitalna."
+  menu-welcome-message: "{prefix}&aMilo Cie widziec, {player}!"
+
+  help-header: "{prefix}&eDostepne komendy:"
+  help-base: "&7/{label} pomoc &8- &fwyswietla pomoc"
+  help-info: "&7/{label} info &8- &finformacje o graczu"
+  help-menu: "&7/{label} menu &8- &fotwiera menu pluginu"
+  help-welcome: "&7/{label} witaj <nick> &8- &fpowitanie gracza"
+  help-reload: "&7/{label} reload &8- &fprzeladowanie konfiguracji"
+
+  # Podroze - lekcja 21
+  position: "{prefix}&7Swiat: &f{world}&7 | X: &f{x}&7 Y: &f{y}&7 Z: &f{z}"
+  block-below: "{prefix}&7Blok ponizej: &f{material}"
+  block-unavailable: "{prefix}&cNie mozna odczytac bloku ponizej."
+  travel-unsafe: "{prefix}&cCel niedostepny lub nie spelnia warunkow bezpieczenstwa."
+  travel-success: "{prefix}&aTeleportacja wykonana."
+  travel-failed: "{prefix}&cSerwer nie wykonal teleportacji."
+  home-saved: "{prefix}&aZapisano dom w pamieci."
+  home-missing: "{prefix}&cNie masz zapisanego domu. Uzyj /powitanie ustawdom."
+  warp-invalid: "{prefix}&cNazwa warpa: od 1 do 24 znakow a-z, 0-9, _ lub -."
+  warp-saved: "{prefix}&aZapisano publiczny warp {name} w pamieci."
+  warp-missing: "{prefix}&cNie istnieje warp {name}."
+  help-position: "&7/{label} pozycja &8- &fwspolrzedne bloku"
+  help-block: "&7/{label} blok &8- &fmaterial pod stopami"
+  help-spawn: "&7/{label} spawn &8- &fspawn aktualnego swiata"
+  help-sethome: "&7/{label} ustawdom &8- &fzapisuje dom"
+  help-home: "&7/{label} dom &8- &fteleportuje do domu"
+  help-setwarp: "&7/{label} ustawwarp <nazwa> &8- &fzapisuje publiczny warp"
+  help-warp: "&7/{label} warp <nazwa> &8- &fteleportuje do warpa"
