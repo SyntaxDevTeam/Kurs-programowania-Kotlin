@@ -1,0 +1,80 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja siódma, czyli dwudziesta trzecia lekcja całego kursu. Trwałe dane pluginu.
+
+Witaj ponownie. W lekcji dwudziestej pierwszej napisaliśmy system domów i warpów. W następnej poznaliśmy scheduler, wykonywanie zadań w czasie i bezpieczną pracę poza głównym wątkiem. Dzisiaj połączymy te umiejętności, aby nasz plugin potrafił zachować zapisane miejsca również po ponownym uruchomieniu serwera.
+
+Rozwijamy Powitanie do wersji jeden kropka siedem kropka zero. Komendy ustawdom, dom, ustawwarp oraz warp pozostają dostępne. Zmieni się to, co dzieje się po wywołaniu komendy zapisującej. Od teraz plugin najpierw przygotuje dane, zapisze je na dysku, a dopiero po pomyślnym wykonaniu operacji potwierdzi sukces. Wszystkie wcześniejsze funkcje pozostaną dostępne.
+
+Zacznijmy od pamięci. Mapa istnieje w pamięci programu. W krótkim przykładzie tworzymy mapę z domem Alicji w lesie i domem Tomka w górach. Odczyt domu Alicji wyświetli las, a rozmiar mapy wyniesie dwa. Każde uruchomienie tworzy mapę od nowa i program ponownie wstawia wpisy. Gdyby wprowadzał je użytkownik, po zakończeniu działania programu nie odzyskalibyśmy ich bez zapisu.
+
+Trwałe dane oznaczają dane przechowywane na nośniku, które możemy odczytać po zakończeniu procesu. W naszym przypadku zapiszemy je do pliku, a podczas nowego uruchomienia pluginu odtworzymy mapy. Pamiętaj, że trwały zapis nie jest gwarancją wiecznego przechowywania. Plik można usunąć albo stracić razem z uszkodzonym dyskiem. Dlatego na końcu zajmiemy się również kopiami zapasowymi.
+
+Rozróżniamy trzy pliki. Config kropka yml zawiera ustawienia przygotowane dla administratora, na przykład kolory komunikatów i częstotliwość podpowiedzi. Plugin kropka yml określa metadane naszego pluginu, komendy i uprawnienia. Podroze kropka yml będzie zawierał rzeczywiste dane zapisane przez graczy.
+
+Pliku danych nie dodajemy do zasobów projektu ani repozytorium. Zostanie utworzony przez plugin przy pierwszym udanym zapisie miejsca. Komenda reload odczytuje konfigurację, ale nie przeładowuje map podróży. Nie należy ręcznie zmieniać pliku danych w trakcie działania serwera.
+
+Każdy plugin ma swój katalog danych. Pobieramy go przez data Folder i zamieniamy na ścieżkę metodą to Path. Resolve pozwala dołączyć nazwę podroze kropka yml. Dzięki temu kod nie zależy od litery dysku ani systemu operacyjnego. Używamy ustalonej nazwy pliku, a nazwy warpów nigdy nie traktujemy jako dowolnej ścieżki do pliku.
+
+Przećwiczmy prosty odczyt i zapis. Samodzielny program tworzy katalog tymczasowy, a w nim plik notatka kropka txt. Files write String zapisuje tekst Witaj w Kotlinie, a Files read String go odczytuje. Używamy kodowania UTF osiem. Program wyświetli zapisany napis. Blok finally usuwa tylko utworzony w ćwiczeniu plik i katalog. Przy przechowywaniu trwałych danych pluginu nie wykonujemy takiego usuwania pliku głównego.
+
+Aby zapisać mapę i obiekty w pliku, potrzebujemy ustalonego formatu. Serializacja to zamiana danych programu na zapis, a deserializacja to odtworzenie danych z tego zapisu.
+
+Porównujemy dwa formaty: YAML oraz JSON. Przykład zawiera numer formatu, sekcję domów, przykładowy identyfikator gracza i punkt ze światem, współrzędnymi oraz kierunkiem patrzenia. Publiczne warpy są na razie pustą sekcją. W obu formatach zapisujemy te same informacje. JSON używa nawiasów klamrowych, przecinków i podwójnych cudzysłowów dla tekstu i kluczy. YAML w zwykłym zapisie wykorzystuje wcięcia. W naszym pluginie wybieramy YAML, gdyż Bukkit udostępnia gotowe narzędzie do jego obsługi.
+
+Przenieśmy do nowego pliku klasę Punkt. Zawiera UUID świata, trzy całkowite współrzędne bloków oraz kąty yaw i pitch. Nie przechowujemy żywego obiektu World albo Player. Zapisany identyfikator pozwoli później spróbować odnaleźć właściwy świat. Jeśli świat nie jest załadowany albo teren nie jest już bezpieczny, nasz plugin odmówi teleportacji.
+
+UUID gracza będzie kluczem jego osobistego domu. Nazwa warpa będzie kluczem punktu publicznego. Dopuszczamy takie same znaki jak w poprzedniej wersji: małe litery od a do z, cyfry, podkreślnik i myślnik, od jednego do dwudziestu czterech znaków.
+
+Utworzymy klasę Dane Podrozy, która grupuje dwie mapy. Gdy ktoś ustawia dom, tworzymy nową migawkę danych za pomocą copy i operatora plus. W przykładzie samodzielnym stara mapa wskazuje dom Alicji w lesie, a nowa mapa w górach. Program wyświetli las, a potem gory. Poprzednia migawka wciąż istnieje.
+
+To bardzo ważne. Nie zmienimy zatwierdzonych danych przed ukończeniem zapisu na dysku. W przypadku niepowodzenia pozostanie dostępny poprzedni stan.
+
+Yaml Configuration znamy już częściowo z konfiguracji Bukkit. Możemy ustawić numer wersji, utworzyć sekcję homes i sekcję warps, a następnie użyć save To String. Otrzymamy tekst, który nie jest jeszcze zapisany na dysku.
+
+Podczas odczytu używamy load From String. Jeśli plik nie istnieje, przy pierwszym uruchomieniu zaczynamy z pustymi danymi. Gdy plik istnieje, ale nie da się go odczytać lub jego zawartość jest niepoprawna, nie udajemy, że baza jest pusta. Przerywamy włączenie pluginu i pozostawiamy plik bez zmian.
+
+Sam fakt, że dokument ma poprawną składnię YAML, nie oznacza, że zawiera prawidłowe informacje. Współrzędna x powinna być liczbą całkowitą, nie tekstem las. UUID świata i klucze domów muszą być poprawne, nazwa warpa musi spełniać ustalone reguły, a kąty być skończonymi liczbami. Pitch musi znajdować się między minus dziewięćdziesiąt i dziewięćdziesiąt stopni.
+
+Numer version o wartości jeden oznacza wersję formatu danych, a nie wersję samego pluginu. Jeśli kiedyś zmienimy strukturę, powinniśmy świadomie przygotować sposób przeniesienia starych danych do nowej wersji. Nie wczytujemy dzisiaj nieznanego formatu.
+
+Teraz zastanówmy się nad zapisem. Najprostsza metoda mogłaby nadpisać właściwy plik bezpośrednio. Co jednak, jeśli zabraknie miejsca na dysku w połowie operacji? Stara treść mogła już zostać skrócona, a nowa nie została w całości zapisana.
+
+Zastosujemy bezpieczniejszą strategię. Najpierw tworzymy unikalny plik tymczasowy w tym samym katalogu. Zapisujemy kompletną nową treść, wywołujemy force na File Channel, zamykamy kanał i próbujemy atomowo podmienić właściwy plik. Jeśli system plików nie obsługuje wymaganej atomowej podmiany, zgłosimy błąd zamiast wykonywać ryzykowne nadpisanie. Atomowy zapis nie chroni jednak przed każdą awarią sprzętu i nie zastąpi kopii zapasowej.
+
+Tworzymy klasę Magazyn Podrozy. Ustalamy limity edukacyjnego projektu. Dwieście pięćdziesiąt sześć domów, sto dwadzieścia osiem warpów i plik do dwustu pięćdziesięciu sześciu kibibajtów. Wczytujemy taki mały plik jednorazowo podczas włączenia pluginu. W czasie pracy ograniczamy ilość danych serializowanych na głównym wątku.
+
+Metoda odczytaj otwiera strumień i używa funkcji use, dzięki czemu strumień zostanie zamknięty również w przypadku wyjątku. Pobieramy co najwyżej limit plus jeden bajt, aby zauważyć przekroczenie limitu bez odczytywania wielkiego dokumentu. Dekoder UTF osiem zamienia bajty na tekst, a Yaml Configuration odczytuje strukturę.
+
+Walidujemy każdą sekcję i każdy rekord. Nie zastępujemy niepoprawnych punktów zerami i nie pomijamy ich po cichu. Dopiero gdy odczytaliśmy wszystko poprawnie, zwracamy mapy z punktami.
+
+Metoda serializuj tworzy świeży obiekt Yaml Configuration. Zapisuje numer schematu oraz obie sekcje, a pod każdym kluczem potrzebne pola punktu. Na końcu zwraca niezmienny tekst. Metoda zapisz Atomowo korzysta z przygotowanego tekstu i ścieżki, wykonując jedynie operacje plikowe. Jeśli wystąpi błąd, próbuje posprzątać plik tymczasowy, ale nie usuwa pliku głównego.
+
+Następnie aktualizujemy klasę Podroze. Korzysta ona z magazynu i jednej właściwości dane. Przy komendzie ustawdom lub ustawwarp najpierw sprawdzamy reguły bezpieczeństwa punktu oraz limit. Aktualizacja istniejącego punktu nie zwiększa liczby rekordów.
+
+Tworzymy nową migawkę zawierającą zmianę. Dopuszczamy tylko jeden zapis na raz. Gdyby dwa różne zadania niezależnie zapisały migawki zbudowane na podstawie starego stanu, późniejszy zapis mógłby wymazać wcześniejszą zmianę. Dlatego w czasie trwania zapisu drugi zapis zostaje odrzucony z informacją, że należy spróbować później. Odczyty nadal korzystają z zatwierdzonych map.
+
+Z poprzedniej lekcji znasz Concurrent Linked Queue. Odbiorca synchroniczny uruchamia się po jednym ticku, a później co dziesięć ticków. Wątek roboczy wykonuje jedynie zapisz Atomowo i zwraca Result. Result success z Unit oznacza pomyślną operację bez dodatkowej wartości. Result failure przekazuje wyjątek. Pracownik nie korzysta z obiektów gracza, świata ani Yaml Configuration.
+
+Gdy odbieramy sukces, przypisujemy nową migawkę do zmiennej dane i wysyłamy potwierdzenie. Przy błędzie zachowujemy poprzednie dane oraz logujemy przyczynę. Gracz mógł wyjść w trakcie zapisu. Nie wysyłamy wtedy wiadomości do jego starej sesji, ale pomyślnie zapisana zmiana nadal obowiązuje.
+
+Aktualizujemy klasę główną Powitanie. Przy uruchomieniu konstruktor Podroze odczyta plik. Gdy wystąpi błąd, przechwycimy wyjątek, poinformujemy administratora przez log i wyłączymy plugin przed rejestrowaniem komend. Gdy wyłączamy plugin normalnie, anulujemy oczekujące zadania.
+
+Nie zapisujemy wszystkiego po raz drugi przy wyłączeniu, ponieważ potwierdzone zmiany znajdują się już w pliku. Zatrzymanie procesu w trakcie niepotwierdzonego zapisu może pozostawić starą albo nową pełną wersję danych, zależnie od momentu ukończenia atomowej podmiany. Nie obiecujemy sukcesu, zanim operacja się nie zakończy. Korzystamy z normalnego restartu procesu serwera, a nie gorącego ponownego ładowania pluginu. Nie korzystamy też z jednego katalogu danych na dwóch serwerach naraz.
+
+Powitanie Command nie wymaga zmian. Zmieniło się przechowywanie danych, nie sposób wywoływania publicznych metod. Aktualizujemy komunikaty o zapisaniu domu i warpa oraz dodajemy wiadomości o rozpoczęciu operacji, trwającym zapisie, błędzie i przekroczonym limicie. W pliku plugin kropka yml i skrypcie budowania zmieniamy wersję na jeden kropka siedem kropka zero.
+
+Komplet źródeł znajdziesz w archiwum dwadzieścia trzy, podkreślenie, powitanie, kropka zip. Rozpakuj je do przygotowanego projektu Gradle. Zbuduj plik JAR wraz z biblioteką uruchomieniową Kotlin. Zatrzymaj serwer testowy, wykonaj kopię danych, zamień poprzednią wersję i uruchom serwer.
+
+Stań na bezpiecznym podłożu i użyj komendy ustawdom. Oczekuj komunikatu o rozpoczęciu zapisu, a następnie potwierdzenia. Jako operator zapisz również warp rynek. Zobacz, co znalazło się w pliku. Zatrzymaj i uruchom serwer. Dom i warp powinny nadal istnieć, a teleportacje zadziałają, jeżeli ich cele spełnią warunki bezpieczeństwa.
+
+Przetestuj aktualizację miejsca i dwie szybkie próby zapisu. Jeśli pierwsza operacja jest w toku, druga zostanie odrzucona i będzie można ją powtórzyć. Na osobnej kopii serwera przetestuj błąd zapisu według instrukcji z lekcji. Poprzednia migawka musi pozostać dostępna, a komunikat sukcesu nie może się pojawić.
+
+Sprawdź też niepoprawny plik danych po restarcie, używając wyłącznie testowej kopii. Zmień wersję formatu na dziewięćdziesiąt dziewięć albo dodaj niepoprawną współrzędną. Plugin powinien zostać wyłączony, a plik zachowany. Przywróć poprawną kopię. Sprawdź również rozłączenie podczas zapisu i zwykłe przeładowanie konfiguracji. Na koniec sprawdź wcześniejsze komendy oraz menu.
+
+Ostatnim ważnym tematem są kopie zapasowe. Po zakończeniu zapisów zatrzymaj serwer i skopiuj katalog danych pluginu do osobnego miejsca. Dobrze, jeśli kopia znajduje się na innym nośniku. Przy odzyskiwaniu najpierw zachowaj aktualny plik, nawet jeśli jest uszkodzony. Przywróć sprawdzoną kopię obsługiwanej wersji, uruchom serwer i przetestuj punkty. Kopia jest użyteczna, kiedy potrafisz ją odtworzyć.
+
+W ćwiczeniach zapiszesz tekst do pliku, rozpoznasz błędną strukturę YAML, przećwiczysz tworzenie migawki i zmienisz limit warpów. Wybierzesz właściwe wątki dla poszczególnych operacji. Dodasz też możliwość trwałego usunięcia domu i publicznego warpa. Zadanie zaliczeniowe to wersja jeden kropka siedem kropka jeden, z testami poprawnych zapisów, usuwania, restartu, błędów oraz krótką instrukcją kopii zapasowej.
+
+Dzisiaj nauczyłaś się przechowywać dane poza pamięcią programu, zachowywać poprzedni stan przy błędzie i bezpiecznie przekazywać wynik zapisu do głównego wątku. W następnej lekcji wykorzystamy wszystkie zdobycze poziomu czwartego, tworząc samodzielny plugin Simple Warp X.
+
+Do usłyszenia.
