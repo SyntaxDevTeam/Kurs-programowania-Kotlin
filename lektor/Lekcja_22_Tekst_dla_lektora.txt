@@ -1,0 +1,84 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja szósta, czyli dwudziesta druga lekcja całego kursu. Scheduler, wydajność i wątki.
+
+Witaj ponownie. W poprzedniej lekcji stworzyłaś system podróży, domów i warpów. Dzisiaj nauczymy nasz plugin wykonywania czynności w określonym czasie. Zobaczymy, jak zaplanować zadanie, powtarzać je w odstępach czasu i wykonać operację na pliku bez zatrzymywania świata gry.
+
+Rozwijamy Powitanie do wersji jeden kropka sześć kropka zero. Komenda przypomnij wyśle prywatną wiadomość po stu tickach. Komenda anuluj pozwoli zrezygnować z oczekującej wiadomości. W konfiguracji będziemy mogli włączyć cykliczne podpowiedzi dla wszystkich graczy. Komenda raport dla operatora lub osoby z odpowiednim uprawnieniem oraz konsoli pokaże liczbę graczy z chwili zlecenia i rozmiar pliku konfiguracji w bajtach. Wszystkie wcześniejsze funkcje pozostaną dostępne.
+
+Zacznijmy od ticka. Jest to pojedynczy krok pracy serwera. Minecraft aktualizuje stan świata, byty, mechanizmy i wiele innych elementów. Docelowo Spigot wykonuje dwadzieścia ticków w ciągu sekundy. Jeden tick odpowiada wtedy około pięćdziesięciu milisekundom.
+
+Dziesięć ticków oznacza około pół sekundy, dwadzieścia ticków — sekundę, sto ticków — pięć sekund, a tysiąc dwieście ticków — minutę. W naszym pierwszym krótkim programie mnożymy pięć sekund przez dwadzieścia. Program wyświetli sto ticków. Litera L dopisana do liczby wskazuje typ Long.
+
+Pamiętaj jednak, że sto ticków nie zawsze trwa pięć sekund. Scheduler korzysta z ticków, nie z zegarka. Jeśli serwer wykonuje jedynie dziesięć ticków w ciągu sekundy, sto ticków zajmie około dziesięciu sekund.
+
+TPS to liczba ticków na sekundę. MSPT oznacza czas potrzebny na przetworzenie jednego ticka w milisekundach. Przy dwudziestu tickach na sekundę serwer ma nominalnie około pięćdziesięciu milisekund na swoją pracę.
+
+Jeśli średnia praca przy ticku zajmuje dziesięć milisekund, mamy duży zapas. Przy czterdziestu milisekundach zapas jest mniejszy. Przy pięćdziesięciu jesteśmy na granicy nominalnego budżetu. Gdy każdy tick trwa sto milisekund, serwer wykonuje około dziesięciu ticków na sekundę. To przykład uproszczony, ponieważ obciążenie w rzeczywistości się zmienia. Nawet przy dobrej średniej krótkie skoki czasu pojedynczych ticków mogą powodować zacięcia.
+
+Teraz poznajmy wątek. Wątek jest ścieżką, na której program wykonuje instrukcje. Spigot ma główny wątek serwera i inne wątki pomocnicze. Na głównym wątku wykonujemy większość czynności dotyczących stanu gry, między innymi obsługę zwykłych komend, pracę z blokami, ekwipunkiem i teleportację.
+
+W przykładzie Kotlina wywołujemy funkcję opis dwa razy. Funkcja pobiera nazwę aktualnego wątku. Oba wywołania pokażą tę samą nazwę, choć konkretna nazwa może zależeć od środowiska. Wydzielenie fragmentu do osobnej funkcji nie oznacza, że stworzyliśmy nowy wątek.
+
+A co, jeśli chciałybyśmy poczekać pięć sekund? Można spotkać się z metodą sleep. Zatrzymuje ona wątek, który ją wywołał. Gdybyśmy użyli jej wewnątrz zwykłej komendy, zatrzymalibyśmy główny wątek serwera. Nasi gracze mogliby zauważyć brak reakcji świata.
+
+Nie używamy również pętli, która przez pięć sekund bez przerwy sprawdza aktualny czas. Nie czekamy blokująco na wynik zadania asynchronicznego. Zamiast tego zlecamy pracę schedulerowi, a komenda od razu kończy swoje działanie.
+
+Bukkit Scheduler pozwala zaplanować wykonanie zadania. Pobieramy go przez Bukkit get Scheduler. Metoda run Task planuje wykonanie na następny tick. Run Task Later planuje zadanie jednorazowe po określonym opóźnieniu, a run Task Timer pozwala je powtarzać.
+
+Przekazujemy obiekt naszego pluginu, kod do wykonania zapisany jako Runnable oraz liczbę ticków. W przypadku timera przekazujemy także okres pomiędzy kolejnymi wywołaniami. Runnable pozwala przekazać ciało zadania jako lambdę, którą znasz z wcześniejszych lekcji.
+
+W krótkim przykładzie po zaplanowaniu zadania w konsoli natychmiast pojawi się informacja, że zadanie zostało zaplanowane. Dopiero po stu tickach zobaczymy informację o jego wykonaniu.
+
+Załóżmy, że zlecamy prywatną wiadomość dla gracza. Co, jeśli w trakcie oczekiwania gracz opuści serwer? Zapamiętamy jego UUID zamiast polegać na dawnym obiekcie gracza. Po wykonaniu odczytamy aktualnego gracza przy użyciu Bukkit get Player. Gdy wynikiem będzie null, zakończymy ciało zadania bez wysyłania wiadomości. Nasz docelowy projekt dodatkowo anuluje przypomnienie podczas zdarzenia wyjścia gracza. Dzięki temu stare przypomnienie nie przechodzi do nowej sesji.
+
+W zadaniu cyklicznym możemy ustawić czterdzieści ticków opóźnienia i dwieście ticków okresu. Przy dwudziestu TPS pierwsze wykonanie nastąpi po około dwóch sekundach. Kolejne około dwunastej i dwudziestej drugiej sekundy. Obiekt Bukkit Task jest uchwytem do zadania. Metoda cancel próbuje je anulować, ale nie cofa wykonanej już pracy.
+
+Warto odróżnić zadania synchroniczne od asynchronicznych. W naszym modelu zadanie synchroniczne działa na głównym wątku. Zadanie asynchroniczne działa poza nim. Nie oznacza to automatycznie, że każda praca stanie się szybsza.
+
+Na głównym wątku zostawiamy pracę z graczem, światem, blokami, ekwipunkiem i odczytem konfiguracji Bukkit. Odczyt pliku, zapytanie do bazy danych, żądanie sieciowe lub dłuższe obliczenie niezależne od świata gry może być wykonane poza głównym wątkiem. Taką pracę trzeba jednak ograniczać i obsługiwać ewentualne błędy.
+
+Nie wolno w naszym zadaniu asynchronicznym teleportować gracza. Nie próbujemy też odczytywać ani modyfikować na nim stanu świata. Wrócimy do modelu Paper i Folii na dalszych poziomach kursu.
+
+Gdy dwa wątki współdzielą dane, mogą wystąpić wyścigi. Przykład: dwa wątki odczytują licznik o wartości dziesięć. Oba obliczają jedenaście i zapisują wynik. Otrzymujemy jedenaście, chociaż oczekiwaliśmy dwunastu. Zwykła mutowalna mapa nie staje się bezpieczna tylko dlatego, że oba wątki ją widzą.
+
+Rozwiązanie zastosowane w naszym projekcie składa się z trzech etapów. Najpierw zbieramy migawkę danych na głównym wątku. Potem korzystamy z tych prostych wartości poza głównym wątkiem, bez dostępu do stanu gry. Na końcu przekazujemy wynik przez bezpieczną kolejkę i odczytujemy go synchronicznie.
+
+Concurrent Linked Queue jest kolejką przystosowaną do pracy wielu wątków. Metoda add dodaje element, a poll pobiera i usuwa element z początku kolejki lub zwraca null, jeśli nie ma żadnego dostępnego elementu. W krótkim samodzielnym przykładzie dodajemy Raport A oraz Raport B. Trzy wywołania poll zwrócą kolejno Raport A, Raport B i null. Sam przykład nie korzysta jeszcze z drugiego wątku, ale pokazuje operacje potrzebne do przekazywania wyników.
+
+Czas na praktykę. Tworzymy nową klasę Harmonogram. Przechowuje ona mapę oczekujących przypomnień. Kluczem jest UUID gracza, a wartością uchwyt Bukkit Task. Dzięki temu każdy gracz może mieć tylko jedno oczekujące przypomnienie.
+
+Jeżeli gracz użyje komendy ponownie, zanim zadanie zostanie wykonane, dostanie informację o istniejącym przypomnieniu. Po upływie stu ticków usuwamy wpis z mapy, sprawdzamy gracza i wysyłamy wiadomość.
+
+Komenda anuluj usuwa uchwyt i wywołuje cancel. W Player Quit Event robimy podobną operację bez wysyłania komunikatu. Wszystkie te działania wykonują się na głównym wątku, więc nie współdzielimy mapy z pracownikiem asynchronicznym.
+
+Drugim zadaniem Harmonogramu są cykliczne podpowiedzi. Zachowujemy jeden uchwyt, który może być nullem. Przy odświeżaniu najpierw anulujemy poprzedni timer. Jeśli opcja jest wyłączona, kończymy funkcję. W przeciwnym razie odczytujemy liczbę sekund i ograniczamy ją do wartości od dziesięciu do trzech tysięcy sześciuset. Mnożymy ją przez dwadzieścia, aby otrzymać okres w tickach. Jedno zadanie rozsyła wiadomość aktualnie połączonym graczom, zamiast tworzyć osobny timer dla każdej osoby.
+
+Następnie tworzymy klasę Raporty. Zanim zaplanujemy pracę, sprawdzamy, czy inny raport już nie oczekuje. Nie pozwalamy uruchomić ich dowolnie wielu. Zbieramy liczbę graczy, ścieżkę config kropka yml i identyfikator odbiorcy, jeśli jest nim gracz.
+
+Tworzymy osobną kolejkę dla aktualnego żądania. Synchroniczny timer po jednym ticku sprawdzi, czy rezultat już jest, a następnie będzie sprawdzał co dziesięć ticków. Jeśli kolejka jest pusta, niczego nie blokujemy.
+
+Pracownik zaplanowany metodą run Task Asynchronously wywołuje Files size, aby odczytać długość pliku w bajtach. Nie dotyka Bukkit API, obiektu gracza ani konfiguracji pluginu. Jeżeli wystąpi przewidziany błąd dostępu do pliku, przekazuje wynik z wartością null. Zero byłoby inną informacją, ponieważ pusty plik może mieć rozmiar zero.
+
+Gdy synchroniczne zadanie odbierze wynik, anuluje samo siebie. Ponownie sprawdzamy sesję odbiorcy. Gracz, który opuścił serwer lub połączył się w nowej sesji, nie powinien dostać starej odpowiedzi. Konsola może odebrać raport. Liczba graczy będzie migawką z chwili zlecenia, a niekoniecznie z chwili odebrania wyniku.
+
+Przy wyłączeniu pluginu anulujemy uchwyty pracownika i odbioru. Pamiętaj, że cancel nie daje gwarancji natychmiastowego przerwania już rozpoczętej operacji na dysku. Nasz pracownik tylko odczytuje rozmiar pliku i nie modyfikuje świata, a każda kolejka jest odrębna. To mały przykład edukacyjny, bez limitu czasu I O. Przy rozbudowanych operacjach, zwłaszcza sieci i bazach danych, potrzebujemy również limitów, odpowiednich timeoutów i obsługi błędów.
+
+Aktualizujemy klasę Powitanie. Tworzymy po jednej instancji Harmonogram i Raporty. Współdzielimy je z klasą obsługi komend. Rejestrujemy Harmonogram jako listener i odświeżamy zadanie podpowiedzi. Przy wyłączeniu pluginu wywołujemy metody zatrzymujące i czyścimy referencje.
+
+W klasie obsługującej komendę dodajemy przypomnij, anuluj oraz raport. Dwie pierwsze komendy mogą wykonywać gracze. Raport wymaga uprawnienia powitanie kropka raport, domyślnie dostępnego operatorom. Przy aktualizacji konfiguracji odświeżamy cykliczny timer. Przypomnienia i rozpoczęty raport nie są przez tę operację kasowane.
+
+Sprawdź nowe klucze pliku config kropka yml i uprawnienie w plugin kropka yml. Podpowiedzi są początkowo wyłączone, a domyślny okres to sześćdziesiąt sekund. W skryptach budowania ustaw wersję jeden kropka sześć kropka zero.
+
+Komplet źródeł znajdziesz w archiwum dwadzieścia dwa, podkreślenie, powitanie, kropka zip. Rozpakuj je i użyj folderu src w swoim projekcie Gradle z lekcji piętnastej. Zbuduj plik JAR wraz z Kotlin runtime, zatrzymaj serwer testowy, zamień poprzednią wersję pluginu i uruchom go ponownie. Pamiętaj, że save Default Config nie zastępuje już istniejącego pliku.
+
+Przetestuj przypomnienie. W trakcie oczekiwania możesz chodzić i korzystać z innych komend. Zaplanuj je dwukrotnie, potem anuluj. Sprawdź również wyjście gracza i ponowne połączenie. W konfiguracji włącz podpowiedzi i ustaw okres dziesięciu sekund. Zmień go na dwadzieścia i dwukrotnie przeładuj konfigurację. Powinien działać tylko jeden timer. Następnie wyłącz podpowiedzi i sprawdź, czy przestały przychodzić.
+
+Sprawdź raport w konsoli i jako gracz z uprawnieniami. Porównaj liczbę graczy i długość pliku w bajtach. Sprawdź odmowę bez odpowiedniego uprawnienia oraz błąd przy niedostępnym pliku na kopii lokalnego serwera. Wykonaj również próbę wyłączenia serwera i sprawdź działanie wcześniejszych komend i menu.
+
+Na koniec pamiętaj, że wydajność to nie samo użycie wątków. Unikaj niepotrzebnych timerów, przeciążania serwera dużą liczbą zadań, wielkich pętli na głównym wątku i zbędnych logów. W przykładzie pomiaru czasu używamy System nano Time. Suma liczb od jednego do tysiąca wyniesie pięćset tysięcy pięćset, a zmierzony czas będzie zależał od środowiska. Pojedynczy pomiar nie jest rzetelnym benchmarkiem.
+
+W ćwiczeniach przeliczysz ticki, przeanalizujesz kolejność logów, ustawisz okres podpowiedzi, zmienisz opóźnienie przypomnienia i wybierzesz właściwe wątki. Przećwiczysz działanie kolejki oraz dodasz komendę pokazującą status przypomnienia. Zadanie zaliczeniowe to wersja jeden kropka sześć kropka jeden, z opóźnieniem konfigurowalnym w przedziale od jednej do sześćdziesięciu sekund i testami omawianych funkcji.
+
+Dzisiaj nauczyłaś się planować zadania bez zatrzymywania świata gry. W następnej lekcji zajmiemy się trwałym zapisem danych, aby domy i warpy nie znikały po ponownym uruchomieniu serwera.
+
+Do usłyszenia.

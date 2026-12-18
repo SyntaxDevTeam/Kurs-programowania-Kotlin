@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–21 (cały Poziom I, II oraz III i pięć pierwszych lekcji Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–22 (cały Poziom I, II oraz III i sześć pierwszych lekcji Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -71,7 +71,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 19. **Konfiguracja YAML i komunikaty.** `config.yml`, `saveDefaultConfig()`, odczyt wartości, odświeżanie danych i komunikaty graczom. *Dokument dostępny. Poziom IV — lekcja 3 (19).*
 20. **Przedmioty i ekwipunki.** `ItemStack`, `ItemMeta`, `Inventory`, `PersistentDataContainer` i zdarzenia kliknięcia. *Dokument dostępny. Poziom IV — lekcja 4 (20).*
 21. **Światy, bloki i teleportacja.** `World`, `Location`, bezpieczne teleporty, spawn, domy i warpy. *Dokument dostępny. Poziom IV — lekcja 5 (21).*
-22. **Scheduler, wydajność i wątki.** Zadania opóźnione/cykliczne w modelu Spigot, co musi działać na głównym wątku, czego nie robić przy I/O.
+22. **Scheduler, wydajność i wątki.** Zadania opóźnione/cykliczne w modelu Spigot, co musi działać na głównym wątku, czego nie robić przy I/O. *Dokument dostępny. Poziom IV — lekcja 6 (22).*
 23. **Trwałe dane pluginu.** YAML/JSON, ścieżki plików, zapis i odczyt, obsługa błędów i ochrona przed utratą danych.
 24. **Projekt etapowy: kompletny plugin Spigot.** Np. SimpleWarpX: komendy, uprawnienia, eventy, konfiguracja, zapis danych, test po restarcie i podstawowy README.
 
@@ -111,6 +111,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 | 19 | Plugin Spigot z eventem, komendą, uprawnieniem i konfiguracją |
 | 20 | Plugin Spigot z własnymi przedmiotami, oznaczaniem PDC i zabezpieczonym GUI |
 | 21 | Plugin Spigot z kontrolą celu teleportacji, spawnem, domami i warpami w pamięci |
+| 22 | Plugin Spigot z zadaniami opóźnionymi i cyklicznymi, bezpiecznym odbiorem wyników I/O i kontrolą cyklu życia zadań |
 | 24 | Samodzielny plugin użytkowy dla **Spigot API** |
 | 25 | Zrozumienie procesu przenoszenia pluginu na **Paper** |
 | 31 | Większy plugin Paper z bazą danych i testami |
@@ -140,4 +141,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–21. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 5/8 lekcji; lekcje 22–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji:** przygotowane: plan, lekcje 1–22. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 6/8 lekcji; lekcje 23–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.

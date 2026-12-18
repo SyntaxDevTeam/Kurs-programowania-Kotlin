@@ -67,7 +67,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 5 (21) — Światy, bloki i teleportacja](lekcje/21_SWIATY_BLOKI_I_TELEPORTACJA.md) — `World`, `Location`, `Block`, chunki, kontrola celu, spawn, domy i warpy, **8 ćwiczeń**, mini-test i Powitanie 1.5.0. [Wersja lektorska (TXT)](lektor/Lekcja_21_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.5.0](projekty/21_powitanie.zip).
 
-**Poziom IV — Praktyczne pluginy Spigot: 5/8 lekcji.**
+- [Lekcja 6 (22) — Scheduler, wydajność i wątki](lekcje/22_SCHEDULER_WYDAJNOSC_I_WATKI.md) — ticki, TPS, MSPT, `BukkitScheduler`, zadania opóźnione i cykliczne, I/O i przekazywanie wyników na główny wątek, **8 ćwiczeń**, mini-test i Powitanie 1.6.0. [Wersja lektorska (TXT)](lektor/Lekcja_22_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.6.0](projekty/22_powitanie.zip).
+
+**Poziom IV — Praktyczne pluginy Spigot: 6/8 lekcji.**
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
