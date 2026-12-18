@@ -658,7 +658,7 @@ Poziom III możesz uznać za opanowany, jeśli potrafisz:
 
 Nie musisz jeszcze znać wszystkich metod API. Najważniejsze, że rozumiesz, jak kod trafia do serwera i jak potwierdzić jego działanie.
 
-**Gotowy kod referencyjny:** [Powitanie.kt](../projekty/16_powitanie/src/main/kotlin/pl/nauka/powitanie/Powitanie.kt) oraz [plugin.yml](../projekty/16_powitanie/src/main/resources/plugin.yml). To pliki wersji 1.0.0 do wykorzystania w projekcie Gradle przygotowanym w lekcji 15, nie samodzielny projekt z Wrapperem ani gotowy JAR.
+**Gotowy kod referencyjny:** [Powitanie — projekt ZIP (Powitanie.kt i plugin.yml)](../projekty/16_powitanie.zip). To pliki wersji 1.0.0 do wykorzystania w projekcie Gradle przygotowanym w lekcji 15, nie samodzielny projekt z Wrapperem ani gotowy JAR.
 
 ## Źródła i uwagi
 

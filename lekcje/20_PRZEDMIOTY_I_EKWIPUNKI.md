@@ -443,7 +443,7 @@ src/main/
     └── config.yml
 ```
 
-Pełne źródła referencyjne znajdują się w [projekty/20_powitanie](../projekty/20_powitanie/). To kod do istniejącego projektu Gradle z poprzednich lekcji, a nie nowy projekt z wrapperem i serwerem.
+Pełne źródła referencyjne znajdują się w [projekt ZIP (20_powitanie.zip)](../projekty/20_powitanie.zip). To kod do istniejącego projektu Gradle z poprzednich lekcji, a nie nowy projekt z wrapperem i serwerem.
 
 ### Powitanie.kt
 
@@ -1136,7 +1136,7 @@ git add src
 git commit -m "Dodaj menu GUI i przedmioty Powitanie"
 ```
 
-Nie dodawaj plików serwera ani wygenerowanych JAR-ów. Kod referencyjny wersji 1.4.0 znajduje się w [projekty/20_powitanie](../projekty/20_powitanie/).
+Nie dodawaj plików serwera ani wygenerowanych JAR-ów. Kod referencyjny wersji 1.4.0 znajduje się w [projekt ZIP (20_powitanie.zip)](../projekty/20_powitanie.zip).
 
 ## Dokumentacja
 

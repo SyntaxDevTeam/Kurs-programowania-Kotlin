@@ -897,7 +897,7 @@ git add src build.gradle.kts
 git commit -m "Dodaj komendy i uprawnienia Powitanie"
 ```
 
-Nie dodawaj plików serwera ani wygenerowanych JAR-ów. Kod referencyjny wersji 1.2.0: [projekty/18_powitanie](../projekty/18_powitanie/). Zawiera źródła i plugin.yml do istniejącego projektu Gradle, a nie kompletny Wrapper, serwer lub gotowy JAR.
+Nie dodawaj plików serwera ani wygenerowanych JAR-ów. Kod referencyjny wersji 1.2.0: [projekt ZIP (18_powitanie.zip)](../projekty/18_powitanie.zip). Zawiera źródła i plugin.yml do istniejącego projektu Gradle, a nie kompletny Wrapper, serwer lub gotowy JAR.
 
 ## Dokumentacja
 

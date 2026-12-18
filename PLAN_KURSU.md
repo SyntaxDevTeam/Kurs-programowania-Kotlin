@@ -27,6 +27,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 9. Nie korzystamy na starcie z zaawansowanych zewnętrznych bibliotek jako zamiennika nauki standardowego API.
 10. Od lekcji 16 każda praktyka pluginowa obejmuje także uruchomienie na testowym serwerze i analizę logów, nie tylko kompilację. W lekcji 15 celem jest przygotowanie IDE, wygenerowanie szablonu i jego pierwsze zbudowanie.
 11. Od lekcji 7 równolegle przygotowujemy scenariusz lektorski w katalogu `lektor/` jako plik TXT. Narracja zachowuje zakres, kolejność zagadnień, dane i wyniki przykładów oraz mini-projekt z tej samej wersji lekcji. Pomija bloki kodu, tabele i rozwiązania ćwiczeń; nie zastępuje praktyki przy komputerze.
+12. Projekt referencyjny, jeśli występuje jako osobne pliki źródłowe, publikujemy wyłącznie w jednym archiwum ZIP w `projekty/NN_nazwa-projektu.zip` (NN to numer całego kursu). Nie publikujemy równolegle rozpakowanego katalogu. Zachowujemy strukturę źródeł i zasobów, bez katalogów build, .gradle, .idea, serwera i danych roboczych. W lekcji i README umieszczamy odnośnik do ZIP oraz określamy, czy jest to samodzielny projekt, czy źródła do istniejącego projektu Gradle. Sprawdzamy integralność ZIP przed publikacją.
 
 ## Poziom I — Fundamenty Kotlina (lekcje 1–8)
 

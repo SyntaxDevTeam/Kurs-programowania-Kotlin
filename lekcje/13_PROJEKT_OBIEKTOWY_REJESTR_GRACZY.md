@@ -500,7 +500,7 @@ Zapis `?: continue` pozwala wrócić do początku pętli, jeśli użytkownik nie
 
 Utwórz nowy projekt Kotlin/JVM w IntelliJ IDEA lub osobny katalog testowy. Wklej **tylko** poniższy program do Main.kt. Nie doklejaj wcześniejszych przykładów — zawierają klasy o tych samych nazwach.
 
-Możesz również pobrać [gotowy plik Main.kt](../projekty/13_rejestr_graczy/Main.kt).
+Możesz również pobrać [projekt ZIP z gotowym Main.kt](../projekty/13_rejestr_graczy.zip).
 
 ```kotlin-run
 import java.io.File

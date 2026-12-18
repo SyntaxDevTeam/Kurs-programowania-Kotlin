@@ -818,7 +818,7 @@ Dzisiaj po raz pierwszy Twój plugin reaguje na działania gracza. Wykorzystała
 
 Zapisz działający kod w Git, np. git add src build.gradle.kts i git commit -m "Dodaj listenery graczy i ochrone zlota". Przed commitem sprawdź git status i nie dodawaj plików serwera.
 
-**Kod referencyjny wersji 1.1.0:** [projekty/17_powitanie](../projekty/17_powitanie/). Zawiera trzy klasy i plugin.yml do istniejącego projektu Gradle, a nie Wrapper, serwer ani skompilowany JAR.
+**Kod referencyjny wersji 1.1.0:** [projekt ZIP (17_powitanie.zip)](../projekty/17_powitanie.zip). Zawiera trzy klasy i plugin.yml do istniejącego projektu Gradle, a nie Wrapper, serwer ani skompilowany JAR.
 
 ## Dokumentacja
 

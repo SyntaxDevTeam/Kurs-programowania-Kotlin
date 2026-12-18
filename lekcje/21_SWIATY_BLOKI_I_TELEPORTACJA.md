@@ -929,7 +929,7 @@ permissions:
     default: op
 ```
 
-Pełny config.yml oraz wszystkie źródła: [projekty/21_powitanie](../projekty/21_powitanie/). Jest to komplet źródeł do istniejącego projektu Gradle, a nie osobny gotowy Wrapper lub plik JAR. Zaktualizuj version w build.gradle.kts do 1.5.0 i pozostaw wcześniejsze zależności.
+Pełny config.yml oraz wszystkie źródła: [projekt ZIP (21_powitanie.zip)](../projekty/21_powitanie.zip). Jest to komplet źródeł do istniejącego projektu Gradle, a nie osobny gotowy Wrapper lub plik JAR. Zaktualizuj version w build.gradle.kts do 1.5.0 i pozostaw wcześniejsze zależności.
 
 ## 14. Budujemy i sprawdzamy działanie
 
@@ -1225,7 +1225,7 @@ git add src build.gradle.kts
 git commit -m "Dodaj system podrozy Powitanie"
 ```
 
-Nie dodawaj katalogu serwera, światów ani wygenerowanych JAR-ów. Kod referencyjny: [Powitanie 1.5.0](../projekty/21_powitanie/).
+Nie dodawaj katalogu serwera, światów ani wygenerowanych JAR-ów. Kod referencyjny: [Powitanie 1.5.0 (ZIP)](../projekty/21_powitanie.zip).
 
 ## Dokumentacja
 

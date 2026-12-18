@@ -537,7 +537,7 @@ Aby uniknąć pomyłek przy łączeniu fragmentów, w katalogu projektu znajdzie
 - `plugin.yml` — metadane, komenda i uprawnienia.
 - `config.yml` — domyślne ustawienia oraz komunikaty.
 
-Pełne źródła referencyjne znajdują się w [projekty/19_powitanie](../projekty/19_powitanie/). Nie kopiuj plików do innego pakietu — nazwy pakietów muszą być zgodne z deklaracją w klasie głównej.
+Pełne źródła referencyjne znajdują się w [projekt ZIP (19_powitanie.zip)](../projekty/19_powitanie.zip). Nie kopiuj plików do innego pakietu — nazwy pakietów muszą być zgodne z deklaracją w klasie głównej.
 
 Wersję pluginu zmień na `1.3.0` w `plugin.yml` oraz w ustawieniu `version` w `build.gradle.kts`. Nie zmieniaj `api-version` ani wersji zależności Spigot API.
 
@@ -1013,7 +1013,7 @@ git add src
 git commit -m "Dodaj konfiguracje YAML i komunikaty Powitanie"
 ```
 
-Nie dodawaj plików serwera ani wygenerowanych JAR-ów. Kod referencyjny wersji `1.3.0` znajduje się w [projekty/19_powitanie](../projekty/19_powitanie/). To źródła do istniejącego projektu Gradle, a nie osobny kompletny projekt z wrapperem i serwerem.
+Nie dodawaj plików serwera ani wygenerowanych JAR-ów. Kod referencyjny wersji `1.3.0` znajduje się w [projekt ZIP (19_powitanie.zip)](../projekty/19_powitanie.zip). To źródła do istniejącego projektu Gradle, a nie osobny kompletny projekt z wrapperem i serwerem.
 
 ## Dokumentacja
 

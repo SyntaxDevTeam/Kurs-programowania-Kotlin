@@ -43,7 +43,7 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 4 (12) — przetwarzanie danych w Kotlinie](lekcje/12_PRZETWARZANIE_DANYCH_W_KOTLINIE.md) — lambdy, funkcje wyższego rzędu, `filter`, `map`, `find`, generyki, funkcje rozszerzające, `let`, `run`, `apply`, `also`, `with`, **8 ćwiczeń**, mini-test i raport katalogu produktów. [Wersja lektorska (TXT)](lektor/Lekcja_12_Tekst_dla_lektora.txt).
 
-- [Lekcja 5 (13) — projekt obiektowy: konsolowy system graczy z zapisem danych](lekcje/13_PROJEKT_OBIEKTOWY_REJESTR_GRACZY.md) — projekt budowany etapami: model gracza, prywatna lista, metody rejestru, walidacja, prosty zapis i odczyt pliku, **8 ćwiczeń**, mini-test i zadanie zaliczeniowe. [Wersja lektorska (TXT)](lektor/Lekcja_13_Tekst_dla_lektora.txt) · [Kompletny kod projektu (Main.kt)](projekty/13_rejestr_graczy/Main.kt).
+- [Lekcja 5 (13) — projekt obiektowy: konsolowy system graczy z zapisem danych](lekcje/13_PROJEKT_OBIEKTOWY_REJESTR_GRACZY.md) — projekt budowany etapami: model gracza, prywatna lista, metody rejestru, walidacja, prosty zapis i odczyt pliku, **8 ćwiczeń**, mini-test i zadanie zaliczeniowe. [Wersja lektorska (TXT)](lektor/Lekcja_13_Tekst_dla_lektora.txt) · [Projekt ZIP (Main.kt)](projekty/13_rejestr_graczy.zip).
 
 **Poziom II — Programowanie obiektowe: ukończony (5/5 lekcji).**
 
@@ -51,27 +51,33 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 1 (14) — Silniki Minecraft i ich API](lekcje/14_SILNIKI_MINECRAFT_I_ICH_API.md) — Vanilla, Bukkit, Spigot, Paper, Purpur, Folia, Fabric, Forge, NeoForge, Velocity i BungeeCord, pluginy, mody, proxy, kompatybilność, **8 ćwiczeń**, mini-test i karta projektu Powitanie. [Wersja lektorska (TXT)](lektor/Lekcja_14_Tekst_dla_lektora.txt).
 - [Lekcja 2 (15) — Przygotowanie IDE do pisania pluginów Minecraft](lekcje/15_PRZYGOTOWANIE_IDE_DO_PISANIA_PLUGINOW.md) — Minecraft Development, projekt Powitanie dla Spigot 1.21.11, struktura projektu, Gradle, Kotlin runtime, pierwszy JAR, Git i GitHub, **7 zrzutów ekranu**, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_15_Tekst_dla_lektora.txt).
-- [Lekcja 3 (16) — Mój pierwszy plugin Minecraft](lekcje/16_MOJ_PIERWSZY_PLUGIN.md) — `JavaPlugin`, cykl życia, logger, BuildTools, lokalny Spigot 1.21.11, instalacja, logi, aktualizacja JAR-a, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_16_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie](projekty/16_powitanie/).
+- [Lekcja 3 (16) — Mój pierwszy plugin Minecraft](lekcje/16_MOJ_PIERWSZY_PLUGIN.md) — `JavaPlugin`, cykl życia, logger, BuildTools, lokalny Spigot 1.21.11, instalacja, logi, aktualizacja JAR-a, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_16_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie](projekty/16_powitanie.zip).
 
 **Poziom III — Narzędzia, silniki serwerowe i pierwszy plugin: ukończony (3/3 lekcji).**
 
 ### Poziom IV — Praktyczne pluginy Spigot
 
-- [Lekcja 1 (17) — Zdarzenia i gracze](lekcje/17_ZDARZENIA_I_GRACZE.md) — `Listener`, `@EventHandler`, rejestracja, `Player`, UUID, join/quit, anulowanie `BlockBreakEvent`, **8 ćwiczeń**, mini-test i rozbudowa Powitanie. [Wersja lektorska (TXT)](lektor/Lekcja_17_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.1.0](projekty/17_powitanie/).
+- [Lekcja 1 (17) — Zdarzenia i gracze](lekcje/17_ZDARZENIA_I_GRACZE.md) — `Listener`, `@EventHandler`, rejestracja, `Player`, UUID, join/quit, anulowanie `BlockBreakEvent`, **8 ćwiczeń**, mini-test i rozbudowa Powitanie. [Wersja lektorska (TXT)](lektor/Lekcja_17_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.1.0](projekty/17_powitanie.zip).
 
-- [Lekcja 2 (18) — Komendy, argumenty i uprawnienia](lekcje/18_KOMENDY_ARGUMENTY_I_UPRAWNIENIA.md) — `CommandExecutor`, `CommandSender`, argumenty, `plugin.yml`, aliasy, uprawnienia, `TabCompleter`, **8 ćwiczeń**, mini-test i Powitanie 1.2.0. [Wersja lektorska (TXT)](lektor/Lekcja_18_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.2.0](projekty/18_powitanie/).
+- [Lekcja 2 (18) — Komendy, argumenty i uprawnienia](lekcje/18_KOMENDY_ARGUMENTY_I_UPRAWNIENIA.md) — `CommandExecutor`, `CommandSender`, argumenty, `plugin.yml`, aliasy, uprawnienia, `TabCompleter`, **8 ćwiczeń**, mini-test i Powitanie 1.2.0. [Wersja lektorska (TXT)](lektor/Lekcja_18_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.2.0](projekty/18_powitanie.zip).
 
-- [Lekcja 3 (19) — Konfiguracja YAML i komunikaty](lekcje/19_KONFIGURACJA_YAML_I_KOMUNIKATY.md) — `config.yml`, `saveDefaultConfig()`, `getConfig()`, `reloadConfig()`, placeholdery, kolory, konfigurowalne eventy i komenda `/powitanie reload`, **8 ćwiczeń**, mini-test i Powitanie 1.3.0. [Wersja lektorska (TXT)](lektor/Lekcja_19_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.3.0](projekty/19_powitanie/).
+- [Lekcja 3 (19) — Konfiguracja YAML i komunikaty](lekcje/19_KONFIGURACJA_YAML_I_KOMUNIKATY.md) — `config.yml`, `saveDefaultConfig()`, `getConfig()`, `reloadConfig()`, placeholdery, kolory, konfigurowalne eventy i komenda `/powitanie reload`, **8 ćwiczeń**, mini-test i Powitanie 1.3.0. [Wersja lektorska (TXT)](lektor/Lekcja_19_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.3.0](projekty/19_powitanie.zip).
 
-- [Lekcja 4 (20) — Przedmioty i ekwipunki](lekcje/20_PRZEDMIOTY_I_EKWIPUNKI.md) — `ItemStack`, `ItemMeta`, `PersistentDataContainer`, `NamespacedKey`, `Inventory`, `InventoryHolder`, `InventoryClickEvent`, `InventoryDragEvent` i menu GUI `/powitanie menu`, **8 ćwiczeń**, mini-test i Powitanie 1.4.0. [Wersja lektorska (TXT)](lektor/Lekcja_20_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.4.0](projekty/20_powitanie/).
+- [Lekcja 4 (20) — Przedmioty i ekwipunki](lekcje/20_PRZEDMIOTY_I_EKWIPUNKI.md) — `ItemStack`, `ItemMeta`, `PersistentDataContainer`, `NamespacedKey`, `Inventory`, `InventoryHolder`, `InventoryClickEvent`, `InventoryDragEvent` i menu GUI `/powitanie menu`, **8 ćwiczeń**, mini-test i Powitanie 1.4.0. [Wersja lektorska (TXT)](lektor/Lekcja_20_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.4.0](projekty/20_powitanie.zip).
 
-- [Lekcja 5 (21) — Światy, bloki i teleportacja](lekcje/21_SWIATY_BLOKI_I_TELEPORTACJA.md) — `World`, `Location`, `Block`, chunki, kontrola celu, spawn, domy i warpy, **8 ćwiczeń**, mini-test i Powitanie 1.5.0. [Wersja lektorska (TXT)](lektor/Lekcja_21_Tekst_dla_lektora.txt) · [Kod referencyjny Powitanie 1.5.0](projekty/21_powitanie/).
+- [Lekcja 5 (21) — Światy, bloki i teleportacja](lekcje/21_SWIATY_BLOKI_I_TELEPORTACJA.md) — `World`, `Location`, `Block`, chunki, kontrola celu, spawn, domy i warpy, **8 ćwiczeń**, mini-test i Powitanie 1.5.0. [Wersja lektorska (TXT)](lektor/Lekcja_21_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.5.0](projekty/21_powitanie.zip).
 
 **Poziom IV — Praktyczne pluginy Spigot: 5/8 lekcji.**
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
+
+## Projekty do pobrania
+
+Każdy projekt referencyjny z osobnymi plikami źródłowymi udostępniamy jako **jedno archiwum ZIP** w katalogu `projekty/`, nazwane `NN_nazwa-projektu.zip` (np. `21_powitanie.zip`). Numer NN odpowiada numerowi lekcji w całym kursie, co pozwala przypiąć archiwum jako osobny załącznik do danej lekcji na stronie kursu.
+
+Archiwa konsolowe zawierają kod programu; dotychczasowe archiwa Powitanie zawierają komplet źródeł i zasobów do projektu Gradle przygotowanego w lekcji 15. Rozpakuj ZIP i przenieś zawartość katalogu `src/` do własnego projektu, zachowując jego ustawienia Gradle. ZIP nie jest plikiem JAR do instalacji na serwerze.
 
 ## Jak pracować z lekcją?
 
