@@ -159,5 +159,12 @@
     "source": "Lekcja_23_Tekst_dla_lektora.txt",
     "source_sha256": "e944d9fd107d560a421ff4586cd31a58235d948f6bdb037c81824b4c2db0c1ad",
     "voice": "pl-PL-MarekNeural"
+  },
+  "Lekcja_24.mp3": {
+    "audio_sha256": "9e2c359af96ed2d65ecc0d24fbea8bcd4c145d1d2628ce4d7bae86f4f4f09847",
+    "rate": "+15%",
+    "source": "Lekcja_24_Tekst_dla_lektora.txt",
+    "source_sha256": "65dc089c4ed96ebc69ee1a6f51a78f16012a82b008734eb97ca1f9ba1df9a66d",
+    "voice": "pl-PL-MarekNeural"
   }
 }
