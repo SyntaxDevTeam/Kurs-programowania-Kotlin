@@ -1,0 +1,84 @@
+Kotlin od zera — od pierwszego programu do pluginów Minecraft.
+Poziom czwarty. Praktyczne pluginy Spigot. Lekcja ósma, czyli dwudziesta czwarta lekcja całego kursu. Projekt etapowy. Kompletny plugin Spigot.
+
+Witaj! To ostatnie spotkanie poziomu czwartego. Przeszłaś od pierwszych programów konsolowych, przez obiekty i klasy, do tworzenia pluginów. W Powitanie nauczyłaś się obsługi zdarzeń, komend, uprawnień, konfiguracji, ekwipunków, świata, schedulera oraz trwałego zapisu.
+
+Dzisiaj nie będziemy już rozbudowywać Powitanie. Stworzymy oddzielny i samodzielny plugin Simple Warp X, w wersji jeden kropka zero kropka zero. Będzie zarządzał publicznymi punktami teleportacji, nazywanymi warpami. Nie potrzebuje pluginu Powitanie na serwerze. W kolejnym poziomie wykorzystamy ten sam projekt podczas migracji na Paper.
+
+Zacznijmy od wymagań. Gracz ma móc wyświetlić listę warpów, zlecić teleportację lub ją anulować. Osoba z dodatkowym uprawnieniem może utworzyć, zaktualizować oraz usunąć punkt. Administrator może zmieniać ustawienia i komunikaty. Konsola również może odczytywać listę, usuwać punkty oraz przeładowywać ustawienia. Nie może jednak teleportować się ani zapisywać własnego położenia.
+
+Używamy jednej głównej komendy Simple Warp X, z aliasem S W X. Podkomenda help pokazuje pomoc. List pokazuje zapisane warpy. Go i nazwa rozpoczyna teleportację, cancel ją anuluje. Set i nazwa tworzy lub aktualizuje warp, delete go usuwa, a reload odczytuje nowe ustawienia.
+
+Domyślnie gracz czeka na teleportację trzy sekundy przy dwudziestu TPS, czyli sześćdziesiąt ticków. Zmiana bloku, inna teleportacja, śmierć lub wyjście z serwera anulują oczekiwanie. Gracz może obracać głowę, a nawet poruszać się wewnątrz jednego bloku. Ponownie sprawdzimy cel tuż przed teleportacją. Udany zapis musi przetrwać normalny restart serwera.
+
+Zakres naszego projektu jest świadomie ograniczony. Nie będziemy dzisiaj tworzyć ekonomii, prywatnych warpów, menu, SQL ani rozwiązań specyficznych dla Paper czy Folii. Celem jest samodzielny, zrozumiały projekt wykorzystujący poznane już mechanizmy Spigot.
+
+Przygotuj nowy projekt Kotlin z Gradle w IntelliJ IDEA. Nazwa to Simple Warp X. Group ID to pl kropka nauka. Pakiet to pl kropka nauka kropka simplewarpx. Używamy Spigot jeden kropka dwadzieścia jeden kropka jedenaście, JDK dwadzieścia jeden i Gradle dziewięć kropka trzy kropka zero.
+
+Archiwum projektu zawiera własne pliki build Gradle i settings Gradle, ale nie zawiera binarnego Wrappera. Możesz skopiować działającego Wrappera z projektu lekcji piętnastej i sprawdzić jego wersję albo wygenerować go przy pomocy zainstalowanego Gradle. Ustaw JDK dwadzieścia jeden również w konfiguracji Gradle w IntelliJ.
+
+Tak jak w Powitanie zależność do Spigot API jest używana podczas kompilacji, a serwer zapewnia ją podczas działania. Bibliotekę standardową Kotlin dołączamy do JAR-a za pomocą Shadow. Własny plik gitignore pomoże nam pominąć katalogi budowania, ustawienia IDE i lokalne dane serwera.
+
+Zanim przejdziemy do kodu, podzielmy pracę. Klasa Simple Warp X będzie odpowiedzialna za start, zatrzymanie i rejestrację elementów pluginu. Warp Command sprawdza uprawnienia, argumenty i podpowiada komendy. Warp Listener reaguje na wydarzenia. Warp Service zarządza stanem warpów, teleportacjami i zlecaniem zapisu. Warp Store odczytuje, waliduje, serializuje i zapisuje dane. Warp Point jest modelem zapisanego miejsca.
+
+Komenda oraz listener otrzymają tę samą instancję Warp Service. To ważne, ponieważ nie chcemy mieć dwóch niezależnych map z danymi. Gdy komenda zaplanuje teleportację, listener musi mieć dostęp do uchwytu tej samej operacji.
+
+Zacznijmy od modelu Warp Point. Przechowuje UUID świata, całkowite współrzędne bloków oraz yaw i pitch. Funkcja from pozwala utworzyć model z Location. Funkcja same Block porównuje świat i współrzędne bloków, ale nie obrót głowy.
+
+Nazwę warpa normalizujemy do małych liter oraz sprawdzamy wyrażeniem regularnym. Dopuszczamy od jednego do dwudziestu czterech znaków: litery od a do z, cyfry, podkreślnik i myślnik. W przykładzie samodzielnym Rynek zostanie zamieniony na rynek, spawn podkreślenie dwa pozostanie w tej samej postaci, a moj kropka warp i nazwa zawierająca spację zwrócą null.
+
+Następnie tworzymy Warp Store. Konfiguracja działania pluginu znajduje się w config kropka yml, a rzeczywiste dane zapisujemy w oddzielnym pliku warps kropka yml. Przykładowy schemat zawiera numer formatu jeden oraz sekcję warps, z osobnym punktem dla każdej nazwy.
+
+Z poprzedniej lekcji wiesz, że w razie braku pliku możemy rozpocząć od pustej mapy, ale istniejącego, niepoprawnego dokumentu nie wolno potraktować jako pustych danych. Odczytujemy niewielki plik przy starcie pluginu. Maksymalny rozmiar wynosi sto dwadzieścia osiem kibibajtów, a liczba warpów nie może przekraczać stu dwudziestu ośmiu.
+
+Sprawdzamy numer formatu, wymaganą sekcję, znormalizowane nazwy, identyfikatory świata, współrzędne oraz skończone kąty. Pitch ma zakres od minus dziewięćdziesięciu do dziewięćdziesięciu stopni. Jeśli odczyt się nie powiedzie, przekażemy wyjątek dalej.
+
+Metoda serialize przygotowuje nową instancję Yaml Configuration i zwraca tekst. Wykonujemy to na głównym wątku. Na pracowniku użyjemy metody write Atomically, która nie korzysta z Bukkit API. Tworzy plik tymczasowy w tym samym katalogu, zapisuje pełny tekst, wywołuje force na File Channel, zamyka kanał i próbuje atomowo podmienić właściwy plik. Jeśli system plików nie pozwoli na wymaganą operację, zgłosimy błąd. Nadal będziemy potrzebować kopii zapasowej, ponieważ taki zapis nie chroni przed każdym uszkodzeniem sprzętu.
+
+Przechodzimy do Warp Service. Klasa przechowuje zatwierdzoną mapę warpów oraz mapę czasowych zadań graczy. Pierwszy stan odczytujemy po ponownym uruchomieniu, a oczekujące teleportacje nie przetrwają restartu.
+
+W samodzielnym programie tworzymy mapę z rynkiem o wartości sto dwadzieścia. Operator plus dodaje do nowej mapy las o wartości czterdzieści. Odczyt starej mapy wyświetli rynek, a nowej, po uporządkowaniu, las i rynek. W pluginie zastosujemy taką samą strategię tworzenia migawki. Nie zmieniamy zatwierdzonych danych przed sukcesem zapisu.
+
+Metoda set sprawdza nazwę, limit i bezpieczne miejsce, po czym tworzy nową migawkę. Aktualizacja istniejącej nazwy nie zwiększa liczby warpów. Delete sprawdza nazwę i istnienie punktu, a potem tworzy mapę bez tego klucza. Nazwy dostępnych warpów zwracamy uporządkowane alfabetycznie. Dłuższą listę dzielimy na grupy po dziesięć nazw, żeby wiadomości były czytelne.
+
+Zlecenie zapisu odrzucamy, jeżeli inna operacja jeszcze się nie zakończyła. W przeciwnym razie przygotowujemy tekst, kolejkę wyników i zadanie odbioru. Pracownik asynchroniczny wykonuje tylko operacje dyskowe. W sukcesie przekazuje Result success z Unit, a w przypadku błędu Result failure.
+
+Synchroniczny timer sprawdza kolejkę po jednym ticku, potem co dziesięć ticków. Po odebraniu rezultatu anuluje siebie i zwalnia uchwyty. Jeśli zapis się powiódł, zatwierdza nową mapę i wysyła potwierdzenie. Jeśli wystąpił błąd, stara mapa pozostaje dostępna, a wyjątek trafia do logu. Jeżeli gracz wyjdzie wcześniej, udany zapis i tak zostanie zatwierdzony. Nie wysyłamy tylko komunikatu do nieaktualnego połączenia.
+
+Teraz metoda go, czyli teleportacja. Sprawdzamy, czy nazwa jest poprawna, czy punkt istnieje i czy gracz nie ma już innego oczekującego zadania. Sprawdzamy też dostępność celu. Używamy tego samego ostrożnego podejścia co w Powitanie: załadowany świat i chunk, prawidłowa wysokość, granica świata, wskazany pełny blok podłoża oraz powietrze na nogi i głowę. To świadome ograniczenie edukacyjne, a nie pełny system wykrywania wszystkich zagrożeń.
+
+Zapamiętujemy blok startowy i punkt docelowy. Wartość opóźnienia odczytujemy z konfiguracji i ograniczamy do zakresu od jednej do trzydziestu sekund. Scheduler przelicza ją na ticki poprzez mnożenie przez dwadzieścia. Uchwyt do jednorazowego zadania zapisujemy pod UUID gracza. Nie zatrzymujemy wątku.
+
+Po upływie opóźnienia usuwamy uchwyt z mapy. Dlaczego? Ponieważ własny teleport również wywołuje zdarzenie teleportacji, a listener nie powinien anulować zadania, które właśnie się zakończyło.
+
+Sprawdzamy, czy gracz nadal jest połączony, żyje i ma podstawowe uprawnienie. Sprawdzamy blok startowy. Porównujemy aktualny zapis warpa z pamiętanym punktem. Jeżeli punkt usunięto albo aktualny punkt różni się od poprzedniego, odmawiamy. Nawet przy niezmienionym punkcie musimy jeszcze raz sprawdzić dostępność celu, bo teren gry mógł się zmienić. Dopiero wtedy wykonujemy teleportację i sprawdzamy jej wynik.
+
+Następnie przygotujemy Warp Listener. Player Move Event może być bardzo częstym zdarzeniem. Najpierw sprawdzamy, czy gracz oczekuje na teleportację. Gdy nie oczekuje, od razu kończymy funkcję. Gdy oczekuje, porównujemy współrzędne bloków i świat. Jeśli zmienił blok, anulujemy oczekujące zadanie. Nie zatrzymujemy gracza i nie zmieniamy samego zdarzenia ruchu. Powrót do poprzedniego bloku nie przywraca zadania.
+
+Osobno słuchamy Player Teleport Event. Inny zaakceptowany teleport przerywa oczekiwanie, nawet jeśli prowadzi do tego samego bloku. Używamy priorytetu Monitor i opcji ignore Cancelled, aby obserwować zdarzenia, które nie zostały już anulowane, bez modyfikowania samego zdarzenia. Gdy gracz opuści serwer lub umrze, usuwamy jego zadanie bez dodatkowego komunikatu.
+
+Czas na obsługę komend. Uprawnienie simplewarpx kropka use daje podstawowy dostęp. Domyślnie jest dostępne wszystkim. Simplewarpx kropka manage pozwala tworzyć, aktualizować i usuwać punkty, a simplewarpx kropka reload przeładować konfigurację. Te dwa dodatkowe uprawnienia są domyślnie dostępne operatorom.
+
+Warp Command sprawdza uprawnienie podstawowe, potem podkomendę, liczbę argumentów, dodatkowe uprawnienia i rodzaj nadawcy. Jeśli gracz nie ma uprawnienia do usunięcia warpa, odmówimy mu, nawet gdy wpisze polecenie ręcznie. Tab Completer i pomoc wyświetlają tylko dostępne opcje, ale nie zastępują faktycznej kontroli dostępu. Dla podkomend go i delete podpowiadamy zatwierdzone nazwy.
+
+Reload zmienia ustawienia i komunikaty. Nie wczytuje na nowo warps kropka yml i nie tworzy drugiej instancji serwisu. Nowe zlecenia teleportacji skorzystają z nowej wartości opóźnienia, ale już zaplanowane zachowają dotychczasową.
+
+Łączymy wszystkie elementy w Simple Warp X. On Enable przygotowuje konfigurację i tworzy Warp Service. Jeżeli odczyt istniejącego pliku będzie niepoprawny, zgłosimy błąd w konsoli i wyłączymy plugin, nie nadpisując danych. W przeciwnym razie rejestrujemy komendę, podpowiedzi i listener. On Disable anuluje oczekujące zadania. Nie zapisujemy starej mapy po raz drugi podczas wyłączenia, ponieważ zatwierdzone zmiany są już na dysku. Przed zatrzymaniem serwera czekamy na potwierdzenie zapisu. Nie używamy gorącego ponownego ładowania pluginu.
+
+Metoda tell pobiera komunikat z konfiguracji, podstawia prefix i odpowiednie wartości placeholderów oraz tłumaczy kolory. W plugin kropka yml określamy nazwę, wersję, klasę główną, komendę, alias i uprawnienia. W config kropka yml znajdziemy domyślne opóźnienie wynoszące trzy sekundy i komplet wiadomości.
+
+Kompletny projekt znajdziesz w archiwum dwadzieścia cztery, podkreślenie, simplewarpx, kropka zip. Zawiera własną konfigurację Gradle i README. Przygotuj Wrapper, zbuduj projekt, zatrzymaj serwer testowy i umieść w plugins wersję JAR z końcówką all, czyli z biblioteką standardową Kotlina. Uruchom serwer i sprawdź komunikat startowy z liczbą warpów.
+
+Teraz testy. Jako operator zapisz Rynek oraz port na bezpiecznych powierzchniach. Zaczekaj na potwierdzenia, sprawdź alfabetyczną listę oraz plik danych. Spróbuj podać błędną nazwę i brak argumentów. Sprawdź również uprawnienia bez operatora. Konsola może wyświetlić listę, usunąć punkt i przeładować konfigurację, ale nie może teleportować się ani zapisać własnej pozycji.
+
+Przetestuj teleportację, komendę cancel i odrzucenie drugiej oczekującej teleportacji. Wykonaj osobne zlecenia, podczas których obrócisz się, zmienisz blok, teleportujesz się inną komendą albo rozłączysz się. Sprawdź również anulowanie po śmierci na lokalnej kopii serwera bez cennych przedmiotów. Następnie ustaw dłuższe opóźnienie i sprawdź usunięcie warpa podczas oczekiwania oraz zmianę terenu w miejscu docelowym.
+
+Po potwierdzonych operacjach zrestartuj serwer. Zapisane warpy powinny pozostać. Usuń jeden, poczekaj na potwierdzenie i wykonaj następny restart. Usunięty punkt ma pozostać usunięty. W środowisku testowym przeprowadź także opisane próby błędnego pliku i nieudanej podmiany pliku na katalog. Nie wykonuj tych prób na rzeczywistych danych serwera. Poprawny plugin powinien odmówić niebezpiecznej operacji, nie zgłaszać sukcesu przy błędzie i pozostawić poprzedni zatwierdzony stan.
+
+Na koniec przeczytaj README nowego projektu. Opisujemy w nim wymagania, sposób budowania, komendy i uprawnienia, kopie zapasowe i ograniczenia. Nie deklarujemy kompatybilności z serwerami, których nie przetestowaliśmy.
+
+W zadaniach przećwiczysz walidację nazw, odpowiedzialności klas, konfigurację czasu oraz sprawdzanie miejsca docelowego. Dodasz też podkomendę info, rozważysz anulowanie przy każdym ruchu pozycji i zmodyfikujesz limit warpów. Zadanie zaliczeniowe to wersja jeden kropka zero kropka jeden, z aktualnym README, własnym wynikiem testów, restartem i kopią zapasową.
+
+Gratulacje! Zakończyłaś poziom czwarty. Potrafisz połączyć komendy, uprawnienia, zdarzenia, scheduler, świat gry i trwałe dane w niezależny projekt pluginu. W następnym poziomie przeniesiemy Simple Warp X ze Spigot na Paper. Najpierw zachowamy i sprawdzimy działające funkcje, a dopiero później skorzystamy z możliwości właściwych dla Paper.
+
+Do usłyszenia.

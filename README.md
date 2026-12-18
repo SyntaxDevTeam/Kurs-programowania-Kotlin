@@ -71,7 +71,9 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 7 (23) — Trwałe dane pluginu](lekcje/23_TRWALE_DANE_PLUGINU.md) — ścieżki, YAML i JSON, walidacja, zapis atomowy, asynchroniczne I/O, odczyt po restarcie i kopie zapasowe, **8 ćwiczeń**, mini-test i Powitanie 1.7.0. [Wersja lektorska (TXT)](lektor/Lekcja_23_Tekst_dla_lektora.txt) · [Projekt ZIP — Powitanie 1.7.0](projekty/23_powitanie.zip).
 
-**Poziom IV — Praktyczne pluginy Spigot: 7/8 lekcji.**
+- [Lekcja 8 (24) — Projekt etapowy: kompletny plugin Spigot](lekcje/24_PROJEKT_ETAPOWY_KOMPLETNY_PLUGIN_SPIGOT.md) — samodzielny SimpleWarpX 1.0.0, komendy, uprawnienia, opóźniona teleportacja, anulowanie, zapis atomowy, testy i dokumentacja, **8 ćwiczeń**, mini-test i zaliczenie poziomu. [Wersja lektorska (TXT)](lektor/Lekcja_24_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.0.0](projekty/24_simplewarpx.zip).
+
+**Poziom IV — Praktyczne pluginy Spigot: ukończony (8/8 lekcji).**
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
@@ -81,7 +83,7 @@ Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie u
 
 Każdy projekt referencyjny z osobnymi plikami źródłowymi udostępniamy jako **jedno archiwum ZIP** w katalogu `projekty/`, nazwane `NN_nazwa-projektu.zip` (np. `21_powitanie.zip`). Numer NN odpowiada numerowi lekcji w całym kursie, co pozwala przypiąć archiwum jako osobny załącznik do danej lekcji na stronie kursu.
 
-Archiwa konsolowe zawierają kod programu; dotychczasowe archiwa Powitanie zawierają komplet źródeł i zasobów do projektu Gradle przygotowanego w lekcji 15. Rozpakuj ZIP i przenieś zawartość katalogu `src/` do własnego projektu, zachowując jego ustawienia Gradle. ZIP nie jest plikiem JAR do instalacji na serwerze.
+Archiwa konsolowe zawierają kod programu; dotychczasowe archiwa Powitanie zawierają komplet źródeł i zasobów do projektu Gradle przygotowanego w lekcji 15. Rozpakuj ZIP i przenieś zawartość katalogu `src/` do własnego projektu, zachowując jego ustawienia Gradle. ZIP nie jest plikiem JAR do instalacji na serwerze. Od lekcji 24 samodzielny SimpleWarpX zawiera własne skrypty Gradle i README; Wrapper przygotowuje uczeń zgodnie z instrukcją.
 
 ## Jak pracować z lekcją?
 

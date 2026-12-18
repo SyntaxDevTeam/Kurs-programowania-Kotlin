@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–23 (cały Poziom I, II oraz III i siedem pierwszych lekcji Poziomu IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–24 (całe Poziomy I–IV według planu 3.1). Pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -73,7 +73,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 21. **Światy, bloki i teleportacja.** `World`, `Location`, bezpieczne teleporty, spawn, domy i warpy. *Dokument dostępny. Poziom IV — lekcja 5 (21).*
 22. **Scheduler, wydajność i wątki.** Zadania opóźnione/cykliczne w modelu Spigot, co musi działać na głównym wątku, czego nie robić przy I/O. *Dokument dostępny. Poziom IV — lekcja 6 (22).*
 23. **Trwałe dane pluginu.** YAML/JSON, ścieżki plików, zapis i odczyt, obsługa błędów i ochrona przed utratą danych. *Dokument dostępny. Poziom IV — lekcja 7 (23).*
-24. **Projekt etapowy: kompletny plugin Spigot.** Np. SimpleWarpX: komendy, uprawnienia, eventy, konfiguracja, zapis danych, test po restarcie i podstawowy README.
+24. **Projekt etapowy: kompletny plugin Spigot.** Np. SimpleWarpX: komendy, uprawnienia, eventy, konfiguracja, zapis danych, test po restarcie i podstawowy README. *Dokument dostępny. Poziom IV — lekcja 8 (24). Zakończenie Poziomu IV.*
 
 ## Poziom V — Przejście na Paper i bardziej zaawansowane pluginy (lekcje 25–31)
 
@@ -142,4 +142,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–23. **Poziomy I, II i III są kompletne. Poziom IV — Praktyczne pluginy Spigot: 7/8 lekcji; lekcje 24–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji:** przygotowane: plan, lekcje 1–24. **Poziomy I, II, III i IV są kompletne (24/36 lekcji); lekcje 25–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
