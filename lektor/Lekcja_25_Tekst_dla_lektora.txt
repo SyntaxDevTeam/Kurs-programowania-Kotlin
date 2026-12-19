@@ -1,0 +1,96 @@
+Kotlin od zera — od pierwszego programu do profesjonalnych pluginów Minecraft.
+Poziom piąty. Przejście na Paper i bardziej zaawansowane pluginy. Lekcja pierwsza, czyli dwudziesta piąta lekcja całego kursu. Migracja ze Spigota na Paper.
+
+Witaj! Zanim otworzysz projekt, wyobraź sobie krótką rozmowę z graczem. Wczoraj mógł wpisać komendę teleportacji na rynek i spokojnie rozejrzeć się po okolicy. Dziś twierdzi, że wystarczy drobny ruch, a odliczanie znika. W międzyczasie administracja zmieniła silnik serwera, a Ty przygotowałaś nową wersję pluginu. Od czego zaczniesz?
+
+Pewnie masz ochotę od razu zajrzeć do kodu odpowiedzialnego za ruch. Zatrzymajmy się jednak na chwilę. Co dokładnie gracz rozumie przez drobny ruch? Obrót głowy? Mały krok na środku bloku? A może stał tuż przy krawędzi i przekroczył ją o kilka centymetrów? Każda z tych odpowiedzi podpowiada inny test.
+
+W poprzedniej lekcji stworzyłaś Simple Warp X w wersji jeden kropka zero kropka zero. Dziś przygotujesz wydanie jeden kropka jeden kropka zero. Zachowamy komendy, uprawnienia, ustawienia, zapisane punkty i reguły teleportacji. Wykorzystamy jedną dodatkową możliwość Paper. Dzięki temu łatwo będzie sprawdzić, czy ta mała zmiana przyniosła oczekiwany rezultat.
+
+Zacznijmy od dwóch miejsc, w których pracujesz. W pierwszym masz otwarty projekt w IntelliJ. Kiedy wpisujesz nazwę zmiennej reprezentującej gracza i stawiasz kropkę, edytor podpowiada dostępne metody. Potrafi to zrobić nawet wtedy, gdy serwer jest wyłączony. Zna klasy i metody z biblioteki, którą Gradle pobrał dla projektu. Mówimy o interfejsie programistycznym, w skrócie, a pe i.
+
+W drugim miejscu działa serwer. To on utrzymuje świat gry, przyjmuje komendy i wywołuje Twój kod. Skompilowany plugin trafia do niego jako plik jar. Po uruchomieniu korzysta jeszcze z osobnego katalogu z ustawieniami i zapisanymi warpami.
+
+Możesz więc zmienić silnik i nadal używać tego samego pliku pluginu. Możesz również zmienić bibliotekę w projekcie, ale dopóki nie zbudujesz i nie zainstalujesz nowego pliku, gracze nie zobaczą efektów Twojej pracy.
+
+Spigot i Paper mają wiele wspólnych elementów. Na obu platformach ze zdarzenia ruchu odczytasz gracza. Paper pozwala dodatkowo zapytać zdarzenie wprost, czy gracz zmienił blok. Metoda nazywa się has changed block. Zapamiętaj jej sens. Za chwilę sprawdzimy, kiedy odpowiedź powinna być twierdząca.
+
+Przygotuj kartę testów z archiwum lekcji. Przeprowadzimy cztery próby, oznaczone kolejnymi literami alfabetu.
+
+W próbie A używasz Spigota i pluginu z lekcji dwudziestej czwartej. W próbie B zmienisz tylko serwer na Paper. W próbie C zbudujesz projekt z biblioteką Paper, zachowując poprzedni sposób sprawdzania ruchu. Dopiero w próbie D uprościsz warunek w kodzie.
+
+Po co tyle etapów? Gdy coś wcześniej działało, a po zmianie przestało, mówimy o regresji. Jeśli zauważysz problem już w próbie B, będziesz wiedziała, że nowy warunek ruchu nie mógł go spowodować. Jeszcze go przecież nie napisałaś.
+
+Do wszystkich prób użyj tej samej wersji Minecrafta. Jeden kropka dwadzieścia jeden kropka jedenaście. Pracuj na serwerze testowym. Zapisz nazwę i numer buildu silnika oraz wersję pluginu.
+
+Przygotuj płaski kamienny plac. Zostaw nad nim przynajmniej dwa bloki powietrza. Stań na środku i jako operatorka wykonaj komendę ukośnik, es wu iks, set, rynek. Poczekaj na potwierdzenie. Komunikat o trwającym zapisie mówi tylko, że operacja się rozpoczęła.
+
+Odejdź kilka bloków. Sprawdź listę punktów i wpisz ukośnik, es wu iks, go, rynek. Przy dwudziestu tickach na sekundę i domyślnej konfiguracji powinnaś poczekać około trzech sekund. Sprawdź, gdzie się znalazłaś. Powtórz próbę z obrotem głowy, a potem z przejściem na sąsiedni blok. Zapisz, jaki komunikat zobaczyłaś i gdzie stałaś po upływie czasu.
+
+Zatrzymaj serwer poleceniem stop. Poczekaj, aż proces się zakończy. Teraz wykonaj pełną kopię katalogu testowego. Zachowaj ją jako stan początkowy i przygotuj drugą kopię do pracy.
+
+Pamiętasz, jak opisaliśmy punkt docelowy? Oprócz współrzędnych przechowujemy unikalny identyfikator świata. Świeżo wygenerowany świat może mieć dokładnie tę samą nazwę, a jednak inny identyfikator. W takiej sytuacji zobaczysz rynek na liście, ale plugin nie znajdzie świata, do którego powinien Cię przenieść. Dlatego zachowaj całe światy wraz z plikami identyfikatorów oraz katalog danych pluginu.
+
+Przechodzimy do próby B. Pobierz Paper dla tej samej wersji gry. W kopii roboczej zastąp plik silnika. Nowy plik umieść w głównym katalogu serwera. W folderze plugins zostaw dotychczasowe wydanie Simple Warp X. Sprawdź wersję środowiska uruchomieniowego. Korzystamy z zestawu narzędzi w wersji dwudziestej pierwszej.
+
+W artykule znajdziesz polecenie uruchomienia z jednym gigabajtem pamięci początkowej i limitem dwóch gigabajtów. Po uruchomieniu sprawdź nazwę silnika i komunikat o gotowości pluginu. Jeśli zapisałaś tylko rynek, oczekujesz jednego punktu. Jeżeli wcześniej miałaś więcej warpów, porównaj liczbę ze swoim zapisem z próby A.
+
+Wróć na plac. Powtórz testy bez wprowadzania zmian w kodzie. Jeżeli coś się nie zgadza, zatrzymaj się na tym etapie. Sprawdź, czy uruchomiłaś właściwy katalog, czy dane zostały odczytane i czy świat jest dostępny.
+
+To dobre miejsce na krótką przerwę. Masz już za sobą zmianę silnika. Teraz zajmiemy się projektem w edytorze.
+
+Do próby C otwórz kopię projektu z poprzedniej lekcji. W skrypcie budowania zmienimy adres repozytorium i współrzędne biblioteki. Repozytorium wskazuje, gdzie Gradle ma szukać. Współrzędne mówią, czego szukać. Składają się z grupy, nazwy biblioteki oraz wersji.
+
+W artykule masz kompletny skrypt. Usuń poprzedni wpis Spigota, wstaw repozytorium Paper i wybierz bibliotekę Paper a pe i. Dla naszej wersji gry numer zależności kończy się oznaczeniem er zero kropka jeden, snapshot. Aktualizacje biblioteki mogą zachowywać to oznaczenie, dlatego oddzielnie zapisujesz numer uruchomionego buildu serwera.
+
+Pozostaw zakres compile only. Kompilator potrzebuje informacji o dostępnych metodach, a podczas gry zapewnia je serwer. Gdybyś dopisała drugie a pe i, mogłabyś otrzymać dwie klasy o identycznej nazwie i różnych zestawach metod.
+
+Bibliotekę standardową Kotlina zachowujemy w zakresie implementation. Narzędzie Shadow dołączy ją do pliku z końcówką all. Używamy Kotlina dwa kropka trzy kropka dwadzieścia. Gradle i Shadow mają w tym projekcie numer dziewięć kropka trzy kropka zero. Są to osobne narzędzia.
+
+Zmień wersję projektu na jeden kropka jeden kropka zero. Powtórz tę zmianę w polu version w pliku plugin, z rozszerzeniem igrek em el. Gradle wykorzystuje numer w nazwie pliku, a serwer odczytuje numer zapisany w środku. W tym projekcie sama pilnujesz, żeby wartości się zgadzały.
+
+Obok znajduje się pole określające wersję interfejsu serwera. Pozostaw tam jeden kropka dwadzieścia jeden kropka jedenaście. Pozostaw też nazwę pluginu, klasę główną, komendę, alias i uprawnienia.
+
+Nadal korzystamy z klasycznego sposobu ładowania pluginów Bukkit. Paper obsługuje również odrębny format manifestu i własny mechanizm przygotowania bibliotek podczas ładowania. Nasza zmiana tego nie wymaga. Zachowujemy dotychczasową rejestrację komend.
+
+Odśwież projekt Gradle. Jeśli korzystasz z samodzielnego archiwum, przygotuj Wrapper zgodnie z artykułem. Możesz też użyć kompletnego zestawu plików z lekcji piętnastej po sprawdzeniu wersji. Uruchom zadania clean i build. Pierwsze usuwa poprzednie wyniki budowania w projekcie. Drugie przygotowuje nowe pliki.
+
+W katalogu build, a następnie libs, wybierz plik z końcówką all. Sprawdź, czy zawiera manifest, konfigurację, klasę główną i bibliotekę standardową Kotlina. Zatrzymaj serwer, odłóż stary plik poza folder plugins i zainstaluj nowy. Powtórz testy. Zachowaj kopię tego wydania w osobnym katalogu, bo za chwilę zbudujesz plik o identycznej nazwie.
+
+Dotarłaś do próby D. Wróćmy do pytania gracza. Wyobraź sobie, że Twoja współrzędna iks zmienia się z dziesięciu i dwudziestu setnych na dziesięć i dziewięćdziesiąt pięć setnych. Pokonałaś trzy czwarte bloku, ale nadal jesteś w bloku numer dziesięć. Teraz robisz krok o sześć setnych i docierasz do jedenastu i jednej setnej. Krok był znacznie krótszy, jednak znalazłaś się w bloku jedenastym.
+
+Podobnie jest w okolicy zera. Pozycja minus jedna setna należy do bloku minus jeden. Pozycja plus jedna setna należy do bloku zero. Dlatego tak ważne jest zaokrąglanie w dół.
+
+W poprzedniej wersji porównywałaś świat oraz trzy współrzędne bloków. Otwórz klasę Warp Listener. Zostaw sprawdzenie, czy gracz czeka na teleportację. Gdy nie czeka, od razu kończymy obsługę. W przeciwnym razie użyj metody has changed block. Wybieramy ją, ponieważ uwzględnia zmianę bloku i świata. Podobnie nazwana metoda has changed position odpowiada na szersze pytanie. Zauważy również drobne przesunięcie wewnątrz tego samego bloku.
+
+Kiedy warunek jest spełniony, usługa usuwa oczekujące zadanie i informuje gracza. Gracz nadal może iść. Zatrzymałaś odliczanie. Samo zdarzenie ruchu pozostaje bez zmian. Listener obserwuje wynik na priorytecie monitor i pomija zdarzenia już anulowane.
+
+Inna teleportacja, śmierć i wyjście z serwera wciąż mają osobne procedury obsługi. Przed własną teleportacją usługa usuwa wpis oczekującego zadania. Gdy serwer zgłosi zdarzenie tej teleportacji, listener nie znajdzie już zadania do anulowania.
+
+Możesz teraz zapytać, po co w klasie Warp Service zostaje dodatkowe porównanie pozycji. Zrób eksperyment myślowy. W pierwszej sekundzie wychodzisz na sąsiedni blok. W drugiej wracasz. W trzeciej sprawdzamy, gdzie stoisz. Gdybyśmy sprawdzali tylko początek i koniec, wszystko wyglądałoby prawidłowo. Zdarzenie pozwala zauważyć także to, co wydarzyło się po drodze. Końcowa kontrola dodatkowo sprawdza aktualny stan tuż przed przeniesieniem.
+
+Zbuduj i zainstaluj wersję końcową. W samodzielnym projekcie znajdziesz sześć plików z kodem. Klasa główna uruchamia plugin. Warp Command sprawdza polecenia. Warp Point opisuje miejsce. Warp Store zajmuje się trwałym zapisem. Warp Service koordynuje operacje. Warp Listener reaguje na zdarzenia. Z tych sześciu plików zmieniłaś tylko ostatni.
+
+Żeby ułatwić obserwację, możesz tymczasowo wydłużyć oczekiwanie z trzech do ośmiu sekund. Przy dwudziestu tickach na sekundę daje to sto sześćdziesiąt ticków. Dozwolony zakres wynosi od jednej do trzydziestu sekund. Po zmianie konfiguracji użyj podkomendy reload i rozpocznij nowe odliczanie. Zadanie zaplanowane wcześniej zachowuje swój termin. Podkomenda odświeża ustawienia. Wymiana kodu wymaga ponownego zbudowania pliku i pełnego restartu.
+
+Teraz czas na testy. Każdą próbę zacznij osobno. Stań nieruchomo, potem sprawdź obrót głowy, drobne przesunięcie, przekroczenie granicy i powrót. Pomocny będzie ekran pod klawiszem ef trzy. Obserwuj współrzędne bloku, w którym znajdują się Twoje stopy.
+
+Spróbuj anulować to samo odliczanie dwa razy. Rozpocznij kolejne i ponownie wydaj polecenie przejścia na rynek. Sprawdź, czy powstaje tylko jedno zadanie. Przetestuj również teleportację przez operatora, wyjście z gry i śmierć na postaci testowej.
+
+Sprawdź komendy na koncie bez uprawnień administracyjnych i w konsoli. Wypróbuj podpowiadanie nazw. Rozróżnij brak argumentu, niedozwolone znaki i poprawną nazwę nieistniejącego punktu. Utwórz sklep, poczekaj na potwierdzenie, uruchom serwer ponownie i sprawdź listę. Usuń sklep i ponów próbę. Rynek powinien pozostać. Test uszkodzonego pliku wykonuj wyłącznie na dodatkowej kopii, którą możesz przywrócić.
+
+Na koniec poproś drugą osobę, żeby w trakcie odliczania umieściła kamień dokładnie w miejscu docelowym, na wysokości stóp. Usługa powinna ponownie sprawdzić cel i odmówić przeniesienia. Usuń przeszkodę i porównaj wynik. Pamiętaj, że punkt może być niedostępny także wtedy, gdy fragment świata zawierający cel nie jest załadowany. Zmieniaj jeden warunek naraz.
+
+Jeżeli pojawi się błąd, najpierw ustal, kiedy wystąpił. Podczas pobierania zależności sprawdź adres repozytorium i wersję biblioteki. Gdy kompilator nie rozpoznaje metody, zajrzyj do raportu zależności. Jeśli problem występuje dopiero przy ruchu gracza, porównaj wersję działającego silnika z biblioteką projektu. Poszukaj w logu pierwszego wiersza prowadzącego do Twojej klasy. Ostrzeżenie o przestarzałym Chat Color zachowaj do następnego spotkania.
+
+W dokumentacji rozdziel platformę, dla której przygotowałaś plugin, od konfiguracji, które rzeczywiście sprawdziłaś. Wydanie jeden kropka jeden kropka zero wymaga Paper. Nie przypisuj mu zgodności z Folią na podstawie prób na Paper. Sposób planowania zadań i dostępu do świata wymaga tam osobnej analizy.
+
+Przećwicz też powrót do stanu początkowego. Zachowaj logi, zatrzymaj kopię roboczą i przywróć cały zestaw z próby A do pustego katalogu. Sprawdź wersję, listę i teleportację. Zmiany wprowadzone po wykonaniu kopii nie znajdą się w przywróconym stanie.
+
+Czeka na Ciebie osiem zadań i dwanaście pytań. Rozpoznasz numery wersji, poprawisz zależności, przeanalizujesz położenia po obu stronach granicy i napiszesz własną funkcję logiczną. Następnie rozbudujesz komunikat startowy, wypróbujesz zbyt czuły warunek ruchu i zbadasz niedostępny rynek. W ostatnim zadaniu samodzielnie udokumentujesz migrację. Zapisz własne obserwacje, nawet jeśli odbiegają od przewidywań.
+
+Dzisiaj nauczyłaś się rozdzielać zmianę silnika, zmianę biblioteki i zmianę kodu. Wiesz już, jak zamienić krótkie zgłoszenie gracza w doświadczenie, które możesz powtórzyć.
+
+W drugiej lekcji poziomu piątego, czyli dwudziestej szóstej lekcji kursu, zajmiemy się komunikatami nowej generacji. Poznasz Adventure, komponenty tekstowe i Mini Message. Sprawdzimy, jak oddzielić formatowanie administratora od treści podawanej przez gracza.
+
+Do usłyszenia.

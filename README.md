@@ -75,6 +75,10 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 **Poziom IV — Praktyczne pluginy Spigot: ukończony (8/8 lekcji).**
 
+### Poziom V — Przejście na Paper i bardziej zaawansowane pluginy
+
+- [Lekcja 1 (25) — Migracja Spigot na Paper](lekcje/25_MIGRACJA_SPIGOT_NA_PAPER.md) — SimpleWarpX 1.1.0, Paper API, obsługa ruchu, testy regresji, zgodność i powrót do kopii, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_25_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.1.0](projekty/25_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
