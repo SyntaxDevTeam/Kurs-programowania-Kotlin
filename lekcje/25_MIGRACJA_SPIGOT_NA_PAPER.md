@@ -3,11 +3,9 @@
 **Poziom:** V — Przejście na Paper i bardziej zaawansowane pluginy  
 **Lekcja:** 1 z 7 w Poziomie V (25 z 36 w całym kursie)  
 **Temat:** przenoszenie SimpleWarpX na Paper, zależności, obsługa ruchu i testy regresji  
-**Czas:** 90–120 minut, najlepiej w dwóch spotkaniach  
-**Potrzebujesz:** IntelliJ IDEA, JDK 21, Gradle 9.3.0, Minecraft 1.21.11, lokalny Spigot i Paper 1.21.11, konta gracza i operatora do prób  
+**Czas:** 120–180 minut, najlepiej w dwóch spotkaniach (90–120 minut przy gotowym środowisku testowym)  
+**Potrzebujesz:** IntelliJ IDEA, JDK 21, Gradle 9.3.0 (Wrapper w gotowym projekcie), Minecraft 1.21.11, lokalny Spigot i Paper 1.21.11, dostęp do sieci przy pierwszym budowaniu, konta gracza i operatora do prób  
 **Wymagana wiedza:** lekcje 14–24, zwłaszcza zdarzenia, zadania opóźnione, uprawnienia i zapis danych
-
-[Poprzednia lekcja](24_PROJEKT_ETAPOWY_KOMPLETNY_PLUGIN_SPIGOT.md) · [Punkt wyjścia — ZIP 1.0.0](../projekty/24_simplewarpx.zip) · [Gotowy projekt — ZIP 1.1.0](../projekty/25_simplewarpx.zip) · [Tekst dla lektora](../lektor/Lekcja_25_Tekst_dla_lektora.txt)
 
 ## 1. Co dziś zbudujemy?
 
@@ -199,16 +197,18 @@ Nadal korzystamy z klasycznego mechanizmu pluginów Bukkit obsługiwanego przez 
 
 ## 8. Budowanie i wymiana JAR-a
 
-W IntelliJ IDEA odśwież projekt Gradle. Teraz pozostaw jeszcze stary `WarpListener.kt`. W katalogu projektu, przy zainstalowanym Gradle 9.3.0, przygotuj Wrapper. Jest to zestaw skryptów pozwalający uruchamiać ustaloną wersję Gradle. Archiwa kursowe go nie zawierają.
+W IntelliJ IDEA odśwież projekt Gradle. Teraz pozostaw jeszcze stary `WarpListener.kt`. Wrapper to zestaw skryptów pozwalający uruchamiać ustaloną wersję Gradle bez osobnej instalacji. W gotowym archiwum lekcji 25 znajduje się kompletny Wrapper 9.3.0. Jeżeli wykonujesz migrację na podstawie projektu z lekcji 24, który go nie zawiera, skopiuj z archiwum lekcji 25 pliki `gradlew`, `gradlew.bat` i cały katalog `gradle/wrapper/`. Nie kopiuj kodu listenera z nowej wersji — przed próbą C powinien pozostać bez zmian.
+
+Jeżeli chcesz zamiast tego wygenerować Wrapper samodzielnie, możesz użyć zainstalowanego Gradle 9.3.0:
 
 ```bash
 gradle --version
 gradle wrapper --gradle-version 9.3.0
 ```
 
-Jeżeli masz już kompletny Wrapper z lekcji 15, możesz go przenieść razem z katalogiem `gradle/wrapper/` i sprawdzić wersję. Nie musisz generować go ponownie.
+W IntelliJ IDEA w ustawieniach Gradle wybierz dystrybucję z pliku `gradle-wrapper.properties` i JVM w wersji 21. Pierwsze uruchomienie Wrappera może pobrać dystrybucję Gradle i zależności projektu; dołączony Wrapper sprawdza sumę SHA-256 pobieranej dystrybucji. W następnych krokach korzystamy już z jego skryptów.
 
-Linux i macOS
+Linux i macOS (jeżeli program rozpakowujący nie zachował prawa do wykonania, jednorazowo użyj `chmod +x gradlew`):
 
 ```bash
 ./gradlew --version
@@ -258,6 +258,42 @@ Wyobraź sobie przejście wzdłuż osi X. Świat, Y i Z pozostają bez zmian.
 | −0,01 | 0,01 | −1 → 0 | tak | tak |
 
 Odległość w drugim wierszu jest większa niż w trzecim. Mimo to dopiero w trzecim przekraczasz granicę. Dla liczb ujemnych obowiązuje zaokrąglenie w dół. Blok −1 obejmuje wartości od −1 włącznie do zera bez zera. Zamiana przez `toInt()` obcięłaby część ułamkową i dla −0,01 dałaby błędne zero.
+
+### Przykład samodzielny — kiedy naprawdę przekraczasz granicę bloku?
+
+Uruchom poniższy program bez serwera Minecraft. Funkcja `floor` z biblioteki standardowej Kotlina zaokrągla liczbę w dół, a `toInt()` zamienia wynik na liczbę całkowitą. Dzięki temu możemy odtworzyć sposób wyznaczania indeksu bloku dla jednej osi.
+
+```kotlin-run
+import kotlin.math.floor
+
+fun indeksBloku(x: Double): Int = floor(x).toInt()
+
+fun porownajBloki(przed: Double, po: Double) {
+    val pierwszy = indeksBloku(przed)
+    val drugi = indeksBloku(po)
+    println("$pierwszy -> $drugi: ${pierwszy != drugi}")
+}
+
+fun main() {
+    porownajBloki(10.20, 10.20)
+    porownajBloki(10.20, 10.95)
+    porownajBloki(10.95, 11.01)
+    porownajBloki(-0.01, 0.01)
+}
+```
+
+Wynik:
+
+```text
+10 -> 10: false
+10 -> 10: false
+10 -> 11: true
+-1 -> 0: true
+```
+
+Obserwujesz różnicę między zmianą współrzędnej a zmianą bloku. Pierwsze dwa przejścia nie przerywają odliczania, dwa następne powinny je przerwać. Zmień wartości w wywołaniach i sprawdź zachowanie wokół innych granic, np. 20 i −1. To uproszczony model jednej osi; rzeczywisty serwer uwzględnia trzy osie oraz świat.
+
+### Wykorzystanie Paper API w projekcie
 
 W Paper możesz wybrać `hasChangedPosition()` lub `hasChangedBlock()`. Pierwsza metoda reaguje także na zmianę pozycji w obrębie bloku. Druga odpowiada dotychczasowej regule. Wariant `hasExplicitlyChangedBlock()` pomija ewentualną zmianę świata. Chcemy zachować sprawdzenie świata.
 
@@ -321,18 +357,51 @@ W `WarpService.go` wciąż znajduje się taki fragment zadania opóźnionego.
 
 Zdarzenie porównuje początek i koniec **jednego ruchu**. Zadanie porównuje pozycję z chwili wpisania komendy z pozycją **na końcu odliczania**. Wyjdź na sąsiedni blok i wróć przed upływem trzech sekund. Sam końcowy warunek uznałby, że gracz stoi we właściwym miejscu. Listener zdążył jednak anulować zadanie już przy pierwszym przejściu. Właśnie dlatego w testach uwzględnimy powrót.
 
+#### Przykład samodzielny — powrót na początkowy blok
+
+Lista zawiera indeksy bloku zajmowanego przez gracza w kolejnych chwilach. Porównamy dwa sposoby wykrywania ruchu. Pierwszy bierze pod uwagę tylko pozycje skrajne, drugi każdy kolejny krok.
+
+```kotlin-run
+fun main() {
+    val bloki = listOf(10, 11, 10)
+
+    val innyBlokNaKoncu = bloki.first() != bloki.last()
+    var przekroczonoGranice = false
+
+    for (i in 1 until bloki.size) {
+        if (bloki[i - 1] != bloki[i]) {
+            przekroczonoGranice = true
+            break
+        }
+    }
+
+    println("Inny blok na koncu: $innyBlokNaKoncu")
+    println("Przekroczono granice: $przekroczonoGranice")
+}
+```
+
+Wynik:
+
+```text
+Inny blok na koncu: false
+Przekroczono granice: true
+```
+
+Pętla wykryła pierwsze przejście z bloku 10 na 11, nawet jeśli gracz wrócił na blok 10. Działa to podobnie do listenera, który reaguje w chwili ruchu. Nie zastępuj jednak listenera taką listą: na serwerze wystarczy od razu anulować oczekujące zadanie.
+
 A co z własną teleportacją? Na początku zadania `pending.remove(uuid)` usuwa wpis. Gdy `online.teleport(...)` wywoła zdarzenie teleportacji, `cancel` nie znajdzie już zadania tego gracza. Wynik teleportacji decyduje o wysłaniu wiadomości o sukcesie lub niepowodzeniu.
 
 Zbuduj projekt ponownie i zainstaluj wynik jak w punkcie 8. Dopiero teraz kod wywołuje metodę charakterystyczną dla Paper. Uruchomienie pluginu bez błędu nie wystarcza do potwierdzenia obecności tej metody. Aby do niej dojść, musisz rozpocząć odliczanie i wywołać ruch.
 
 ## 10. Co zawiera gotowy projekt?
 
-[Pobierz samodzielny projekt Gradle SimpleWarpX 1.1.0](../projekty/25_simplewarpx.zip). Rozpakuj go w pustym folderze. Wszystkie klasy znajdują się w `src/main/kotlin/pl/nauka/simplewarpx/`.
+Pobierz załączony do lekcji samodzielny projekt Gradle SimpleWarpX 1.1.0. Rozpakuj całe archiwum w pustym folderze i otwórz go w IntelliJ IDEA. Wszystkie klasy znajdują się w `src/main/kotlin/pl/nauka/simplewarpx/`.
 
 | Plik | Odpowiedzialność |
 |---|---|
 | `settings.gradle.kts` | Ustala nazwę projektu SimpleWarpX |
 | `build.gradle.kts` | Dobiera narzędzia, zależności i buduje JAR |
+| `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Pozwalają uruchomić Gradle 9.3.0 i zweryfikować pobieraną dystrybucję |
 | `SimpleWarpX.kt` | Wczytuje dane, rejestruje komendę i listener, wysyła komunikaty, zatrzymuje usługę |
 | `WarpCommand.kt` | Sprawdza nadawcę, uprawnienia, argumenty i podpowiada nazwy |
 | `WarpPoint.kt` | Opisuje cel, porównuje bloki i zawiera funkcję walidacji nazwy |

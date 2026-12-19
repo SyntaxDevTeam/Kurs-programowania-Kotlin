@@ -53,13 +53,15 @@ Obok znajduje się pole określające wersję interfejsu serwera. Pozostaw tam j
 
 Nadal korzystamy z klasycznego sposobu ładowania pluginów Bukkit. Paper obsługuje również odrębny format manifestu i własny mechanizm przygotowania bibliotek podczas ładowania. Nasza zmiana tego nie wymaga. Zachowujemy dotychczasową rejestrację komend.
 
-Odśwież projekt Gradle. Jeśli korzystasz z samodzielnego archiwum, przygotuj Wrapper zgodnie z artykułem. Możesz też użyć kompletnego zestawu plików z lekcji piętnastej po sprawdzeniu wersji. Uruchom zadania clean i build. Pierwsze usuwa poprzednie wyniki budowania w projekcie. Drugie przygotowuje nowe pliki.
+Odśwież projekt Gradle. W gotowym archiwum tej lekcji znajdziesz już kompletny Gradle Wrapper w wersji dziewięć kropka trzy kropka zero. Jeśli pracujesz na źródłach z lekcji dwudziestej czwartej, skopiuj z nowego archiwum dwa skrypty Wrappera i cały katalog jego konfiguracji, pozostawiając stary kod sprawdzający ruch. Nie musisz instalować Gradle osobno. Przy pierwszym uruchomieniu Wrapper pobierze wybraną dystrybucję i sprawdzi jej sumę kontrolną. W ustawieniach edytora wybierz środowisko J D K dwadzieścia jeden. Uruchom zadania clean i build. Pierwsze usuwa poprzednie wyniki budowania w projekcie. Drugie przygotowuje nowe pliki.
 
 W katalogu build, a następnie libs, wybierz plik z końcówką all. Sprawdź, czy zawiera manifest, konfigurację, klasę główną i bibliotekę standardową Kotlina. Zatrzymaj serwer, odłóż stary plik poza folder plugins i zainstaluj nowy. Powtórz testy. Zachowaj kopię tego wydania w osobnym katalogu, bo za chwilę zbudujesz plik o identycznej nazwie.
 
 Dotarłaś do próby D. Wróćmy do pytania gracza. Wyobraź sobie, że Twoja współrzędna iks zmienia się z dziesięciu i dwudziestu setnych na dziesięć i dziewięćdziesiąt pięć setnych. Pokonałaś trzy czwarte bloku, ale nadal jesteś w bloku numer dziesięć. Teraz robisz krok o sześć setnych i docierasz do jedenastu i jednej setnej. Krok był znacznie krótszy, jednak znalazłaś się w bloku jedenastym.
 
 Podobnie jest w okolicy zera. Pozycja minus jedna setna należy do bloku minus jeden. Pozycja plus jedna setna należy do bloku zero. Dlatego tak ważne jest zaokrąglanie w dół.
+
+W artykule znajdziesz samodzielny przykład, który możesz uruchomić bez serwera gry. Funkcja floor zaokrągla współrzędną w dół, a następnie zamieniamy wynik na liczbę całkowitą. Program porównuje indeksy bloków przed ruchem i po ruchu. Dla czterech przejść z naszego przykładu wypisze kolejno fałsz, fałsz, prawdę i prawdę. Zmień wartości współrzędnych i sprawdź, kiedy wynik się zmienia. W prawdziwym pluginie musimy uwzględnić wszystkie trzy osie i świat.
 
 W poprzedniej wersji porównywałaś świat oraz trzy współrzędne bloków. Otwórz klasę Warp Listener. Zostaw sprawdzenie, czy gracz czeka na teleportację. Gdy nie czeka, od razu kończymy obsługę. W przeciwnym razie użyj metody has changed block. Wybieramy ją, ponieważ uwzględnia zmianę bloku i świata. Podobnie nazwana metoda has changed position odpowiada na szersze pytanie. Zauważy również drobne przesunięcie wewnątrz tego samego bloku.
 
@@ -68,6 +70,8 @@ Kiedy warunek jest spełniony, usługa usuwa oczekujące zadanie i informuje gra
 Inna teleportacja, śmierć i wyjście z serwera wciąż mają osobne procedury obsługi. Przed własną teleportacją usługa usuwa wpis oczekującego zadania. Gdy serwer zgłosi zdarzenie tej teleportacji, listener nie znajdzie już zadania do anulowania.
 
 Możesz teraz zapytać, po co w klasie Warp Service zostaje dodatkowe porównanie pozycji. Zrób eksperyment myślowy. W pierwszej sekundzie wychodzisz na sąsiedni blok. W drugiej wracasz. W trzeciej sprawdzamy, gdzie stoisz. Gdybyśmy sprawdzali tylko początek i koniec, wszystko wyglądałoby prawidłowo. Zdarzenie pozwala zauważyć także to, co wydarzyło się po drodze. Końcowa kontrola dodatkowo sprawdza aktualny stan tuż przed przeniesieniem.
+
+Uruchom drugi samodzielny przykład z artykułu. Lista zawiera trzy indeksy bloków. Dziesięć, jedenaście i znów dziesięć. Porównanie pierwszego i ostatniego elementu zwróci fałsz, bo zaczynasz i kończysz na tym samym bloku. Pętla porównująca kolejne elementy wykryje jednak przekroczenie granicy i zwróci prawdę. W pluginie nie zapisujemy historii wszystkich ruchów. Wystarczy, że listener anuluje oczekujące zadanie już przy pierwszej zmianie bloku.
 
 Zbuduj i zainstaluj wersję końcową. W samodzielnym projekcie znajdziesz sześć plików z kodem. Klasa główna uruchamia plugin. Warp Command sprawdza polecenia. Warp Point opisuje miejsce. Warp Store zajmuje się trwałym zapisem. Warp Service koordynuje operacje. Warp Listener reaguje na zdarzenia. Z tych sześciu plików zmieniłaś tylko ostatni.
 

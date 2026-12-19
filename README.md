@@ -87,7 +87,7 @@ Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie u
 
 Każdy projekt referencyjny z osobnymi plikami źródłowymi udostępniamy jako **jedno archiwum ZIP** w katalogu `projekty/`, nazwane `NN_nazwa-projektu.zip` (np. `21_powitanie.zip`). Numer NN odpowiada numerowi lekcji w całym kursie, co pozwala przypiąć archiwum jako osobny załącznik do danej lekcji na stronie kursu.
 
-Archiwa konsolowe zawierają kod programu; dotychczasowe archiwa Powitanie zawierają komplet źródeł i zasobów do projektu Gradle przygotowanego w lekcji 15. Rozpakuj ZIP i przenieś zawartość katalogu `src/` do własnego projektu, zachowując jego ustawienia Gradle. ZIP nie jest plikiem JAR do instalacji na serwerze. Od lekcji 24 samodzielny SimpleWarpX zawiera własne skrypty Gradle i README; Wrapper przygotowuje uczeń zgodnie z instrukcją.
+Archiwa konsolowe zawierają kod programu; dotychczasowe archiwa Powitanie zawierają komplet źródeł i zasobów do projektu Gradle przygotowanego w lekcji 15. Rozpakuj ZIP i przenieś zawartość katalogu `src/` do własnego projektu, zachowując jego ustawienia Gradle. ZIP nie jest plikiem JAR do instalacji na serwerze. Od lekcji 24 samodzielny SimpleWarpX zawiera własne skrypty Gradle i README. W archiwum lekcji 24 uczeń przygotowuje Wrapper zgodnie z instrukcją. Od lekcji 25 samodzielne projekty zawierają kompletny Gradle Wrapper z sumą SHA-256 dystrybucji; wystarczy rozpakować ZIP i otworzyć cały projekt. Odnośniki do materiałów pozostają w README, a strona kursu udostępnia je niezależnie od treści artykułów.
 
 ## Jak pracować z lekcją?
 
