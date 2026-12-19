@@ -168,10 +168,10 @@
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_25.mp3": {
-    "audio_sha256": "bc8f6c3c158dfafaa47c5502a8d6dfd08cccce3076a8440add4e97da08e9e588",
+    "audio_sha256": "c81dbe5f4af94f24fed0f7fd84cf3ad3332401b6008a8eefaea0ed82a52cf901",
     "rate": "+15%",
     "source": "Lekcja_25_Tekst_dla_lektora.txt",
-    "source_sha256": "b98a09cf7cf29e575712dc65b30f14d6958e546f08478f0ac495df929612badc",
+    "source_sha256": "991c2c8838675fc521d1d14a3aa9e7844bf8a98f03c37697aa85d49703c0dcb7",
     "voice": "pl-PL-MarekNeural"
   }
 }
