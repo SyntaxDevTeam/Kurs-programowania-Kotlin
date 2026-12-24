@@ -1,0 +1,100 @@
+Kotlin od zera — od pierwszego programu do profesjonalnych pluginów Minecraft.
+Poziom piąty. Przejście na Paper i bardziej zaawansowane pluginy. Lekcja trzecia, czyli dwudziesta siódma lekcja całego kursu. Możliwości specyficzne dla Paper.
+
+Witaj! Wyobraź sobie, że przyglądasz się rozmowie na czacie z poziomu konsoli. Gracz pyta, czy punkt o nazwie rynek jeszcze istnieje. Otwierasz listę warpów. Na początku było ich kilka, teraz są ich dziesiątki. Przewijasz kolejne wiersze. W międzyczasie w konsoli pojawiają się następne wiadomości.
+
+Co by było, gdybyś mogła zapytać serwer o jeden konkretny punkt? Wpisujesz es wu iks info, spacja, check, spacja, rynek. Pierwszą część, czyli es wu iks info, zapisujesz razem. Odpowiedź brzmi, w rejestrze jest punkt rynek.
+
+Czy możesz już powiedzieć graczowi, że na pewno się tam przeniesie? Przypomnij sobie próbę z kamieniem, który można postawić w miejscu docelowym. Nazwa pozostaje w rejestrze. Tymczasem miejsce na stopy jest zajęte. Dlatego dzisiejsza komenda odpowie na pytanie o obecność punktu. Sprawdzenie bezpieczeństwa nadal będzie zadaniem usługi teleportacji.
+
+Przygotujemy Simple Warp X w wersji jeden kropka trzy kropka zero. Zajmiemy się poleceniami, inicjalizacją pluginu oraz zdarzeniem skoku gracza. Proponuję podzielić pracę na dwa spotkania. Najpierw przygotuj komendę i prześledź sposób jej rejestracji. Podczas drugiego spotkania uzupełnij listener, zbuduj całość i wykonaj próby na serwerze.
+
+Otwórz klasę Warp Command z poprzedniej lekcji. Zobacz, jak program wybiera czynność na podstawie pierwszego argumentu. W jednym miejscu znajduje się wybór podkomendy. Niżej, w osobnej funkcji, przygotowujesz podpowiedzi dla klawisza Tab. Gdy dodajesz nową podkomendę, musisz pamiętać o obu miejscach.
+
+Dotychczasowe polecenie es wu iks pozostanie bez zmian. Obok niego dodamy es wu iks info. Wykorzystamy do tego bibliotekę Brigadier, odpowiedzialną za analizowanie poleceń w Minecrafcie. Paper udostępnia narzędzia, dzięki którym zbudujesz własne drzewo polecenia.
+
+Weź kartkę. U góry napisz nazwę komendy. Obok dopisz słowo licznik. Taką odpowiedź chcemy otrzymać, gdy gracz wpisze samą nazwę i naciśnie Enter. Trochę niżej zapisz słowo check i połącz je linią z nazwą komendy. Jeśli gracz skończy w tym miejscu, wyświetlimy mu przykład użycia. Jeszcze niżej zapisz miejsce na nazwę punktu i połącz je ze słowem check. Teraz mamy drogę prowadzącą do sprawdzenia konkretnego warpa.
+
+Każde z tych miejsc nazywamy węzłem. Pierwszy węzeł naszej komendy jest jej korzeniem. Nazwa polecenia i słowo check to literały. Ustalamy ich dokładne brzmienie w kodzie. Ostatnie miejsce jest argumentem. Jedna osoba wpisze rynek, inna port. Obie przejdą tą samą drogą.
+
+W pierwszym samodzielnym programie przyjmujemy, że nazwa polecenia została już rozpoznana. Pozostałe słowa przekazujemy jako listę. Pusta lista oznacza licznik. Samo check prowadzi do instrukcji. Po dodaniu słowa rynek zobaczymy informację, że mamy sprawdzić rynek. Jeszcze jedno słowo, extra, daje błąd składni.
+
+Zatrzymaj się na wywołaniu, które pobiera pierwszy element listy. Gdyby lista była pusta, takie wywołanie mogłoby się nie udać. Dlaczego tutaj działa? Wybór rozpoczynamy od sprawdzenia pustej listy. Jeśli jest pusta, pierwsza gałąź od razu daje wynik. Pozostałych warunków już nie sprawdzamy.
+
+Wróć teraz do projektu. Przygotuj kopię wersji jeden kropka dwa kropka zero. Zapisz dotychczasową listę warpów. Przed zmianami na serwerze testowym zatrzymaj go i odłóż poprzedni plik jar oraz kopię danych. Gotowy projekt do tej lekcji możesz otworzyć w osobnym katalogu i porównywać ze swoją wersją.
+
+Znajdź w klasie głównej metodę on enable. Na początku przygotowujemy konfigurację, później tworzymy usługę warpów. Jeżeli wczytanie danych się nie powiedzie, plugin zapisze błąd i zakończy pracę. Jeśli wszystko pójdzie dobrze, będziemy mieć gotowy obiekt usługi.
+
+Wyobraź sobie teraz dwa zeszyty z listą tych samych miejsc. Jedna osoba dopisuje port w swoim zeszycie. Druga zagląda do własnej kopii i mówi, że portu nie ma. Tak mogłoby się stać, gdyby każda komenda tworzyła osobną usługę i wczytała listę tylko przy starcie. Dlatego obie komendy oraz listener otrzymają tę samą instancję. Kiedy pierwsza komenda zakończy zapis nowego punktu, druga będzie mogła go odszukać.
+
+Cykl życia pluginu to kolejne etapy jego działania. Podczas ładowania nie wszystkie elementy serwera muszą być gotowe. Przy włączaniu tworzymy usługę i podłączamy obsługę zdarzeń. Przy wyłączaniu zatrzymujemy pracę usługi. Paper udostępnia też menedżer zdarzeń cyklu życia. Za jego pomocą możemy wskazać, co ma się wydarzyć, kiedy serwer będzie zbierał komendy.
+
+Rozdziel w myślach dwie chwile. W pierwszej serwer poznaje budowę komendy. W drugiej gracz ją wpisuje i pyta o aktualną liczbę punktów. Gdybyśmy policzyli je tylko w pierwszej chwili, licznik mógłby pokazywać nieaktualną wartość. Z drugiej strony, przy każdej przebudowie drzewa nie chcemy od nowa otwierać danych i uruchamiać kolejnej usługi.
+
+Przejdź do krótkiego fragmentu z metodą literal. Podajemy w niej nazwę komendy bez ukośnika. Następna metoda, requires, przyjmuje warunek. W naszym przypadku nadawca musi mieć uprawnienie do korzystania z pluginu. Sprawdzamy je na początku drzewa, dzięki czemu dotyczy także dalszej gałęzi. Samo ukrycie podpowiedzi byłoby niewystarczające. Osoba znająca składnię może przecież wpisać całe polecenie ręcznie.
+
+Metoda executes przyjmuje kod, który ma się wykonać, jeśli użytkownik zakończy polecenie właśnie tutaj. Do tego kodu trafia kontekst wykonania. Z niego odczytujemy źródło polecenia, a ze źródła nadawcę.
+
+Przy poleceniu wpisanym przez gracza nadawca i wykonawca zwykle są tą samą osobą. Minecraft pozwala jednak wykonywać polecenia w kontekście innego obiektu. W naszej komendzie pytamy o uprawnienia nadawcy i jemu wysyłamy wynik. Dzięki temu możesz korzystać z licznika w konsoli. Nie próbujemy zamieniać konsoli w obiekt gracza.
+
+Ostatnim wyrażeniem funkcji wykonującej polecenie jest liczba całkowita. W naszym projekcie jeden oznacza udany odczyt. Wartość zero zwracamy między innymi wtedy, gdy brakuje punktu. Gracz widzi wiadomość przygotowaną przez funkcję tell. Samo zwrócenie liczby zero nie wyświetli mu wyjaśnienia.
+
+Jeżeli edytor nie rozpoznaje stałej oznaczającej pojedynczy sukces, sprawdź importy. Nazwa Command występuje zarówno w starszej obsłudze komend, jak i w Brigadierze. W nowej klasie użyj wersji z pakietu Brigadiera. Starą klasę pozostaw bez zmian. Z kolei Commands w liczbie mnogiej pochodzi z Paper i pomaga tworzyć kolejne węzły.
+
+Po słowie check oczekujemy jednego słowa z nazwą. W kodzie oznaczymy argument angielskim słowem name. Przy odczycie musimy posłużyć się tym samym kluczem. Spójrz na trzy przykłady. Rynek zapisany wielkimi literami zostanie zamieniony na małe litery. Litera a, kropka i litera be mogą zostać odczytane jako jedno słowo, lecz nasza funkcja sprawdzająca nazwy odrzuci kropkę. Z kolei port jest poprawną nazwą, chociaż na Twoim serwerze może jeszcze nie być takiego miejsca.
+
+Widzisz trzy kolejne pytania. Czy polecenie pasuje do drzewa? Czy nazwa jest poprawna? Czy taki punkt faktycznie zapisano?
+
+Teraz czas na klawisz Tab. Uruchom drugi samodzielny program. Mamy trzy nazwy. Rynek, port i rybak. Podajemy wielkie litery er i igrek. Po odfiltrowaniu oraz posortowaniu wyników otrzymujemy najpierw rybak, później rynek. Dopisujemy do listy słowo rycina. Ponawiamy wyszukiwanie, tym razem małymi literami. Otrzymujemy rybak, rycina i rynek. Dla początku las wynik jest pusty.
+
+Zwróć uwagę, kiedy program odczytał listę po raz drugi. Zrobił to po dodaniu ryciny. Tak samo w pluginie pobieramy aktualne nazwy, gdy użytkownik prosi o podpowiedzi. Wewnątrz funkcji suggests odczytujemy wpisany początek argumentu. Dla każdej pasującej nazwy dodajemy propozycję. Na końcu przekazujemy wynik w postaci oczekiwanej przez Brigadiera.
+
+W nazwie ostatniej metody pojawia się słowo future. Nie oznacza to automatycznego uruchomienia dodatkowego wątku. Nasze punkty są już w pamięci. Przy każdym uzupełnianiu komendy unikamy ponownego odczytywania pliku z dysku. Zapamiętaj tę decyzję. Wrócimy do niej przy bazach danych.
+
+Utwórz plik Warp Info Command. Pełny kod znajdziesz w artykule. Czytaj go od przygotowania argumentu, przez słowo check, aż do korzenia. Metoda then dołącza dziecko do węzła. Najpierw dołączasz nazwę do check. Następnie dołączasz check do głównej komendy. Metoda build zwraca gotowy węzeł.
+
+Co się stanie po wpisaniu pełnego zapytania o rynek? Parser dojdzie aż do nazwy. Wykona funkcję przypisaną do tego miejsca. Po drodze nie wyświetli ani licznika, ani instrukcji. Gdy otrzymasz poprawną nazwę, sprawdzisz jej obecność i przekażesz ją do wiadomości jako dosłowną wartość. Wykorzystasz mechanizm poznany w poprzedniej lekcji.
+
+W skrypcie budowania oraz w manifeście zmień numer wydania na jeden kropka trzy kropka zero. Wersja gry to nadal jeden kropka dwadzieścia jeden kropka jedenaście. Pozostaw dotychczasową komendę i jej alias w manifeście. Nową komendę podłączymy w klasie głównej przez zdarzenie rejestracji komend. Gdy Paper wywoła przygotowaną funkcję, pobierzesz rejestrator i przekażesz mu świeżo zbudowane drzewo z opisem.
+
+Zauważ też zmianę przy tworzeniu listenera. Otrzyma dodatkowo obiekt pluginu, żeby móc odczytywać bieżące ustawienia. Zanim zbudujesz projekt, uzupełnij jego konstruktor zgodnie z dalszą częścią artykułu.
+
+W konfiguracji dochodzą cztery wiadomości. Licznik, potwierdzenie obecności punktu, informacja o skoku i instrukcja dla osoby, która pominęła nazwę. Dodaj je wewnątrz sekcji komunikatów. Osobno, na głównym poziomie pliku, umieść przełącznik anulowania przez skok. Początkowo ustaw go na fałsz. Pamiętaj o dwóch miejscach. Pliku w zasobach projektu i istniejącym pliku na serwerze.
+
+W tym miejscu często pojawia się pytanie. Skoro korzystamy z funkcji Paper, czy trzeba zmienić nazwę manifestu? W naszym projekcie pozostawiamy klasyczny plik plugin z rozszerzeniem igrek em el. Paper potrafi wczytać taki plugin, a my możemy w jego kodzie korzystać z dodatkowych możliwości serwera. Na Spigocie brakowałoby klas, do których się teraz odwołujemy.
+
+Drugi model, z manifestem paper plugin, daje dostęp do dodatkowych etapów przygotowania pluginu. Bootstrapper pozwala wykonać część pracy wcześniej. Przydaje się na przykład wtedy, gdy funkcje paczek danych potrzebują komend już na wczesnym etapie startu. Nie możesz wtedy zakładać, że istnieją już gotowe światy i działająca usługa warpów. Loader z kolei może przygotować biblioteki potrzebne do ładowania klas.
+
+Przypomnij sobie, jak obsługujemy starszą komendę. Klasa główna szuka jej na podstawie deklaracji w klasycznym manifeście. Sama zmiana nazwy pliku nie przeniesie tego mechanizmu do nowego modelu. Najpierw trzeba byłoby zaplanować rejestrację starego polecenia oraz jego aliasu.
+
+Podobnie rozróżnij rodzaje zależności. Interfejs Paper jest potrzebny podczas kompilacji, a w czasie gry dostarcza go serwer. Bibliotekę standardową Kotlina dołączamy do własnego pliku za pomocą Shadow. Jeszcze innym przypadkiem jest współpraca z osobnym pluginem.
+
+Wyobraź sobie, że na niektórych serwerach działa dodatkowy plugin Mapa Miasta. Jeśli jest dostępny, chcesz pokazać na mapie publiczne punkty. Jeśli go brakuje, teleportacja nadal powinna działać. W artykule znajdziesz przykłady deklaracji dla obu modeli. Zastanów się osobno, który plugin ma załadować się wcześniej, czy jego obecność jest obowiązkowa i czy potrzebujesz dostępu do jego klas. Nawet przy opcjonalnej zależności zbyt wczesne utworzenie obiektu integracji może spowodować błąd. W naszym projekcie to tylko przykład do analizy.
+
+Teraz dobra chwila na przerwę. Gdy wrócisz, otwórz klasę Warp Listener.
+
+Administratorka chce, żeby gracz mógł się rozejrzeć, ale skok przerywał oczekiwanie. Paper udostępnia zdarzenie Player Jump Event. Odbieramy je w listenerze. Jeżeli inny plugin anulował skok wcześniej, pomijamy to zdarzenie. Sprawdzamy przełącznik w konfiguracji. Gdy jest włączony, prosimy usługę o zatrzymanie odliczania z powodu skoku. Sam gracz może nadal skakać.
+
+Czy otrzyma dwie wiadomości, jeśli podczas skoku przejdzie na inny blok? Otwórz funkcję cancel. Pierwsza próba usuwa zadanie z mapy i zwraca nam jego uchwyt. Kolejna próba nie znajduje już wpisu i kończy pracę.
+
+Sprawdź to w trzecim samodzielnym programie. W zbiorze oczekujących jest Ola. Najpierw pojawia się skok, a następnie ruch. Program wypisuje anulowanie z powodu skoku i informację, że pozostało zero osób. Teraz odwróć kolejność przyczyn. Zmienia się powód, ale widzisz tylko jedno anulowanie. W rzeczywistym projekcie oprócz usunięcia wpisu musimy zatrzymać zadanie.
+
+Czas na praktykę. Wybierz zestaw narzędzi w wersji dwudziestej pierwszej i Wrapper Gradle dziewięć kropka trzy kropka zero. Wykonaj polecenia z artykułu. Sprawdź, czy w archiwum z końcówką all znajduje się nowa klasa komendy. Na zatrzymanym serwerze wymień poprzednie wydanie. Po starcie sprawdź w logu wersję pluginu i liczbę wczytanych punktów.
+
+Pierwsza próba dotyczy składni. Przygotuj rynek na bezpiecznej platformie. Jeśli jest jedynym punktem, sam licznik powinien pokazać jeden. Po słowie check bez nazwy oczekujesz wskazówki. Po dopisaniu nazwy rynku wielkimi literami oczekujesz potwierdzenia. W konsoli powtórz zapytanie bez ukośnika. Gracz pozostaje na miejscu.
+
+W drugiej próbie sprawdź podpowiedzi. Zacznij wpisywać rynek i naciśnij Tab. Dodaj nowy, testowy punkt port. Poczekaj na potwierdzenie zapisu i sprawdź propozycje dla pierwszych dwóch liter. Po usunięciu testowego punktu i potwierdzeniu operacji powtórz próbę. Nie restartuj serwera między tymi krokami.
+
+Zwykły gracz ma domyślnie dostęp do podstawowej komendy. Samo odebranie operatora nie wystarczy do sprawdzenia odmowy. Jeśli masz system uprawnień, odbierz uprawnienie użycia na koncie testowym, połącz się ponownie i spróbuj wpisać pełne polecenie. Potem przywróć ustawienia konta.
+
+Trzecia próba dotyczy skoku. Ustaw osiem sekund oczekiwania. Po zmianie konfiguracji przeładuj ją podkomendą reload i rozpocznij nowe odliczanie. Zacznij od obrotu głowy. W następnych próbach porównaj skok przy wyłączonej i włączonej opcji.
+
+Jest tu pułapka. Nawet gdy opcja jest wyłączona, skok na otwartym terenie może przenieść stopy gracza na inny blok w pionie. Zadziała wtedy wcześniejsze sprawdzenie ruchu. Zwróć uwagę na powód anulowania. Spróbuj pod niskim sufitem i obserwuj pozycję stóp. W razie wątpliwości użyj punktu przerwania w obsłudze skoku. Wykonaj też skok bez odliczania. Wtedy nie powinnaś otrzymać dodatkowej wiadomości.
+
+Po próbach przywróć własne ustawienia. Uruchom serwer ponownie i sprawdź oba polecenia. Jeśli pojawi się błąd, zanotuj, czy wystąpił podczas startu, uzupełniania nazwy, czy po naciśnięciu Enter. Ten szczegół pomoże wybrać odpowiednie miejsce w kodzie.
+
+Przed Tobą osiem zadań i dwanaście pytań. Przećwiczysz czytanie drzewa, kolejność przygotowania usługi i dynamiczne podpowiedzi. Poszukasz pomyłki w nazwie argumentu, przeanalizujesz kolejność zdarzeń i dodasz osobne uprawnienie. Po decyzji o manifeście czeka Cię miniprojekt. Przygotujesz własną gałąź status, która odpowie graczowi, czy czeka właśnie na teleportację.
+
+W kolejnej lekcji zajmiemy się bazami danych i językiem es ku el. Zachowaj w pamięci chwilę, gdy naciskasz Tab. Dziś lista jest dostępna od razu. Przy pracy z bazą trzeba będzie zaplanować, kiedy pobierać dane, aby gracze nie musieli czekać na każde kolejne uzupełnienie.
+
+Do usłyszenia.
