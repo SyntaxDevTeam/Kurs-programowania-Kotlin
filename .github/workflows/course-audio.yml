@@ -24,16 +24,26 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: '3.15'
-      - name: Install dependencies
+          enable-cache: 'false'
+      - name: Prepare isolated Python and audio tools
+        shell: bash
         run: |
-          python -m pip install edge-tts
+          set -euo pipefail
+          venv="$(mktemp -d "$RUNNER_TEMP/narration.XXXXXXXX")"
+          uv venv --python 3.13 "$venv"
+          uv pip install --python "$venv/bin/python" edge-tts
           if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
+            uv pip install --python "$venv/bin/python" imageio-ffmpeg
+            binary="$("$venv/bin/python" -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')"
+            ln -s "$binary" "$venv/bin/ffmpeg"
           fi
+          export PATH="$venv/bin:$PATH"
+          python --version
+          command -v edge-tts
+          ffmpeg -version
+          echo "$venv/bin" >> "$GITHUB_PATH"
       - name: Generate narration
         id: generate
         run: python tools/generate_audio.py --workers 3
