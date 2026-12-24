@@ -8,8 +8,6 @@ on:
       - 'tools/generate_audio.py'
       - '.github/workflows/course-audio.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '23 4 * * *'
 
 permissions:
   contents: write
