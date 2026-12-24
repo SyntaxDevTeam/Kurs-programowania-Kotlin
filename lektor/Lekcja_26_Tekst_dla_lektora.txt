@@ -1,0 +1,80 @@
+Kotlin od zera — od pierwszego programu do profesjonalnych pluginów Minecraft.
+Poziom piąty. Przejście na Paper i bardziej zaawansowane pluginy. Lekcja druga, czyli dwudziesta szósta lekcja całego kursu. Komunikaty nowej generacji.
+
+Witaj! Wyobraź sobie, że chcesz wyświetlić listę miejsc, do których możesz się teleportować. Wpisujesz ukośnik, es wu iks, sklep. Po chwili widzisz jedynie podpowiedź, żeby skorzystać z pomocy. Spoglądasz na swoją komendę. Rzeczywiście, sklep to nazwa miejsca. Wpisałaś ją tam, gdzie plugin oczekiwał nazwy czynności.
+
+Czy łatwiej byłoby zauważyć pomyłkę, gdyby serwer odpowiedział w ten sposób? Nieznana podkomenda, sklep. Użyj ukośnik, es wu iks, help.
+
+W tej krótkiej odpowiedzi spotykają się dwie osoby. Administratorka zdecydowała, że błąd będzie czerwony, a podpowiedź żółta. Ty dostarczyłaś słowo sklep. Co się stanie, jeżeli zamiast niego wpiszesz polecenie zmiany koloru? Czy możesz w ten sposób wybrać wygląd odpowiedzi serwera?
+
+Wrócimy do tego pytania podczas próby na Paper. Dziś przygotujemy Simple Warp X w wersji jeden kropka dwa kropka zero. W poprzedniej lekcji zmieniłaś sposób wykrywania ruchu. Tym razem pozostawimy ten mechanizm w spokoju. Zajmiemy się tym, co widzi gracz.
+
+Zacznijmy od kartki. Zapisz słowo cel, dwukropek, spację i słowo rynek. Teraz podkreśl wyłącznie rynek. Kiedy podyktujesz komuś same słowa, zapisze treść. Żeby odtworzyć podkreślenie, potrzebuje jeszcze jednej informacji. Który fragment ma wyróżnić?
+
+W pierwszym programie w artykule każdy fragment ma dwa pola. Tekst i kolor. Pierwszy fragment to szara etykieta z dwukropkiem i spacją. Drugi to turkusowa nazwa rynku. Pętla wypisuje osobno opis każdej części. Na końcu łączymy same teksty bez dodatkowego separatora. Otrzymujemy słowo cel, dwukropek, odstęp i słowo rynek.
+
+Skąd wziął się odstęp? Został na końcu pierwszego fragmentu. Przy wypisywaniu opisu usunęliśmy końcową spację z pomocniczej wersji tekstu. Oryginał wciąż ją zawierał. Usuń tę jedną spację w konstruktorze i uruchom program ponownie. Właśnie znalazłaś jedną z przyczyn, dla których nazwa pluginu czasami przykleja się do pierwszego słowa wiadomości.
+
+Paper udostępnia zestaw narzędzi o nazwie Adventure. Jednym z jego podstawowych pojęć jest komponent. Komponent opisuje treść i może przechowywać informacje o jej wyglądzie. Może też zawierać inne komponenty. Wyobraź sobie żółte zdanie, w którym tylko nazwa miejsca jest pogrubiona. Nazwa może odziedziczyć żółty kolor całego zdania i otrzymać dodatkowo własne pogrubienie.
+
+Otwórz kopię projektu z poprzedniej lekcji. Zależność od Paper już masz. Do pierwszej próby znajdź w klasie Warp Command funkcję wyświetlającą pomoc. W artykule zobaczysz dwa importy i trzy linie, które na chwilę do niej dopiszemy.
+
+Tworzysz szarą etykietę i osobny turkusowy komponent z nazwą rynek. Metodą append dołączasz drugi element do pierwszego i wysyłasz wynik do nadawcy komendy. W Adventure odbiorcę nazywamy Audience. W tym przykładzie może to być gracz albo konsola. Sposób pokazania kolorów w konsoli zależy od terminala.
+
+Po zbudowaniu i zainstalowaniu tej wersji wywołaj pomoc. Na początku powinnaś zobaczyć etykietę i nazwę. Nie musisz jeszcze mieć zapisanego warpa o nazwie rynek. To stały napis, przygotowany tylko na potrzeby doświadczenia.
+
+A teraz zrób małą zmianę. Najpierw wywołaj append, a w kolejnej linii wyślij samą etykietę. Po ponownym zbudowaniu i sprawdzeniu pomocy nazwa rynku zniknie. Dlaczego? Komponenty są niemutowalne. Gdy dołączasz kolejny fragment, otrzymujesz nowy komponent. Jeśli pominiesz wynik, w pierwotnej zmiennej pozostanie sama etykieta. Po próbie usuń tymczasowe linie i importy.
+
+Przejdźmy teraz do sytuacji, w której administratorka chce zmienić turkusowy kolor na złoty. Gdyby wszystkie kolory zostały wpisane w kodzie, musiałaby poprosić Cię o nową wersję pluginu. Wygodniej będzie zapisać wygląd w pliku ustawień.
+
+Do tego posłuży Mini Message. Jest to sposób zapisywania komponentów w postaci tekstu. Nazwa koloru w nawiasach ostrych rozpoczyna fragment. Taka sama nazwa poprzedzona ukośnikiem zamyka go. Zacznij od przykładu z żółtym zdaniem. Otwierasz żółty kolor, wpisujesz etykietę, otwierasz pogrubienie, wpisujesz rynek i zamykasz pogrubienie. Teraz stawiasz kropkę i dopisujesz słowo poczekaj. Na końcu zamykasz żółty kolor. Kropka pozostanie żółta, ale nie będzie pogrubiona.
+
+Metoda deserialize odczytuje opis i buduje komponent. Metoda serialize pozwala zapisać komponent w postaci tekstowej. Po takiej podróży zapis znaczników może wyglądać nieco inaczej, choć efekt dla gracza pozostanie taki sam. Jeśli przekażesz opis bezpośrednio do metody tworzącej zwykły tekst, zobaczysz również nawiasy i nazwy kolorów.
+
+Przy przenoszeniu starszej konfiguracji spójrz na tabelę w artykule. W naszej poprzedniej wersji znak ampersand i litera ce włączały czerwony kolor. Teraz otwierasz czerwony fragment i zamykasz go na końcu błędu. Dzięki temu łatwo ustalisz, gdzie ma się rozpocząć żółta podpowiedź. Sprawdź również słowa następujące po wyróżnieniu. Domyślny parser potrafi przyjąć niekompletny zapis bez zgłoszenia błędu.
+
+Wróćmy do pytania o gracza. W drugim samodzielnym programie przygotowałam czerwony szablon i miejsce na wpis. Gracz podał słowo TEST otoczone znacznikami zielonego koloru. Program najpierw podmienia miejsce na wpis, a następnie wypisuje całość. W pierwszym wierszu widać oba zestawy znaczników. W drugim tylko to, co wpisał gracz.
+
+Zatrzymaj się na pierwszym wierszu. Ty wiesz, że czerwony kolor wybrała administratorka, a zielony dopisał gracz. Skąd ma to wiedzieć parser, który otrzymał jeden gotowy napis? Jeśli odczyta całość jako Mini Message, słowo TEST stanie się zielone.
+
+Możemy zachować informację o pochodzeniu danych aż do chwili budowania wiadomości. W szablonie umieszczamy pole o nazwie input. Osobno podajemy regułę, która mówi, czym wypełnić to pole. Taka reguła to resolver. Dla danych gracza użyjemy wariantu unparsed. Wartość trafi do komponentu jako dosłowny tekst. W czerwonym fragmencie zobaczysz również nawiasy i nazwę zielonego koloru.
+
+Prefiks wymaga innego podejścia. Administratorka przygotowała już jego wygląd. Najpierw odczytamy go jako osobny komponent, a następnie wstawimy gotowy wynik. Istnieje też wariant parsed, który pozwala odczytywać znaczniki z wstawianego fragmentu. W naszym projekcie nie potrzebujemy takiego zachowania.
+
+Czy możesz teraz usunąć sprawdzanie nazw warpów? Przypomnij sobie, że nazwa ma od jednego do dwudziestu czterech znaków. Po zamianie liter na małe akceptujemy litery od a do zet z podstawowego alfabetu łacińskiego, cyfry, podkreślenie i myślnik. Te wymagania nadal obowiązują. Wstawienie dosłownego tekstu rozwiązuje problem formatowania. O poprawności nazwy nadal decyduje osobna funkcja. Dlatego do próby wykorzystamy nieznaną podkomendę. Przy tworzeniu warpa walidator odrzuciłby nawiasy wcześniej.
+
+Teraz przygotuj właściwą wersję projektu. Zanotuj listę warpów i ustawiony czas. Zatrzymaj serwer testowy, odłóż poprzedni plik jar i zachowaj kopię katalogu danych. W skrypcie budowania oraz w manifeście zmień numer wydania na jeden kropka dwa kropka zero. Pozostaw Paper dla Minecrafta jeden kropka dwadzieścia jeden kropka jedenaście i zestaw narzędzi w wersji dwudziestej pierwszej. Gotowe archiwum zawiera Wrapper Gradle dziewięć kropka trzy kropka zero.
+
+Otwórz klasę główną. Znajdź funkcję tell. Wcześniej to właśnie ona tłumaczyła dawne kody kolorów. Dzięki temu, że wszystkie odpowiedzi przechodzą przez jedno miejsce, możesz teraz zmienić sposób ich przygotowywania bez przepisywania usługi teleportacji.
+
+Prześledźmy odliczanie. Usługa przekazuje gracza, klucz waiting i mapę. W mapie znajdują się nazwa celu oraz liczba sekund zapisana jako tekst. Funkcja tell odnajduje szablon w nowej sekcji wiadomości. Jeśli klucza nie ma również w wartościach domyślnych, odbiorca zobaczy informację o brakującym komunikacie.
+
+Następnie odczytujemy prefiks i przygotowujemy zestaw reguł. Pierwsza pozwala wstawić gotowy prefiks. Kolejne powstają w pętli. Dla rynku i trzech sekund jedna reguła wstawi słowo rynek, a druga cyfrę trzy. Nazwy pól ustala programistka. Po zbudowaniu zestawu reguł przekazujemy go razem z szablonem do parsera i wysyłamy gotowy komponent.
+
+A jak przebiega anulowanie przez ruch? Tutaj nie potrzebujesz ani nazwy, ani czasu. Funkcja dostanie domyślną pustą mapę. Pętla nie wykona ani jednego obrotu. Reguła odpowiedzialna za prefiks nadal będzie dostępna.
+
+W klasie Warp Command zmieniamy końcową gałąź wyboru podkomendy. Gdy użytkownik nie podał żadnego argumentu, plugin wybrał już pomoc. Do ostatniej gałęzi trafiamy z nierozpoznanym argumentem. Wyświetlamy początkowe czterdzieści osiem znaków, zachowując oryginalną pisownię. Spróbuj podać wielkimi literami słowo GO, a potem GO z dodatkową literą iks. Za pierwszym razem zabraknie nazwy celu. Za drugim zobaczysz błędną podkomendę.
+
+Przed uruchomieniem zwróć uwagę na dwa pliki o tej samej nazwie. Konfiguracja w zasobach projektu trafi do pliku jar. Konfiguracja w katalogu pluginu na serwerze przechowuje ustawienia administratorki. Przy pierwszym starcie plugin utworzy brakujący plik. Przy aktualizacji zachowa istniejący.
+
+Nowa sekcja ma nazwę messages, myślnik, dwie litery em. Skopiuj ją w całości na główny poziom konfiguracji serwera. Zachowaj dotychczasowe opóźnienie. Jeśli miałaś osiem sekund, pozostaw osiem. Stary prefiks i stara sekcja komunikatów nie są już używane. Przenieś swoje teksty, korzystając z nowych znaczników. Zostaw plik zapisanych warpów bez zmian.
+
+Jeśli pominiesz nową sekcję, możesz nadal widzieć poprawne wiadomości. Plugin odczyta domyślne wartości z pliku jar. To ważna wskazówka, gdy zmieniasz stary wpis, przeładowujesz ustawienia i na czacie nic się nie zmienia.
+
+Zbuduj projekt poleceniami z artykułu. Sprawdź zawartość pliku z końcówką all. Na zatrzymanym serwerze pozostaw w katalogu plugins tylko jedno wydanie Simple Warp X. Po starcie odszukaj w logu informację o wersji i liczbie wczytanych warpów.
+
+Teraz wykonaj próbę, od której zaczęłyśmy. Wpisz nieznaną podkomendę sklep. Potem użyj słowa TEST otoczonego znacznikami zielonego koloru. Oczekujesz widocznych nawiasów i czerwonego tekstu błędu. Na koniec wprowadź nazwę pola prefix w nawiasach ostrych. Na początku zobaczysz jeden sformatowany prefiks, a w treści dosłowny wpis. Gdyby pojawiły się dwa sformatowane prefiksy, sprawdź sposób wstawiania argumentu.
+
+Na bezpiecznej platformie zapisz rynek, jeśli jeszcze go nie masz. Poczekaj na potwierdzenie. Odejdź i rozpocznij teleportację. Przy domyślnej konfiguracji zapowiedź poinformuje o około trzech sekundach przy dwudziestu tickach na sekundę. Sprawdź obrót głowy. W kolejnej próbie przejdź na sąsiedni blok i wróć. Pierwsze zachowanie pozwala dotrzeć do celu. Drugie powinno od razu zakończyć odliczanie.
+
+Zmień teraz prefiks na złoty napis Warpy w nawiasach kwadratowych. Pamiętaj o spacji na końcu. Jako operatorka użyj podkomendy reload. Już potwierdzenie powinno mieć nowy wygląd. Sprawdź też pomoc na zwykłym koncie oraz listę z konsoli. Po restarcie upewnij się, że zarówno własny prefiks, jak i zapisane punkty pozostały na miejscu.
+
+Jeżeli na czacie zobaczysz nazwę pola w ostrych nawiasach, sprawdź jej pisownię. Pojedynczy cel ma pole name, lista korzysta z nazwy names. Jedna dodatkowa litera zmienia klucz. Jeśli po edycji zniknęły własne teksty, odszukaj w logu pierwszy błąd konfiguracji i porównaj wcięcia z kopią.
+
+Czeka na Ciebie osiem zadań i dwanaście pytań. Zaczniesz od brakującej spacji, kolorów i łączenia komponentów. Potem sprawdzisz zawartość mapy, zmienisz odliczanie i zabezpieczysz dosłowny wpis. W końcowej części przeprowadzisz migrację ustawień portu i zaprojektujesz pomoc wyświetlaną po błędzie. W karcie prób zapisz to, co rzeczywiście zobaczyłaś na swoim serwerze.
+
+Gdy następnym razem przeczytasz kolorową wiadomość w grze, spróbuj wskazać trzy rzeczy. Kto napisał szablon? Skąd pochodzą wartości? W którym miejscu programu powstaje gotowy komponent?
+
+W trzeciej lekcji poziomu piątego, czyli dwudziestej siódmej lekcji kursu, przyjrzymy się kolejnym możliwościom Paper. Zajmiemy się zdarzeniami, rejestracją komend i inicjalizacją pluginu.
+
+Do usłyszenia.

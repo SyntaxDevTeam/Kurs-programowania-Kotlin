@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–25 (Poziomy I–IV oraz pierwsza lekcja Poziomu V). Pozostałe pozycje stanowią program kursu.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Obecnie dostępne są lekcje 1–26 (Poziomy I–IV oraz dwie pierwsze lekcje Poziomu V). Pozostałe pozycje stanowią program kursu.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -80,7 +80,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 **Cel:** rozumieć, kiedy i po co wykorzystywać API Paper, oraz rozbudować projekt bez utraty świadomej kontroli nad zgodnością.
 
 25. **Migracja Spigot → Paper.** Podmiana zależności z `spigot-api` na `paper-api`, uruchomienie tego samego pluginu na Paper, sprawdzenie regresji, rozróżnienie wspólnego API od elementów Paper-only, dokumentowanie kompatybilności. *Dokument dostępny. Poziom V — lekcja 1 (25). SimpleWarpX 1.1.0.*
-26. **Komunikaty nowej generacji.** Adventure `Component`, MiniMessage, migracja starszych wiadomości i bezpieczne formatowanie danych użytkownika.
+26. **Komunikaty nowej generacji.** Adventure `Component`, MiniMessage, migracja starszych wiadomości i bezpieczne formatowanie danych użytkownika. *Dokument dostępny. Poziom V — lekcja 2 (26). SimpleWarpX 1.2.0.*
 27. **Możliwości specyficzne dla Paper.** Wybrane zdarzenia i API Paper, nowoczesne API komend, różnica `plugin.yml` / `paper-plugin.yml`, inicjalizacja i zależności. Nie zakładamy, że każdy plugin Paper wymaga `paper-plugin.yml`.
 28. **Bazy danych SQL.** JDBC, SQL parametryzowany, HikariCP, SQLite oraz MySQL/MariaDB, operacje asynchroniczne, migracje schematu.
 29. **Współbieżność, Folia i poprawne schedulery.** Model regionów, region/entity/global scheduler, granice kompatybilności, podstawy coroutines i bezpieczne zarządzanie cyklem życia zadań.
@@ -142,4 +142,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji:** przygotowane: plan, lekcje 1–25. **Poziomy I–IV są kompletne. Poziom V rozpoczęty (1/7), łącznie 25/36 lekcji. Lekcje 26–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji:** przygotowane: plan, lekcje 1–26. **Poziomy I–IV są kompletne. Poziom V rozpoczęty (2/7), łącznie 26/36 lekcji. Lekcje 27–36 będą opracowywane pojedynczo**, zgodnie z programem. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
