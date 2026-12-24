@@ -1,0 +1,91 @@
+Kotlin od zera. Poziom piąty. Lekcja czwarta, czyli dwudziesta ósma lekcja kursu. Bazy danych SQL.
+
+Wyobraź sobie, że w sobotę przeniosłaś dwa warpy do bazy danych. Jeden prowadzi na rynek, drugi do portu. Obie nazwy pojawiają się w podpowiedziach. Teleportacja działa. Wyłączasz serwer, włączasz go ponownie i wszystko jest na swoim miejscu.
+
+W niedzielę ekipa kończy przebudowę miasta. Stary rynek i port mają zniknąć. Usuwasz oba punkty, sprawdzasz listę i widzisz, że jest pusta. Tymczasem po kolejnym uruchomieniu serwera oba miejsca wracają. Kto je dodał?
+
+Zanim poszukasz winnego w logach, przypomnij sobie sobotnią decyzję. Jak plugin miał rozpoznać, że to jego pierwszy start z bazą danych? Może pomyślałaś, że wystarczy policzyć punkty w tabeli. Jeżeli jest ich zero, trzeba zajrzeć do starego pliku i skopiować zapisane tam miejsca.
+
+Policzmy więc. Ile punktów było w nowej bazie w sobotę rano? Zero. A ile zostało po niedzielnych porządkach? Też zero. Program otrzymał dokładnie tę samą odpowiedź w dwóch zupełnie różnych sytuacjach. Brakuje mu jednej informacji. Czy przenoszenie danych już się zakończyło?
+
+W tej lekcji rozbudujesz SimpleWarpX do wersji jeden kropka cztery kropka zero. Zobaczysz, gdzie zapisać tę informację i jak zadbać o to, żeby po awarii można było zaufać odpowiedzi. Po drodze poznasz język SQL, połączenia z bazą i sposób na to, żeby gracze nie musieli czekać na dysk przy każdym ruchu postaci.
+
+Zacznijmy od czegoś, co już znasz. Kiedy gracz wybiera rynek, plugin szuka w pamięci punktu o podanej nazwie. Pomyśl o mapie w Kotlinie. Kluczem jest nazwa, a wartością obiekt opisujący miejsce. Pod kluczem rynek znajdziesz między innymi współrzędne minus dwa, sześćdziesiąt pięć i siedemnaście.
+
+Załóżmy, że przesuwasz wejście na rynek. Zmieniasz pierwszą współrzędną na dziesięć. Ile punktów będzie teraz w mapie, jeśli wcześniej były w niej rynek i port? Nadal dwa. Zmieniło się położenie jednego miejsca. Jego nazwa została ta sama.
+
+Teraz przenieś tę sytuację na kartkę. U góry napisz nazwę, identyfikator świata, trzy współrzędne i dwa kąty określające kierunek patrzenia. Każdy punkt zajmie jeden wiersz. Jeśli przesuniesz rynek, wystarczy poprawić jedną komórkę w jego wierszu. Port pozostanie na swoim miejscu.
+
+Masz przed sobą prosty obraz tabeli. Każda kolumna ma swoją nazwę i typ danych. W naszym projekcie nazwa warpa pełni rolę klucza głównego. Baza pilnuje, by dwa wiersze nie dostały tego samego klucza. A plugin przed zapisem ujednolica wielkość liter. Dzięki temu wpisanie nazwy rynku wielką literą na początku nie tworzy drugiego miejsca.
+
+Zwróć uwagę na świat. Gdybym podał ci trzy współrzędne i poprosił, żebyś tam poszła, mogłabyś zapytać, czy chodzi o zwykły świat, czy o Nether. Właśnie dlatego w wierszu zapisujemy też unikalny identyfikator świata. Sam zapis identyfikatora nie gwarantuje jeszcze, że świat będzie dostępny w chwili teleportacji. To sprawdzimy po stronie serwera gry.
+
+Jak wydajemy polecenia bazie? Służy do tego język SQL. W części praktycznej masz osobną bazę do ćwiczeń. Skorzystaj z niej, żeby spokojnie przećwiczyć także usuwanie wierszy. Plik z prawdziwymi warpami zostaw na później.
+
+Pierwsze polecenie tworzy tabelę. Określasz w nim, z jakich kolumn będzie składał się wiersz. Potem przydadzą ci się cztery słowa. Insert dodaje wiersz. Select odczytuje dane. Update zmienia istniejący wiersz. Delete go usuwa.
+
+Spróbuj przeprowadzić krótką rozmowę z bazą. Dodaj rynek. Poproś o jego nazwę i pierwszą współrzędną. Otrzymasz minus dwa. Przesuń rynek i ponów dokładnie to samo pytanie. Tym razem usłyszysz dziesięć. Usuń rynek i zapytaj, ile wierszy zostało w tej ćwiczeniowej tabeli. Zero. Tabela nadal istnieje i jest gotowa na kolejne wpisy.
+
+Zatrzymajmy się przy przesuwaniu rynku. W zdaniu „zmień pierwszą współrzędną rynku na dziesięć” kryją się dwie informacje. Co zmienić? Pierwszą współrzędną. Którego punktu? Rynku. W języku SQL warunek wyboru wierszy wprowadzisz słowem where. Bez tego warunku polecenie aktualizacji może objąć całą tabelę.
+
+Kiedy w bazie był tylko rynek, mogłaś nawet nie zauważyć pomyłki. Dlatego warto dodać do próby port. Jego pierwsza współrzędna wynosi czterdzieści dwa. Po przesunięciu rynku sprawdź oba wiersze. Dziesięć przy rynku potwierdza, że zmiana dotarła tam, gdzie powinna. Czterdzieści dwa przy porcie potwierdza, że zostawiłaś go w spokoju.
+
+Wiesz już, o co poprosić bazę. Jak zrobić to z poziomu Kotlina?
+
+W projekcie spotkasz skrót JDBC. Wyobraź sobie, że wtyczka ma do wykonania kilka dobrze określonych czynności. Chce uzyskać połączenie, przygotować polecenie, przekazać wartości i odebrać wynik. JDBC daje jej wspólny sposób wykonania tych czynności. Za rozmowę z wybranym silnikiem odpowiada odpowiedni sterownik.
+
+Przygotujmy polecenie odczytujące jeden punkt. Wiemy, które kolumny nas interesują. Wiemy też, że wybieramy wiersz po nazwie. Jedyne, czego jeszcze nie znamy, to nazwa, którą gracz wpisze w komendzie. W jej miejscu wstawiamy znak zapytania. Następnie przekazujemy nazwę jako osobną wartość.
+
+Tak działa zapytanie parametryzowane. Treść wpisana przez gracza trafia do bazy jako dana. Nawet jeśli zawiera znak o specjalnym znaczeniu w języku SQL, pozostaje częścią wartości. Nadal sprawdzamy długość i dozwolone znaki w nazwie. To reguły naszego pluginu.
+
+Podczas pracy z gotowym przykładem pamiętaj o drobiazgu. Pierwszy parametr ma numer jeden. Przy aktualizacji pełnego punktu najpierw podajemy identyfikator świata, później trzy współrzędne, następnie oba kąty, a na końcu nazwę szukanego warpa. Ta ostatnia wartość trafia na siódme miejsce. Kolejność wynika z położenia znaków zapytania w poleceniu.
+
+A co dostajemy po wykonaniu odczytu? Pomyśl o palcu, który przesuwasz po kartce z wynikami. Na początku trzymasz go tuż nad pierwszym wierszem. Dopiero wywołanie metody next próbuje przejść do następnego wyniku. Jeśli metoda zwróci prawdę, możesz odczytać kolumny. Jeśli od razu zwróci fałsz, żaden wiersz nie spełnił warunku.
+
+Wynik, przygotowane polecenie i połączenie trzeba po sobie posprzątać. W Kotlinie pomaga w tym funkcja use. Kiedy wychodzisz z kolejnych bloków, zamykasz kolejno wynik, polecenie i połączenie. Dzieje się tak również wtedy, gdy podczas odczytu wystąpi wyjątek.
+
+W tym miejscu pojawia się HikariCP. To biblioteka zarządzająca pulą połączeń. Gdy potrzebujesz połączenia, wypożyczasz je z puli. Kiedy je zamykasz, zwykle oddajesz je do ponownego użycia. Całą pulę zamykasz dopiero przy kończeniu pracy pluginu.
+
+W naszej wersji wystarczy jedno połączenie. Prace związane z bazą wykonuje po kolei jeden wątek roboczy. Wyobraź sobie teraz, że przy pierwszym odczycie zapomniałaś oddać połączenie. Kolejna operacja czeka na jedyne dostępne miejsce. Po upływie ustawionego czasu otrzymasz błąd. W projekcie na wypożyczenie połączenia czekamy do pięciu sekund. To ważne rozróżnienie. Samo zapytanie może trwać dłużej.
+
+Przejdźmy do pierwszego uruchomienia. Zatrzymaj serwer testowy i wykonaj kopię całego katalogu danych pluginu. Sprawdź, czy umiesz wskazać plik, z którego przywróciłabyś stare punkty. Do pierwszej próby wybierz SQLite. To ustawienie domyślne. Dane znajdą się w lokalnym pliku o nazwie warps z rozszerzeniem de be.
+
+Przy starcie program ma do rozwiązania dwie osobne sprawy. Po pierwsze, czy baza ma już wszystkie potrzebne tabele? Po drugie, czy zakończyliśmy przenoszenie starych warpów? Odpowiedź na pierwsze pytanie zapisujemy jako wersję schematu. Schemat to opis tego, jak zorganizowane są dane.
+
+W pierwszym kroku powstaje miejsce na zapis punktów i informację o wersji. Drugi krok dodaje tabelę, w której możemy zapisać potwierdzenie importu. Jeżeli baza jest już w wersji pierwszej, przechodzimy do drugiego kroku z zachowaniem istniejących punktów. Gdy widzisz wersję drugą, wiesz, że mamy gdzie umieścić potwierdzenie. Dopiero zaglądając do odpowiedniej tabeli, ustalisz, czy ono rzeczywiście tam jest.
+
+Wróćmy do soboty. W bazie nie ma potwierdzenia, tabela punktów jest pusta, a stary plik zawiera rynek i port. Możemy przenieść dane. Teraz wyobraź sobie inny przebieg. W bazie istnieje już jeden punkt, a w pliku czekają dwa następne. Który zestaw jest nowszy? Czy jakiś punkt administrator usunął celowo? Program tego nie wie. Dlatego wstrzymuje start i pozwala ci sprawdzić obie kopie.
+
+Jest też przypadek zupełnie nowego serwera. Brakuje starego pliku, baza jest pusta. Kończymy etap importu bez kopiowania punktów i zapisujemy potwierdzenie. Jeśli za miesiąc ktoś przypadkiem wgra do katalogu archiwalny plik, sam ten fakt nie zmieni listy warpów.
+
+A co się stanie, jeśli w trakcie sobotniego importu serwer przestanie działać? Załóżmy, że zdążyłaś zapisać rynek. Jeszcze nie ma portu ani potwierdzenia. Po ponownym uruchomieniu trafiłabyś na niepustą bazę i niepusty plik. Przed chwilą ustaliliśmy, że właśnie wtedy program powinien się zatrzymać.
+
+Dlatego zapis rynku, portu i potwierdzenia łączymy w jedną transakcję. Na tym samym połączeniu wyłączamy automatyczne zatwierdzanie zmian. Wykonujemy wszystkie trzy operacje. Kiedy się powiodą, zatwierdzamy całość poleceniem commit. Jeśli podczas zapisu drugiego punktu wystąpi błąd, możemy wycofać niezakończoną transakcję. Służy do tego rollback.
+
+W projekcie znajdziesz test, który celowo doprowadza do konfliktu kluczy. Po wycofaniu sprawdzamy również potwierdzenie. Gdyby przetrwało bez punktów, kolejny start pominąłby import. Zobacz, jak niewielki wpis może zdecydować o losie całej listy.
+
+Teraz już potrafisz rozwiązać niedzielną zagadkę. Po usunięciu ostatniego warpa znika ostatni wiersz z tabeli punktów. Potwierdzenie w drugiej tabeli zostaje. Przy starcie plugin odczytuje pustą listę z bazy i na tym kończy. Stary plik może nadal leżeć na dysku.
+
+Pozostaje ważna kwestia. Co robi serwer gry, kiedy baza pracuje? Wyobraź sobie, że w chwili przesuwania rynku dysk przez moment odpowiada bardzo wolno. W tym samym czasie inny gracz biegnie przez most. Chcemy, żeby mógł dobiec na drugi brzeg, nawet jeśli zapis nadal trwa.
+
+Na głównym wątku odczytujemy położenie gracza i przygotowujemy zwykłe dane. Wątek roboczy otrzymuje nazwę, identyfikator świata, współrzędne i kąty. Ma wszystko, czego potrzebuje do zapisu. Nie musi już pytać gracza o pozycję. Nawet jeżeli gracz zdąży odejść, zapamiętamy miejsce, w którym wydał komendę.
+
+Wynik operacji będzie dostępny później. Plugin co dwa tiki sprawdza, czy praca jest już gotowa. Jeśli trwa, wraca do swoich zajęć. Dopiero po potwierdzeniu zakończenia odbiera wynik. Gdybyśmy zażądali wyniku od razu i czekali na niego na głównym wątku, gracz na moście znów odczułby opóźnienie.
+
+Kiedy więc zmienić współrzędną w mapie? Przed zapisem rynek ma pierwszą współrzędną minus dwa. Proponowana wartość to dziesięć. Podczas zapisu w pamięci pozostaje minus dwa. Dopiero po sukcesie podmieniamy punkt i potwierdzamy zmianę graczowi, jeśli nadal jest to ta sama sesja.
+
+Przy zdalnej bazie może się zdarzyć, że połączenie urwie się tuż po zatwierdzeniu. Odpowiedź do nas nie dotarła. Czy zmiana została zapisana? Z samego błędu połączenia tego nie wywnioskujesz. Dlatego po błędzie zapisu nasz plugin wstrzymuje dalszą pracę. Po usunięciu przyczyny przy następnym starcie ponownie odczyta rzeczywisty stan bazy.
+
+Czas na próbę generalną. W części pisemnej masz polecenia do zbudowania projektu i uruchomienia trzech testów. Pierwszy przeprowadza import, zmianę i ponowny odczyt. Drugi sprawdza wycofanie zmian. Trzeci zaczyna od starszego schematu i sprawdza ochronę istniejących danych przed przypadkowym połączeniem z zawartością pliku.
+
+Na serwerze testowym zacznij od dwóch znanych miejsc. Po imporcie odwiedź oba i sprawdź także kierunek patrzenia. Przenieś rynek, uruchom serwer ponownie i sprawdź, gdzie teraz trafisz. Na końcu usuń oba miejsca. Pozostaw stary plik i wykonaj jeszcze jeden restart. Tym razem sukces poznasz po tym, że lista pozostanie pusta.
+
+W bazie możesz sprawdzić trzy liczby. Dwa oznacza wersję schematu. Jeden to liczba wpisów potwierdzających zakończenie importu. Zero to liczba pozostałych punktów. Każda z tych liczb odpowiada na inne pytanie.
+
+Jeśli zechcesz powtórzyć ćwiczenie z MySQL albo MariaDB, przygotuj oddzielną bazę testową oraz konto z uprawnieniami do pracy w tej bazie. Adres, nazwę użytkownika i hasło przekaż przez zmienne środowiskowe procesu uruchamiającego serwer. Upewnij się, że widzi je ten proces, który faktycznie startuje grę. Szczególnie łatwo o pomyłkę, gdy uruchamiasz serwer z panelu.
+
+Pamiętaj, że zmiana silnika wskazuje inne źródło danych. Nowa baza nie przejmie automatycznie zmian z lokalnego pliku SQLite. Stary plik z warpami opisuje stan sprzed importu. Właśnie dlatego do prób używamy osobnych kopii. W tej wersji za zapis do jednej bazy odpowiada jedna instancja pluginu. Gdyby dwa serwery trzymały własne mapy w pamięci, zmiana na jednym z nich nie odświeżyłaby automatycznie drugiej mapy.
+
+Na zakończenie spróbuj opowiedzieć własnymi słowami drogę jednego punktu. Zacznij w chwili, gdy stoisz na rynku i wydajesz komendę. Powiedz, kiedy plugin odczytuje twoje położenie, co trafia do bazy i po czym poznajesz, że możesz już potwierdzić zmianę. Potem wyobraź sobie, że po drodze znika połączenie. W którym miejscu kończy się twoja pewność co do wyniku?
+
+Kiedy będziesz gotowa, przejdź do ośmiu ćwiczeń i krótkiego testu. W kolejnej lekcji przyjrzymy się dokładniej współbieżności. Zastanowimy się między innymi, gdzie wykonać operację dotyczącą gracza, kiedy różne obszary świata mogą pracować równolegle. Do usłyszenia!

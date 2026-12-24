@@ -83,6 +83,8 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 3 (27) — Możliwości specyficzne dla Paper](lekcje/27_MOZLIWOSCI_SPECYFICZNE_DLA_PAPER.md) — SimpleWarpX 1.3.0, Brigadier, dynamiczne podpowiedzi, zdarzenia Paper, inicjalizacja i zależności, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_27_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.3.0](projekty/27_simplewarpx.zip).
 
+- [Lekcja 4 (28) — Bazy danych SQL](lekcje/28_BAZY_DANYCH_SQL.md) — SimpleWarpX 1.4.0, JDBC, HikariCP, SQLite, MySQL i MariaDB, migracje oraz asynchroniczny zapis, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_28_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.4.0](projekty/28_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
