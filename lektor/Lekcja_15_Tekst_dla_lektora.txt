@@ -87,6 +87,12 @@ Sprawdź, czy repozytorium zostało już utworzone przez kreator. Jeśli nie, pr
 
 Użyj git status, żeby sprawdzić stan projektu. Git add przygotuje pliki do zapisania, a git commit utworzy lokalny zapis historii. Przed commitem upewnij się, że nie dodajesz przypadkowych plików ani sekretów.
 
+Jeśli właśnie zakładasz pierwsze repozytorium, możesz w tym miejscu skorzystać z dodatkowego warsztatu Git i GitHub. W lekcji trzydziestej ósmej przejdziesz krok po kroku przez założenie konta, zabezpieczenie logowania i wysłanie pierwszej wersji. W lekcji trzydziestej dziewiątej przećwiczysz pracę w dwóch katalogach oraz w edytorze IntelliJ IDEA.
+
+Na tym etapie pozostań przy projekcie Powitanie. Zachowaj commit, który przed chwilą utworzyłaś. Jeśli wykonałaś już połączenie z GitHubem w warsztacie, nie dodawaj ponownie adresu zdalnego. Wystarczy sprawdzić wynik na stronie.
+
+Pozostałe części możesz zostawić na później. Lekcja czterdziesta pomoże ci rozwiązywać konflikty i odzyskiwać pracę. W czterdziestej pierwszej i czterdziestej drugiej przećwiczysz współpracę oraz obsługę zgłoszeń. Do lekcji czterdziestej trzeciej wróć przy przygotowaniu pierwszego wydania pluginu.
+
 Jeśli masz konto GitHub, możesz utworzyć prywatne repozytorium Powitanie. Połącz z nim lokalny projekt i wyślij commity. Sprawdź dokładnie adres origin, żeby nie wysłać kodu do repozytorium kursu. Nie umieszczaj haseł ani tokenów w kodzie lub adresie repozytorium. GitHub jest na tym etapie opcjonalny. Lokalny commit wystarczy.
 
 Na zakończenie wykonaj ćwiczenia z lekcji. Sprawdź instalację Minecraft Development, pola kreatora, strukturę projektu i zależności. W zadaniu zaliczeniowym zbuduj projekt, znajdź JAR z końcówką all, sprawdź zawartość archiwum i zapisz poprawny stan w Git.

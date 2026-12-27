@@ -475,6 +475,16 @@ Commit jest lokalnym zapisem historii. Nie wysyła automatycznie projektu do int
 
 ## 12. Opcjonalnie — własne repozytorium na GitHub
 
+### Gdzie przećwiczyć Git i GitHub krok po kroku?
+
+**Jeśli to Twoje pierwsze repozytorium**, możesz teraz otworzyć warsztat [38 — konto i pierwsze repozytorium](https://github.com/SyntaxDevTeam/Kurs-programowania-Kotlin/blob/main/lekcje/38_GIT_GITHUB_PIERWSZE_REPOZYTORIUM.md), a potem [39 — codzienna praca w IntelliJ IDEA](https://github.com/SyntaxDevTeam/Kurs-programowania-Kotlin/blob/main/lekcje/39_GIT_CLONE_FETCH_PULL_I_INTELLIJ.md). Zobaczysz tam zrzuty ekranu, konfigurację bezpiecznego logowania oraz ćwiczenie z dwiema kopiami projektu. Wróć tutaj, gdy na GitHubie zobaczysz pierwszy commit.
+
+Pracuj dalej w katalogu **Powitanie**. W przykładach warsztatu zastąp nazwę SimpleWarpX-lab nazwą Powitanie. Zachowaj istniejący commit z kroku ósmego. Jeżeli połączyłaś już projekt z GitHubem w warsztacie, pomiń poniższe dodawanie origin i przejdź do kontroli wyniku. Nie musisz jeszcze znać kodu SimpleWarpX.
+
+**Na później** zachowaj kolejne części warsztatu. Gdy zechcesz bezpiecznie wypróbować zmianę, zajrzyj do lekcji [40 — gałęzie i konflikty](https://github.com/SyntaxDevTeam/Kurs-programowania-Kotlin/blob/main/lekcje/40_GALEZIE_KONFLIKTY_I_ODZYSKIWANIE.md). Do współpracy z innymi przydadzą Ci się [41 — Pull Request i Code Review](https://github.com/SyntaxDevTeam/Kurs-programowania-Kotlin/blob/main/lekcje/41_PULL_REQUEST_CODE_REVIEW_I_FORK.md) oraz [42 — Issues, Projects i uprawnienia](https://github.com/SyntaxDevTeam/Kurs-programowania-Kotlin/blob/main/lekcje/42_ISSUES_PROJECTS_I_ORGANIZACJE.md). Kiedy będziesz przygotowywać plugin do wydania, wróć do lekcji [43 — CI i wydania](https://github.com/SyntaxDevTeam/Kurs-programowania-Kotlin/blob/main/lekcje/43_GITHUB_README_BEZPIECZENSTWO_CI_I_RELEASE.md).
+
+### Szybka ścieżka dla projektu Powitanie
+
 Jeżeli masz konto GitHub, utwórz nowe prywatne repozytorium o nazwie Powitanie. Nie dodawaj w kreatorze README, .gitignore ani licencji, jeśli masz już lokalny commit.
 
 W terminalu sprawdź, czy origin nie jest już ustawione:
