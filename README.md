@@ -101,6 +101,14 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 4 (35) — Bezpieczeństwo, wydajność i zgodność platform](lekcje/35_BEZPIECZENSTWO_WYDAJNOSC_I_ZGODNOSC.md) — Uprawnienia, walidacja, limit prób, pamięć, pomiary, logi i wsparcie platform. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_35_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.9.0](projekty/35_simplewarpx.zip).
 
+- [Lekcja 5 (36) — Projekt końcowy — od pomysłu do wydania](lekcje/36_PROJEKT_KONCOWY.md) — Specyfikacja, implementacja wyszukiwarki, testy, dokumentacja, wydanie i plan rozwoju. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_36_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.10.0](projekty/36_simplewarpx.zip).
+
+### Egzamin końcowy
+
+[Test końcowy](egzamin/TEST_KONCOWY.md) · [Klucz odpowiedzi i punktacja](egzamin/KLUCZ_ODPOWIEDZI.md)
+
+36 pytań, 6 przypadków i projekt praktyczny. Łącznie 100 punktów.
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.

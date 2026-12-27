@@ -1,0 +1,37 @@
+Kotlin od zera. Poziom szósty. Lekcja 36. Projekt końcowy — od pomysłu do wydania.
+
+Ola pamięta, że nazwa miejsca zaczynała się na ry. Wśród ponad stu punktów trudno jej znaleźć tę jedną pozycję. Prosi cię o wyszukiwarkę. Mogłabyś od razu otworzyć edytor, ale po kilku minutach odkryłabyś, że w tej krótkiej prośbie brakuje kilku decyzji.
+
+Czy fragment ma wystąpić gdziekolwiek w nazwie? Czy litery mogą być wielkie? Ile wierszy zmieści się na czacie? Czy wynik ma od razu przenieść gracza? Spróbuj odpowiedzieć, zanim poznasz nasze rozwiązanie. Twoje odpowiedzi tworzą pierwszą wersję specyfikacji, czyli opisu tego, co uznamy za działającą funkcję.
+
+Umawiamy się z Olą na wyszukiwanie od początku nazwy. Wielkość liter przy wpisywaniu nie ma znaczenia. Pokażemy maksymalnie pięć nazw w kolejności alfabetycznej dla używanego zestawu znaków. Podróż pozostanie osobną decyzją. Dzięki temu Ola może spokojnie obejrzeć wyniki z konsoli lub czatu.
+
+Przygotuj siedem nazw zaczynających się od litery er. Na końcu każdej umieść cyfrę od siedmiu do jednego, zaczynając od największej. Dodaj jeszcze port i nazwę z literą er dopiero na końcu. Zapytaj o wielką literę er.
+
+Pierwsza wersja algorytmu zbiera pięć napotkanych dopasowań i porządkuje tylko tę piątkę. Których cyfr zabraknie? Jedynki i dwójki, bo pojawiły się za późno. Druga wersja porządkuje wszystkie dopasowania, a dopiero później wybiera pięć pierwszych. Teraz zobaczysz cyfry od jednego do pięciu.
+
+Gdybyś wprowadziła dane od najmniejszej cyfry, oba rozwiązania dałyby identyczny wynik. Właśnie dlatego w teście celowo odwracamy kolejność. Zwróć też uwagę na nazwy z liczbą dziesięć. Porównujemy napisy znak po znaku. Po wspólnej literze jedynka występuje przed dwójką. Nazwa kończąca się dziesiątką może więc pojawić się przed tą z dwójką. Jeśli Ola oczekuje porządku liczbowego, trzeba to osobno uzgodnić.
+
+Rozważ trzy pytania. Pierwsze zawiera niedozwolony znak. Drugie jest poprawne, ale żadna nazwa nie pasuje. Trzecie prowadzi do kilku punktów. Jeśli dla dwóch pierwszych przypadków zwrócisz tę samą pustą listę, osoba obsługująca komendę nie będzie wiedziała, czy doradzić zmianę zapisu, czy wybór innego początku nazwy.
+
+Zwrócimy brak wartości dla niepoprawnego zapisu. Pusta lista oznaczy poprawne wyszukiwanie bez trafień. Lista z elementami pozwoli ułożyć wiadomość. W projekcie o większej liczbie możliwych błędów możesz wprowadzić osobne typy wyników. Tutaj trzy sytuacje potrafimy rozpoznać bez dodatkowych klas.
+
+Skąd pobrać dane? Mamy już mapę punktów potwierdzonych przez bazę. Pytanie o kilka nazw nie wymaga kolejnej operacji na dysku. Zyskujemy też spójność z listą. Gdy administrator usunie pierwszy punkt, po potwierdzeniu zapisu ponowne pytanie powinno pokazać w jego miejsce szósty.
+
+Przygotuj dwa katalogi. W pierwszym uruchom czysty serwer. W drugim odtwórz kopię poprzedniej wersji wraz z danymi. Zapisz, z jakim dokładnie plikiem pracujesz. Na obu serwerach sprawdź wyszukiwanie, brak uprawnienia, podróż, anulowanie i ponowny start. Jeżeli deklarujesz obsługę drugiego silnika albo innej bazy, dołóż oddzielne wyniki.
+
+Wyobraź sobie, że na czystym serwerze wszystko działa. Po aktualizacji stare punkty znikają. Czy zgadzasz się na wydanie? Zatrzymaj publikację. Zachowaj kopię do diagnozy. Sprawdź wybrany silnik bazy, położenie katalogu danych i dziennik uruchomienia. Dopiero po ustaleniu przyczyny oraz powtórzeniu próby możesz zmienić decyzję.
+
+Przetestuj także powrót. Odtwórz na kopii stary plik i dane z tego samego momentu. Zobacz, które zmiany wykonane później zostałyby utracone. To ważna informacja dla osoby planującej przerwę techniczną.
+
+Napisz dwie krótkie instrukcje. Pierwszą przeczyta Ola. Potrzebuje przykładu wyszukiwania i informacji, jak przejść do znalezionego miejsca. Drugą przeczyta administratorka, która jutro będzie aktualizować serwer. Potrzebuje wersji środowiska, sposobu instalacji, kontroli po starcie i drogi powrotnej.
+
+Ola prosi już o kolejną stronę wyników. Zapisz tę prośbę w planie rozwoju. Zanim dodasz numer strony, rozstrzygnij, co się stanie, gdy między pierwszą i drugą stroną ktoś usunie punkt. Widzisz, jak daleko zaszłaś od pierwszego programu? Potrafisz przewidzieć problem, ułożyć doświadczenie i ustalić warunek, po którym rozpoznasz poprawne rozwiązanie.
+
+Zachowaj swój projekt, wyniki prób i krótką notatkę o jednej decyzji, którą dziś podjęłabyś inaczej. To będzie dobry punkt wyjścia do twojego pierwszego samodzielnego pluginu.
+
+Zanim zajrzysz do testu końcowego, pokaż komuś swój projekt. Poproś tę osobę, żeby spróbowała znaleźć rynek, mając do dyspozycji wyłącznie twoją instrukcję. Powstrzymaj się przez chwilę od podpowiadania. W miejscu, w którym padnie pierwsze pytanie, często warto dopisać przykład.
+
+W arkuszu końcowym znajdziesz krótkie pytania, sześć sytuacji do przeanalizowania i ocenę projektu. Jeśli pracowałaś na gotowym rozwiązaniu, przygotuj własny wariant pokazujący trzy wyniki. Zaktualizuj również testy i instrukcję. Dzięki temu możesz pokazać, że rozumiesz zależności między wymaganiem, kodem i spodziewanym wynikiem.
+
+Teraz pora na pracę własną. To ostatnia z trzydziestu sześciu lekcji. Odłóż rozwiązanie referencyjne, wykonaj test końcowy i porównaj swoje decyzje z kluczem dopiero po zapisaniu odpowiedzi.

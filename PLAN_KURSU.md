@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Dostępne są lekcje 1–35.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Dostępne są lekcje 1–36.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -95,7 +95,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 33. **Testowanie, debugowanie i kontrola regresji.** Testy jednostkowe i integracyjne, mocki, przypadki brzegowe, czytanie stack trace i przegląd kodu. *Dokument dostępny. Poziom VI — lekcja 2 (33). SimpleWarpX 1.8.1.*
 34. **Budowanie i wydania.** Gradle, testy w GitHub Actions, shading bez przypadkowego dublowania bibliotek, JAR, wersjonowanie, release i changelog. *Dokument dostępny. Poziom VI — lekcja 3 (34). SimpleWarpX 1.8.2.*
 35. **Bezpieczeństwo, wydajność i zgodność platform.** Uprawnienia, walidacja, ograniczenia API, pamięć, logi, polityka kompatybilności Spigot/Paper/Purpur/Folia, dokumentacja i wsparcie użytkownika. *Dokument dostępny. Poziom VI — lekcja 4 (35). SimpleWarpX 1.9.0.*
-36. **Projekt końcowy.** Od specyfikacji przez implementację i testy na wybranych serwerach do dokumentacji, wydania i planu rozwoju.
+36. **Projekt końcowy.** Od specyfikacji przez implementację i testy na wybranych serwerach do dokumentacji, wydania i planu rozwoju. *Dokument dostępny. Poziom VI — lekcja 5 (36). SimpleWarpX 1.10.0.*
 
 ---
 
@@ -142,4 +142,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji** — 35/36 lekcji. Poziomy I–V są kompletne. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji** — 36/36 lekcji. Wszystkie sześć poziomów jest gotowych. [Test końcowy](egzamin/TEST_KONCOWY.md) · [Klucz odpowiedzi i punktacja](egzamin/KLUCZ_ODPOWIEDZI.md). Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
