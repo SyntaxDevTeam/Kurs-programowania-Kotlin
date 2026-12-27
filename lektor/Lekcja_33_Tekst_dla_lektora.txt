@@ -1,0 +1,31 @@
+Kotlin od zera. Poziom szósty. Lekcja 33. Testowanie, debugowanie i kontrola regresji.
+
+Ola zgłasza, że nazwa mająca dokładnie dwadzieścia cztery znaki przestała działać. Uruchamiasz serwer, wpisujesz rynek i wszystko wygląda dobrze. Próbujesz z portem. Też działa. Czy możesz już zamknąć zgłoszenie?
+
+Sprawdź, co naprawdę różni te próby. Obie twoje nazwy są krótkie. Żadna nie dotyka granicy. Jeżeli ktoś przez pomyłkę zmniejszył maksymalną długość o jeden znak, oba sprawdzenia będą przechodziły bez względu na liczbę powtórzeń.
+
+Zamiast wymyślać kolejną nazwę, powtórz tę samą literę dwadzieścia trzy, dwadzieścia cztery i dwadzieścia pięć razy. Teraz zmieniasz tylko długość. Na pierwszych dwóch wejściach oczekujesz poprawnej nazwy, na trzecim odrzucenia. Dopiero takie doświadczenie odpowiada na pytanie Oli.
+
+Każdy test zacznij od przygotowania warunków. Potem wykonaj jedną badaną czynność. W ostatnim kroku porównaj rzeczywisty wynik z oczekiwaniem. Oczekiwanie powinno pochodzić z umowy. Jeżeli policzysz je przez wywołanie tej samej funkcji, którą sprawdzasz, funkcja może konsekwentnie mylić się po obu stronach porównania.
+
+Zrób teraz coś pozornie przewrotnego. W kopii projektu celowo zmniejsz limit do dwudziestu trzech. Uruchom testy. Jeden z nich powinien się zatrzymać na porównaniu oczekiwanego napisu z brakiem wartości. Cofnij zmianę i sprawdź ponownie. Dzięki temu wiesz, że test potrafi wykryć tę konkretną regresję, czyli powrót błędu po zmianie programu.
+
+Jeśli po celowej zmianie nadal masz zielony wynik, sprawdź liczbę uruchomionych testów i ścieżkę modułu. Czasem uruchomiłaś właściwe narzędzie w niewłaściwym miejscu.
+
+Dla niepoprawnej nazwy chcemy zwrócić odmowę jeszcze przed pobraniem listy. Zwykłe sprawdzenie wyniku nie wystarczy. Wyobraź sobie dwie wersje programu. Pierwsza odrzuca wykrzyknik od razu. Druga pobiera tysiąc nazw i dopiero potem odrzuca wykrzyknik. W obu przypadkach zobaczysz fałsz.
+
+Podstaw pod źródło krótką funkcję, która przy każdym wywołaniu zwiększa licznik. Po pytaniu o wykrzyknik sprawdź, czy licznik nadal wynosi zero. Właśnie sprawdziłaś sposób współpracy obiektów. Prosta atrapa zwracająca gotową listę to stub. Obiekt rejestrujący wywołania pełni rolę szpiega. Mock może dodatkowo weryfikować ustalone wcześniej oczekiwania dotyczące wywołań.
+
+Nie musisz jednak odtwarzać całego serwera przy pomocy atrap. Kiedy sprawdzasz, czy transakcja naprawdę wycofała wpis, użyj prawdziwej bazy testowej. Inaczej sprawdzisz tylko, czy twoja imitacja bazy zachowała się zgodnie z tym, co sama jej poleciłaś.
+
+Przy błędzie otwórz raport i znajdź nazwę testu. Przeczytaj typ wyjątku oraz wiadomość. Jeśli widzisz kolejne sekcje z przyczyną, prześledź je do najgłębszej przyczyny związanej ze zgłoszeniem. Następnie poszukaj pierwszej ramki prowadzącej do własnego kodu. Numer wiersza ma sens tylko dla dokładnie tej wersji, która została uruchomiona.
+
+Gdy widzisz błąd porównania, sprawdź obie wartości. Gdy widzisz problem z otwarciem pliku, ustal, czy test w ogóle dotarł do porównania. To zupełnie inne sytuacje. W debuggerze ustaw punkt zatrzymania na wejściu do funkcji i obejrzyj długość tekstu przed ujednoliceniem oraz po nim. Do tej próby wystarczy proces testowy.
+
+Zanim oddasz poprawkę, przejrzyj różnice tak, jakbyś dostała kod koleżanki. Czy razem z limitem nie zmienił się przypadkiem zbiór znaków? Czy test korzysta z osobnych danych? Czy usunięcie poprawki przywraca objaw? Na każde z tych pytań możesz odpowiedzieć konkretną próbą.
+
+W najkrótszym przykładzie sprawdzamy tylko długość. Dla zera wynik jest fałszywy. Dla jednego, dwudziestu trzech i dwudziestu czterech otrzymujemy prawdę. Dla dwudziestu pięciu znowu fałsz. Spróbuj podstawić pojedynczy wykrzyknik. Długość będzie poprawna. Dopiero reguła znaków zatrzyma takie wejście.
+
+W projekcie otwórz dwa raporty. Jeden pochodzi z modułu domeny, drugi z głównego projektu. Jeżeli znalazłaś tylko jeden, sprawdź, które zadanie rzeczywiście uruchomiłaś. Zachowaj też krótką notatkę, jakie dane doprowadziły do porażki przed poprawką.
+
+Teraz pora na pracę własną. Masz już sposób na powtarzalne wywołanie błędu. W kolejnym kroku uruchomimy te same kontrole przy zmianie kodu w repozytorium.

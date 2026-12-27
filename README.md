@@ -95,6 +95,8 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 1 (32) — Architektura większych pluginów](lekcje/32_ARCHITEKTURA_WIEKSZYCH_PLUGINOW.md) — Podział odpowiedzialności, wstrzykiwanie zależności, moduły Gradle i wersjonowanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_32_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.8.0](projekty/32_simplewarpx.zip).
 
+- [Lekcja 2 (33) — Testowanie, debugowanie i kontrola regresji](lekcje/33_TESTOWANIE_DEBUGOWANIE_I_REGRESJA.md) — Testy jednostkowe i integracyjne, atrapy, diagnostyka wyjątków i przegląd zmian. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_33_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.8.1](projekty/33_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
