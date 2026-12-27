@@ -142,6 +142,7 @@ Po lekcji 15 można zacząć od pracy z projektem Powitanie. Pełny warsztat wyk
 - [Lekcja 2 (39) — Codzienna praca z Git i IntelliJ IDEA](lekcje/39_GIT_CLONE_FETCH_PULL_I_INTELLIJ.md) — Klonowanie, indeks, diff, historia, fetch, pull i push w dwóch kopiach.
 - [Lekcja 3 (40) — Gałęzie, konflikty i odzyskiwanie pracy](lekcje/40_GALEZIE_KONFLIKTY_I_ODZYSKIWANIE.md) — Tworzenie gałęzi, merge, bezpieczna próba konfliktu, restore, revert i reflog.
 - [Lekcja 4 (41) — Pull Request, Code Review i współpraca Open Source](lekcje/41_PULL_REQUEST_CODE_REVIEW_I_FORK.md) — Gałąź w repozytorium, fork, opis propozycji, recenzja, poprawki i scalanie.
+- [Lekcja 5 (42) — Issues, Projects, kamienie milowe i uprawnienia](lekcje/42_ISSUES_PROJECTS_I_ORGANIZACJE.md) — Przyjmowanie zgłoszeń, etykiety, kamienie milowe, tablica, organizacja i ochrona main.
 
 ## Materiały referencyjne
 

@@ -121,6 +121,7 @@ Każda lekcja zawiera zrzut ekranu, osiem ćwiczeń i mini-test. Zacznij od jedn
 - [Lekcja 2 (39) — Codzienna praca z Git i IntelliJ IDEA](lekcje/39_GIT_CLONE_FETCH_PULL_I_INTELLIJ.md) — [Tekst dla lektora](lektor/Lekcja_39_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/39_simplewarpx.zip).
 - [Lekcja 3 (40) — Gałęzie, konflikty i odzyskiwanie pracy](lekcje/40_GALEZIE_KONFLIKTY_I_ODZYSKIWANIE.md) — [Tekst dla lektora](lektor/Lekcja_40_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/40_simplewarpx.zip).
 - [Lekcja 4 (41) — Pull Request, Code Review i współpraca Open Source](lekcje/41_PULL_REQUEST_CODE_REVIEW_I_FORK.md) — [Tekst dla lektora](lektor/Lekcja_41_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/41_simplewarpx.zip).
+- [Lekcja 5 (42) — Issues, Projects, kamienie milowe i uprawnienia](lekcje/42_ISSUES_PROJECTS_I_ORGANIZACJE.md) — [Tekst dla lektora](lektor/Lekcja_42_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/42_simplewarpx.zip).
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 

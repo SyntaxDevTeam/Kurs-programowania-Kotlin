@@ -1,0 +1,29 @@
+Git i GitHub. Lekcja 5 z sześciu. Issues, Projects, kamienie milowe i uprawnienia.
+
+Dostajesz trzy wiadomości. Pierwsza mówi, że zaginął szósty punkt. Druga zawiera prośbę o kolejną stronę wyników. Trzecia pyta, dlaczego wyszukiwanie pokazuje najwyżej pięć nazw. Czy przed tobą są trzy błędy do naprawienia?
+
+Zacznij od zebrania przykładu. Gracz ma sześć miejsc. Ich nazwy zaczynają się tak samo i kończą cyframi od jednego do sześciu. Po wyszukaniu wspólnego początku widzi pięć miejsc. Gdy wpisuje pełną nazwę szóstego punktu, pojawia się on na liście. Możesz więc odróżnić ograniczenie widoku od utraty danych.
+
+Zgłoszenie na GitHubie nazywa się issue. Dobrze przygotowane zgłoszenie pozwala drugiej osobie powtórzyć sytuację bez odgadywania, co robił gracz. Zapisz fakty, oczekiwanie i wynik. Jeśli masz dopiero relację użytkownika, wyraźnie oddziel ją od własnego pomiaru.
+
+Możesz rozwiązać problem niejasnej instrukcji przez dopisanie przykładu z sześcioma nazwami. Wprowadzenie kolejnych stron to odrębna funkcja. Co by się stało, gdyby między otwarciem pierwszej i drugiej strony administratorka usunęła jeden punkt? Musisz uzgodnić regułę, zanim obiecasz termin.
+
+Dlatego przygotujesz dwa zgłoszenia. Pierwsze dotyczy dokumentacji. Drugie zbiera pytania do projektu stronicowania. Do najbliższego kamienia milowego włączysz tylko pierwsze. Kamień milowy grupuje zadania związane z celem w danym repozytorium. Etykieta pomoże znaleźć podobne zgłoszenia, nawet jeśli trafią do różnych wydań.
+
+Status na tablicy odpowiada na jeszcze inne pytanie. Czy zadanie czeka, trwa, jest sprawdzane, czy zostało zakończone? Jeśli przeciągniesz kartę do ostatniej kolumny, sprawdź też stan samego zgłoszenia. Automatyzacja projektu może łączyć te operacje, ale nie warto zakładać tego bez sprawdzenia.
+
+Załóżmy, że koleżanka chce pomagać ci w porządkowaniu zgłoszeń. Potrzebuje możliwości oznaczania problemów i rozpoznawania duplikatów. Nie potrzebuje do tego prawa zmiany ustawień bezpieczeństwa całego repozytorium.
+
+W organizacji możesz grupować współpracowników w zespoły i przydzielać im role. Osoba porządkująca zgłoszenia, osoba zapisująca kod i właścicielka organizacji wykonują różne zadania. Zanim przyznasz dostęp, nazwij czynność, którą dana osoba ma móc wykonać. Następnie wybierz najmniejsze uprawnienie, które rzeczywiście wystarczy.
+
+Pamiętaj o tablicy. Dostęp do projektu i dostęp do źródłowego repozytorium to powiązane, ale oddzielne sprawy. Uważaj, żeby przy przepisywaniu tytułów do publicznych notatek nie ujawnić informacji z prywatnego projektu.
+
+Kiedy poprawka opisu jest gotowa, połącz propozycję zmiany z numerem zgłoszenia. Osoba przeglądająca kod przeczyta wtedy pierwotną prośbę. Po scaleniu sprawdź, czy zamknęła się właściwa sprawa. Nie zamykaj zgłoszenia o stronicowaniu tylko dlatego, że oba dotyczą tej samej listy.
+
+Na końcu spójrz na projekt oczami osoby, która jutro przejmie twoje obowiązki. Czy potrafi w kilka minut znaleźć otwarte pytanie, ukończoną poprawkę i dowód jej sprawdzenia? Jeśli tak, tablica spełnia swoją rolę.
+
+Przy pierwszym zgłoszeniu zapisz numery sześciu punktów w kolejności od jednego do sześciu. Przy drugim opisz sytuację, w której usunięto punkt pomiędzy wyświetleniem dwóch stron. Zwróć uwagę, że pierwszy przypadek da się już dzisiaj odtworzyć. Drugi służy uzgodnieniu projektu przyszłej funkcji.
+
+Przygotuj tablicę z czterema stanami. Do zrobienia, w toku, do sprawdzenia i gotowe. Dodaj do niej istniejące zgłoszenia przez ich adresy. Otwórz obie karty i porównaj numery ze źródłowymi sprawami. W opisie propozycji poprawki użyj właściwego numeru po słowie zamykającym zgłoszenie. Dopiero po scaleniu do domyślnej gałęzi sprawdź końcowy rezultat. Jeśli pracujesz sama, nie wprowadzaj reguły wymagającej zgody drugiego recenzenta, do którego nie masz dostępu.
+
+Teraz pora na osiem ćwiczeń i krótki test. Zachowaj numer zamkniętej sprawy, numer propozycji zmiany oraz otwarte pytanie dotyczące stronicowania.
