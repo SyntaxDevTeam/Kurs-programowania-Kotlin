@@ -122,6 +122,9 @@ Każda lekcja zawiera zrzut ekranu, osiem ćwiczeń i mini-test. Zacznij od jedn
 - [Lekcja 3 (40) — Gałęzie, konflikty i odzyskiwanie pracy](lekcje/40_GALEZIE_KONFLIKTY_I_ODZYSKIWANIE.md) — [Tekst dla lektora](lektor/Lekcja_40_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/40_simplewarpx.zip).
 - [Lekcja 4 (41) — Pull Request, Code Review i współpraca Open Source](lekcje/41_PULL_REQUEST_CODE_REVIEW_I_FORK.md) — [Tekst dla lektora](lektor/Lekcja_41_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/41_simplewarpx.zip).
 - [Lekcja 5 (42) — Issues, Projects, kamienie milowe i uprawnienia](lekcje/42_ISSUES_PROJECTS_I_ORGANIZACJE.md) — [Tekst dla lektora](lektor/Lekcja_42_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/42_simplewarpx.zip).
+- [Lekcja 6 (43) — Od README do sprawdzonego wydania](lekcje/43_GITHUB_README_BEZPIECZENSTWO_CI_I_RELEASE.md) — [Tekst dla lektora](lektor/Lekcja_43_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/43_simplewarpx.zip).
+
+[Sprawdzian Git i GitHub](egzamin/TEST_GIT_I_GITHUB.md) · [Klucz i zasady oceniania](egzamin/KLUCZ_GIT_I_GITHUB.md) — 24 pytania i 6 zadań praktycznych, 60 punktów.
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 

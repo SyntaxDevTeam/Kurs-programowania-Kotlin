@@ -1,0 +1,35 @@
+Git i GitHub. Lekcja 6 z sześciu. Od README do sprawdzonego wydania.
+
+W katalogu wynikowym masz paczkę z wczoraj i paczkę z dzisiaj. Obie mają ten sam numer wersji. Na stronie repozytorium widzisz zielony znak przy ostatniej poprawce instrukcji. Administratorka pyta, który plik ma pobrać i jak sprawdzić, czy to właściwy egzemplarz.
+
+Zacznij od końca. Potrzebujesz wydania wskazującego konkretną wersję źródeł. Do wydania chcesz dołączyć sprawdzony plik. Żeby go rozpoznać, trzeba znać wynik budowania i sumę kontrolną. Żeby stwierdzić, co naprawdę sprawdzono, trzeba zajrzeć do przebiegu automatyzacji.
+
+W tej lekcji przejdziesz całą drogę do szkicu wydania. Publikacja będzie osobną decyzją. Jeśli nie uruchomiłaś jeszcze serwera, zapisz, której próby brakuje. To uczciwa i przydatna informacja dla osoby oczekującej na paczkę.
+
+Otwórz główną stronę i spróbuj zapomnieć, że jesteś autorką projektu. Czy potrafisz powiedzieć, do czego służy plugin? Czy wiesz, jakiego serwera potrzebujesz? Czy potrafisz znaleźć instrukcję instalacji, sposób zgłaszania problemu i warunki korzystania z kodu?
+
+Przyjrzyj się plikowi z licencją. W warsztacie zachowujemy licencję materiału źródłowego i informację o autorze. Kiedy dodajesz cudzą bibliotekę, sprawdź jej własne warunki. Sam fakt, że kod można przeczytać na stronie, nie rozstrzyga, co wolno dołączyć do własnej paczki.
+
+Pomyśl również o osobie, która odkryje problem bezpieczeństwa. Powinna wiedzieć, jak opisać go prywatnie, których wersji dotyczy wsparcie i czego nie wklejać do zgłoszenia. Nie deklaruj adresu kontaktowego, którego nikt nie sprawdza.
+
+Do tej pory plik z instrukcjami budowania leżał w katalogu szkoleniowym jako tekst. Za chwilę umieścisz go w miejscu, w którym GitHub szuka definicji pracy. Przed wysłaniem przeczytaj kroki, które wykona maszyna. Upewnij się, że nie wymagają prywatnych danych i nie próbują publikować czegokolwiek na twoim serwerze.
+
+W naszym ćwiczeniu sprawdzenia mogą rozpocząć się po wysłaniu zmian oraz przy pracy nad propozycją połączenia. Dlatego czasami zobaczysz dwa przebiegi. Sprawdź rodzaj zdarzenia i identyfikator wersji. Przy próbie wydania interesuje nas konkretny zapis znajdujący się już na głównej gałęzi.
+
+Zwróć uwagę na różnicę między ciągłą integracją a dostarczaniem zmian. Automatyczne testy i zbudowanie pliku to jedna część procesu. Przygotowanie zweryfikowanej paczki do wydania to kolejna. Automatyczne wdrożenie jej na działającym serwerze wymagałoby dalszych zasad, kontroli dostępu i możliwości powrotu. W tym ćwiczeniu serwer produkcyjny pozostaje poza zasięgiem automatyzacji.
+
+Na stronie przebiegu sprawdź najpierw, czy testy rzeczywiście się uruchomiły. Jeśli narzędzie nie zdołało pobrać biblioteki i zakończyło pracę podczas konfiguracji, nadal nic nie wiesz o wyniku testów programu. Odszukaj pierwszy nieudany krok, a potem przyczynę w jego dzienniku.
+
+Po sukcesie pobierz artefakt i sprawdź sumę kontrolną. Do instalacji wybierz paczkę pluginu z zależnościami. Archiwum źródeł dołączane automatycznie przez GitHub ma inne przeznaczenie. Ktoś, kto chce tylko uruchomić plugin, potrzebuje jasnej informacji, który plik umieścić na serwerze.
+
+Sprawdź ten sam egzemplarz na czystym środowisku i na kopii dotychczasowych danych. Zapisz wynik odczytu punktów po restarcie i próbę anulowania. Jeżeli któraś z prób nie przeszła, powstrzymaj wydanie. Po zmianie kodu i ponownym budowaniu zacznij weryfikację nowego egzemplarza.
+
+Zanim uznasz zadanie za zakończone, poproś drugą osobę, żeby spróbowała znaleźć drogę od zgłoszenia o szóstym punkcie do poprawionej instrukcji. Pracując samodzielnie, wróć do tej próby po krótkiej przerwie. Otwórz numer sprawy, odszukaj powiązaną propozycję i sprawdź, która wersja zawiera zmianę.
+
+Jeżeli potrafisz przejść od pytania gracza do konkretnego wiersza, a potem do sprawdzonej paczki, twoje repozytorium opowiada zrozumiałą historię pracy. Właśnie po to uczyłaś się zarówno narzędzi na własnym komputerze, jak i obsługi serwisu GitHub.
+
+Otwórz na stronie zakładkę z automatyzacjami i odszukaj właściwe uruchomienie. Sprawdź, czy zdarzenie dotyczy wysłania zmian na główną gałąź. Otwórz zadanie weryfikujące, przejrzyj wynik testów oraz sprawdzenia zawartości archiwum. Potem wróć do podsumowania i odszukaj artefakt. Po pobraniu zachowaj układ katalogów, bo plik z sumą odwołuje się do konkretnej ścieżki.
+
+W szkicu wydania zapisz wersję środowiska, zmianę widoczną dla użytkownika i sposób powrotu do poprzedniego stanu. W tym ćwiczeniu nie musisz niczego upubliczniać. Jeśli automatyzacja była niedostępna, wskaż, co uruchomiłaś lokalnie i jakiej kontroli w serwisie nadal brakuje. Taką notatkę możesz wykorzystać, kiedy wrócisz do projektu.
+
+Teraz pora na osiem ćwiczeń i krótki test. Zachowaj kartę wydania i powiązane wyniki. Zakończ moduł osobnym testem Git i GitHub, a klucz otwórz po zapisaniu odpowiedzi.

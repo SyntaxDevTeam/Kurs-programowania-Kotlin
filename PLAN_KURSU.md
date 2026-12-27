@@ -143,6 +143,9 @@ Po lekcji 15 można zacząć od pracy z projektem Powitanie. Pełny warsztat wyk
 - [Lekcja 3 (40) — Gałęzie, konflikty i odzyskiwanie pracy](lekcje/40_GALEZIE_KONFLIKTY_I_ODZYSKIWANIE.md) — Tworzenie gałęzi, merge, bezpieczna próba konfliktu, restore, revert i reflog.
 - [Lekcja 4 (41) — Pull Request, Code Review i współpraca Open Source](lekcje/41_PULL_REQUEST_CODE_REVIEW_I_FORK.md) — Gałąź w repozytorium, fork, opis propozycji, recenzja, poprawki i scalanie.
 - [Lekcja 5 (42) — Issues, Projects, kamienie milowe i uprawnienia](lekcje/42_ISSUES_PROJECTS_I_ORGANIZACJE.md) — Przyjmowanie zgłoszeń, etykiety, kamienie milowe, tablica, organizacja i ochrona main.
+- [Lekcja 6 (43) — Od README do sprawdzonego wydania](lekcje/43_GITHUB_README_BEZPIECZENSTWO_CI_I_RELEASE.md) — Dokumentacja repozytorium, licencje, bezpieczeństwo, GitHub Actions, artefakty, tagi i Releases.
+
+[Sprawdzian Git i GitHub](egzamin/TEST_GIT_I_GITHUB.md) · [Klucz i zasady oceniania](egzamin/KLUCZ_GIT_I_GITHUB.md) — 24 pytania i 6 zadań praktycznych, 60 punktów.
 
 ## Materiały referencyjne
 
