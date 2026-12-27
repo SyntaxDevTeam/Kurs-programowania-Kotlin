@@ -139,6 +139,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 Po lekcji 15 można zacząć od pracy z projektem Powitanie. Pełny warsztat wykorzystuje SimpleWarpX. Moduł ma własną punktację i pozostaje poza 36 lekcjami podstawowymi.
 
 - [Lekcja 1 (38) — Pierwsze repozytorium i bezpieczne konto](lekcje/38_GIT_GITHUB_PIERWSZE_REPOZYTORIUM.md) — Git lokalnie, konto, 2FA, HTTPS, tokeny, SSH, pierwszy commit i push.
+- [Lekcja 2 (39) — Codzienna praca z Git i IntelliJ IDEA](lekcje/39_GIT_CLONE_FETCH_PULL_I_INTELLIJ.md) — Klonowanie, indeks, diff, historia, fetch, pull i push w dwóch kopiach.
 
 ## Materiały referencyjne
 

@@ -1,0 +1,29 @@
+Git i GitHub. Lekcja 2 z sześciu. Codzienna praca z Git i IntelliJ IDEA.
+
+Wczoraj poprawiłaś opis wyszukiwarki na laptopie. Dzisiaj pracujesz na innym komputerze. Otwierasz stronę projektu i widzisz starą instrukcję. Czy Git zgubił twoją pracę?
+
+Spróbuj odtworzyć wczorajsze czynności. Zapisałaś plik. Utworzyłaś commit. A czy wysłałaś go na serwer? To właśnie tę różnicę przećwiczysz na jednym komputerze. Przygotujesz dwa katalogi, które będą udawać laptop i komputer w pracowni.
+
+W obu zobaczysz te same nazwy plików. Zmiana w jednym katalogu nie zmieni automatycznie drugiego. Przed każdym poleceniem spójrz na ścieżkę. W tym ćwiczeniu najłatwiej pomylić miejsce pracy.
+
+Wyobraź sobie, że otwierasz notatkę o wyszukiwaniu. W ostatniej zapisanej wersji jest informacja o pięciu wynikach. Dopisujesz zdanie o początku nazwy i przygotowujesz plik do commitu. Potem przychodzi ci do głowy jeszcze jedna informacja. Dopisujesz zdanie o pracy na drugim komputerze.
+
+Co zostanie zapisane, jeśli teraz utworzysz commit? Tylko pierwsza poprawka. Git zapamiętał treść z chwili dodania do indeksu. Ostatnie zdanie nadal leży w pliku roboczym. Możesz więc mieć jednocześnie przygotowaną i nieprzygotowaną zmianę tego samego pliku.
+
+Zwykłe porównanie pokaże, co pozostało w katalogu roboczym względem indeksu. Porównanie przygotowanych zmian pokaże, co za chwilę trafi do historii. Otwórz oba widoki i przeczytaj dodane wiersze. Dzięki temu łatwiej nadać commitowi opis, który naprawdę odpowiada jego zawartości.
+
+Z pierwszego katalogu wysyłasz poprawkę. Drugi katalog nadal pamięta położenie zdalnej gałęzi z chwili klonowania. Sam komunikat, że wszystko jest aktualne, może więc opisywać stan sprzed kilku minut.
+
+Pobierz teraz informację o zmianach. To czynność nazywana fetch. Na dysku pojawią się nowe obiekty i zmieni się lokalny zapis położenia zdalnej gałęzi. Otwórz notatkę w edytorze. Nadal widzisz starą treść. Możesz obejrzeć różnice, zanim włączysz cudzą pracę do swojej gałęzi.
+
+Kiedy wykonasz pull z warunkiem prostego przesunięcia, Git pobierze informacje i spróbuje przesunąć twoją gałąź do przodu. Jeśli obie strony mają własne nowe commity, zatrzyma się. To dobry moment, żeby obejrzeć historię i świadomie wybrać sposób połączenia.
+
+Otwórz obie kopie w osobnych oknach IntelliJ. W pierwszej znajdź historię pliku. W drugiej sprawdź nazwę bieżącej gałęzi. Zauważ, że poprawka z terminala jest widoczna także w edytorze. Oba narzędzia korzystają z tego samego repozytorium w danym katalogu.
+
+Kiedy przechodzisz od terminala do okna zatwierdzania, przyjrzyj się zaznaczonym zmianom. W zależności od ustawień IntelliJ możesz pracować z listami zmian albo z indeksem Git. Przy pierwszym podejściu dokończ ćwiczenie jedną metodą, a w drugim narzędziu sprawdź efekt. Nie twórz drugi raz tej samej poprawki.
+
+W ćwiczeniu nazwij drugą kopię pracownią. Po sklonowaniu sprawdź również dane autora. Ustawienia zapisane lokalnie w pierwszym katalogu nie wędrują razem z historią. W pierwszej kopii dopisz zdanie o sprawdzeniu początku nazwy, dodaj plik do indeksu i dopiero potem dopisz zdanie o drugiej kopii. W krótkim raporcie stanu zobaczysz dwie litery em. Każda opisuje inne porównanie.
+
+Utwórz dwa osobne zapisy. Po wysłaniu obu do repozytorium przejdź do pracowni i pobierz informacje. Powinnaś znaleźć dwa nowe wpisy w historii zdalnej gałęzi. Po prostym przesunięciu lokalnej gałęzi do przodu w pliku pojawią się oba zdania. Jeśli otrzymałaś inną liczbę, sprawdź, w którym momencie wykonałaś klonowanie i czy ktoś w międzyczasie przesłał inne zmiany.
+
+Teraz pora na osiem ćwiczeń i krótki test. Zostaw oba katalogi na tej samej wersji i bez zmian roboczych. W kolejnym ćwiczeniu celowo doprowadzisz do konfliktu.
