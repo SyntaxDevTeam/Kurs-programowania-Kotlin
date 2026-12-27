@@ -119,6 +119,7 @@ Każda lekcja zawiera zrzut ekranu, osiem ćwiczeń i mini-test. Zacznij od jedn
 
 - [Lekcja 1 (38) — Pierwsze repozytorium i bezpieczne konto](lekcje/38_GIT_GITHUB_PIERWSZE_REPOZYTORIUM.md) — [Tekst dla lektora](lektor/Lekcja_38_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/38_simplewarpx.zip).
 - [Lekcja 2 (39) — Codzienna praca z Git i IntelliJ IDEA](lekcje/39_GIT_CLONE_FETCH_PULL_I_INTELLIJ.md) — [Tekst dla lektora](lektor/Lekcja_39_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/39_simplewarpx.zip).
+- [Lekcja 3 (40) — Gałęzie, konflikty i odzyskiwanie pracy](lekcje/40_GALEZIE_KONFLIKTY_I_ODZYSKIWANIE.md) — [Tekst dla lektora](lektor/Lekcja_40_Tekst_dla_lektora.txt) · [Projekt ZIP](projekty/40_simplewarpx.zip).
 
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 

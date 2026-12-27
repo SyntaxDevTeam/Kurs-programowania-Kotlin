@@ -1,0 +1,29 @@
+Git i GitHub. Lekcja 3 z sześciu. Gałęzie, konflikty i odzyskiwanie pracy.
+
+Ola czyta opis pięciu wyników wyszukiwania. Prosi, żeby dopisać, że najpierw sortujemy nazwy. W tym samym czasie administratorka zauważa, że liczba pięć jest górnym ograniczeniem. Jeśli pasują tylko dwa miejsca, pojawią się dwa.
+
+Obie uwagi są trafne. Dwie osoby otwierają ten sam wiersz i zapisują go na dwa różne sposoby. Kiedy spotkają się ich zmiany, Git potrafi wskazać różnicę. Nie zna jednak wymagań wyszukiwarki. Decyzja o końcowym brzmieniu będzie należała do ciebie.
+
+Gałąź to nazwana wskazówka na commit. Gdy tworzysz nową gałąź, przez chwilę dwie nazwy prowadzą do tego samego miejsca. Potem wykonujesz pierwszy zapis i przesuwa się wskazówka gałęzi, na której pracujesz.
+
+W naszym ćwiczeniu zostawimy główną gałąź w spokoju. Utworzymy dwie gałęzie robocze z tego samego miejsca. W pierwszej opiszemy sortowanie. Potem wrócimy do punktu wyjścia i w drugiej zmienimy ten sam wiersz. Jeśli zapomnisz o powrocie, druga zmiana będzie zwykłym następstwem pierwszej. Konflikt może wcale się nie pojawić.
+
+Przed łączeniem zadaj sobie pytanie, gdzie ma trafić wynik. Przełącz się na tę gałąź. Dopiero potem wskaż, skąd mają przyjść zmiany.
+
+Kiedy połączenie się zatrzyma, otwórz plik. Zobaczysz górny fragment, linię rozdzielającą i dolny fragment. W naszym zwykłym scalaniu górna wersja pochodzi z bieżącej gałęzi. Dolna przedstawia wersję dołączaną.
+
+Nie wybieraj automatycznie całego pliku jednej osoby. Przeczytaj oba zdania. Możesz napisać trzecie, które zachowuje sens obu. W naszym przykładzie będzie to informacja o najwyżej pięciu wynikach po sortowaniu. Usuń znaczniki i przeczytaj cały akapit jeszcze raz.
+
+Zatrzymaj się na chwilę. Czy poprawiony opis zgadza się z zachowaniem programu? Podstaw dwie pasujące nazwy, a potem siedem podanych w odwrotnej kolejności. Dopiero teraz oznacz plik jako rozwiązany i zatwierdź połączenie.
+
+Kiedy coś pójdzie źle, najpierw ustal, gdzie jest pomyłka. Może tylko przygotowałaś za dużo plików do commitu. Wtedy wystarczy wyjąć jeden z indeksu i zachować jego treść na dysku.
+
+Jeśli trwa nieudane scalanie rozpoczęte w czystym katalogu, możesz przerwać tę próbę i zacząć jeszcze raz. Jeżeli błąd jest już w historii, z której korzystają inni, wygodniejszy będzie nowy commit odwracający zmianę. Dzięki temu koleżanka zobaczy, co się stało, i nie straci podstawy swojej pracy.
+
+Gdy zniknęła nazwa lokalnej gałęzi, czasem pomaga dziennik ostatnich położeń. Najpierw obejrzyj odnaleziony zapis. Potem utwórz nową gałąź wskazującą na ten commit. Taki dziennik ma ograniczoną trwałość. Nie odzyska tekstu, którego nigdy nie zapisałaś w żaden sposób.
+
+W części praktycznej zaplanuj dwa podejścia. Po pierwszym wywołaniu konfliktu przeczytaj stan repozytorium i przerwij próbę przed wprowadzeniem własnych poprawek. Upewnij się, że widzisz ponownie wersję z maksymalną liczbą wyników. Teraz powtórz scalenie, napisz wspólne zdanie i sprawdź, czy w pliku nie pozostały znaczniki.
+
+W drugiej części dopiszesz omyłkową notatkę. Wyjmij ją z indeksu i sprawdź, czy nadal istnieje na dysku. Dopiero potem celowo ją zatwierdź i odwróć ten zwykły zapis. Jeżeli porównanie z wersją sprzed pomyłki jest puste, a w historii widzisz dwa nowe wpisy, uzyskałaś właściwy efekt. Do przeglądu przygotujesz osobną gałąź zawierającą jedynie końcową treść.
+
+Teraz pora na osiem ćwiczeń i krótki test. Zachowaj osobną gałąź z jednym czytelnym commitem do przeglądu. Główna gałąź pozostaje bez zmian.
