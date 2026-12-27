@@ -1,0 +1,29 @@
+Git i GitHub. Lekcja 4 z sześciu. Pull Request, Code Review i współpraca Open Source.
+
+W poprzednim ćwiczeniu zostawiłaś na osobnej gałęzi jedno zdanie o wyszukiwaniu. Wiesz już, dlaczego powinno mówić o pięciu nazwach po sortowaniu. Koleżanka, która właśnie otworzyła projekt, nie widziała jednak waszej dyskusji. Jak ma sprawdzić, czy poprawka jest trafna?
+
+Możesz wysłać jej cały katalog i poprosić, żeby znalazła różnicę. Możesz też wskazać dwie wersje i pozwolić GitHubowi pokazać zmieniony wiersz. Właśnie temu służy pull request. Pokazujesz propozycję połączenia zmian i otwierasz miejsce na rozmowę o konkretnych fragmentach.
+
+Otwarcie propozycji pozostawia główną gałąź bez zmian. Ktoś może teraz poprosić o przykład, wskazać literówkę albo zauważyć pomyłkę w założeniach. Wszystkie te informacje zostaną przy tej samej propozycji.
+
+Wyobraź sobie dwa pola na ekranie. Pierwsze pyta, gdzie ma trafić gotowy wynik. Drugie pyta, gdzie znajduje się twoja poprawka. W naszym przypadku celem jest główna gałąź własnego warsztatu, a źródłem gałąź z opisem limitu.
+
+Zanim przejdziesz dalej, przewiń stronę do różnic. Powinien zmienić się jeden plik i jeden wiersz. Jeżeli widzisz cały projekt jako nowy albo dziesiątki niezwiązanych plików, zatrzymaj się. Sprawdź oba repozytoria, kierunek porównania i wspólną historię.
+
+Przy własnym repozytorium wystarcza gałąź. Gdy pracujesz nad cudzym projektem bez prawa zapisu, możesz przygotować własną kopię na GitHubie połączoną z oryginałem. Taka kopia to fork. Z niej możesz zaproponować poprawkę właścicielowi. Zanim to zrobisz, przeczytaj zasady współpracy i ustal, czy projekt przyjmuje takie zmiany.
+
+Porównaj dwa komentarze. Pierwszy mówi, że opis jest słaby. Drugi pyta, co zobaczy gracz, jeśli tylko dwie nazwy pasują do prefiksu, i proponuje dopisanie przykładu z dwiema nazwami. Po którym z tych komentarzy łatwiej ci zaplanować pracę?
+
+Dobra recenzja wskazuje miejsce, opisuje skutki i podaje próbę do wykonania. Jeśli sama nie jesteś pewna zachowania, zadaj pytanie. Jeśli zauważyłaś błąd prowadzący do utraty danych, wyraźnie zaznacz, że wymaga poprawy przed połączeniem.
+
+Jako autorka możesz odpowiedzieć kolejnym commitem na tej samej gałęzi. Po wysłaniu GitHub pokaże poprawkę w istniejącym zgłoszeniu. Przygotuj krótką odpowiedź, co zmieniłaś i jak to sprawdziłaś. Daj osobie sprawdzającej możliwość ponownego obejrzenia wyniku.
+
+Gdy propozycja zostanie przyjęta, otwórz główną gałąź na stronie i odszukaj gotowe zdanie. Potem zaktualizuj swoją drugą kopię. Zauważ, że zmiana widoczna na stronie nadal musi dotrzeć do twojego komputera.
+
+Zależnie od sposobu scalania identyfikator końcowego zapisu może różnić się od identyfikatora poprawki na gałęzi. Dlatego sprawdź końcową treść i historię głównej gałęzi. Podczas ćwiczenia wystarczy zostawić gałęzie na miejscu. Porządkowanie zacznij dopiero wtedy, kiedy masz pewność, że wynik jest bezpiecznie zapisany.
+
+W zakładce z propozycjami zmian otwórz nowy formularz. Sprawdź, czy jako cel widzisz główną gałąź swojego warsztatu. W opisie podaj przykład z dwiema nazwami i przykład z sześcioma. W pierwszym oczekujesz obu nazw. W drugim po sortowaniu powinna pojawić się pierwsza piątka. Zapisz osobno przewidywanie oraz to, co faktycznie udało się potwierdzić.
+
+W widoku zmienionych plików znajdziesz miejsce na komentarz przy konkretnym wierszu. Jeśli ćwiczysz samodzielnie, nie próbuj zatwierdzać własnej pracy jako drugi recenzent. Zostaw zwykłą uwagę, przygotuj poprawkę i wyślij kolejny zapis. Po scaleniu sprawdź wynik także w katalogu pracowni.
+
+Teraz pora na osiem ćwiczeń i krótki test. Zachowaj numer własnej propozycji i jedną uwagę, która pomogła poprawić opis. W kolejnej lekcji uporządkujesz zgłoszenia.
