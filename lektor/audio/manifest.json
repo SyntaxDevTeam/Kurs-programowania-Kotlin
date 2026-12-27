@@ -250,5 +250,12 @@
     "source": "Lekcja_36_Tekst_dla_lektora.txt",
     "source_sha256": "b697e2c9cd8aeaa3f7d98ba1b16318c74bb41f7cf3858b7e92b1bed5db188120",
     "voice": "pl-PL-MarekNeural"
+  },
+  "Lekcja_37.mp3": {
+    "audio_sha256": "40394b1717d18b4187480090be95d35499332742f6b9bca33e953e6fd7a354d7",
+    "rate": "+15%",
+    "source": "Lekcja_37_Tekst_dla_lektora.txt",
+    "source_sha256": "fe96a267414d86d99ea2fdac6bdb097b0326d62880af334fbee850e229337462",
+    "voice": "pl-PL-MarekNeural"
   }
 }
