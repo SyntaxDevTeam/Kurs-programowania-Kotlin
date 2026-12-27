@@ -1,0 +1,35 @@
+Kotlin od zera. Poziom piąty. Lekcja 29. Współbieżność, Folia i poprawne schedulery.
+
+Wyobraź sobie, że Ola wpisuje komendę podróży na rynek. Zostały trzy sekundy. W tym czasie Ola wychodzi z gry i natychmiast wraca. Po zalogowaniu widzi już nowe powitanie. Czy za chwilę powinna zostać przeniesiona na rynek?
+
+Pewnie odpowiedziałaś, że podróż powinna wygasnąć. A teraz przyjrzyj się temu, czym dysponuje kod. Identyfikator konta po ponownym wejściu jest dokładnie taki sam. Nawet blok, na którym stoi Ola, może być ten sam. Jeżeli sprawdzisz tylko te dwie rzeczy, wyszukasz właściwe konto i wykonasz cudze, przedawnione polecenie z poprzedniej sesji.
+
+Współbieżność zaczyna się już tutaj. Dwie czynności mogą przeplatać się w czasie, nawet jeśli ich kolejne kroki wykonuje jeden wątek. Równoległość pojawia się, gdy część pracy naprawdę odbywa się jednocześnie. W obu przypadkach pytaj, co mogło się zmienić od chwili podjęcia decyzji.
+
+Administrator prosi o raport. W chwili przyjęcia prośby na liście są rynek i rzeka. Podczas liczenia dochodzi port. Czy raport z wynikiem dwa jest błędny? To zależy, na jaki moment umówiłaś się z administratorem. Przyjmiemy stan z chwili zlecenia.
+
+Na wątku serwera kopiujemy nazwy. W tle grupujemy je według pierwszej litery. Obie nazwy zaczynają się na er, więc dostaniemy jedną grupę z dwoma elementami. Kopiujemy listę napisów. Gdybyś skopiowała listę graczy, nadal miałabyś w ręku odwołania do żywych obiektów serwera. Sama kopia pojemnika nie rozwiązałaby problemu.
+
+Odwrotna sytuacja dotyczy teleportacji. Tu właśnie chcesz znać aktualne uprawnienia oraz stan podłoża w chwili wykonania. Zapamiętana nazwa wystarcza do raportu. Zapamiętana wczoraj informacja, że pod nogami jest kamień, nie wystarcza do bezpiecznej podróży.
+
+Scheduler to mechanizm, któremu zlecasz wykonanie czynności w odpowiednim czasie i kontekście. Na zwykłym Paper zadanie synchroniczne obsługujące grę trafia na główny wątek. Przy dwudziestu tikach na sekundę sześćdziesiąt tików zajmuje trzy sekundy. Przy dziesięciu trwa już sześć. Usypianie wątku serwera zatrzymałoby również pracę potrzebną pozostałym graczom.
+
+Folia może aktualizować niezależne regiony równolegle. Pomyśl o dwóch graczach oddalonych o tysiące bloków. Chcesz za chwilę wysłać wiadomość jednemu z nich. Gracz może w tym czasie przenieść się do innego regionu. Dlatego zadanie związane z graczem powierz mechanizmowi przypisanemu do tej encji. Podąży za nią. Kiedy encja przestanie istnieć, potrzebujesz krótkiego sprzątania, które nie próbuje już korzystać z gracza.
+
+A jeśli chodzi o lampę przy wejściu na rynek? Lampa ma stałe współrzędne. Właściwy jest mechanizm regionu zawierającego ten blok. Zadania dotyczące globalnego stanu, na przykład czasu świata, należą do mechanizmu globalnego. Nie daje on swobodnego dostępu do bloków w innych regionach. Obliczenia na prywatnej kopii danych możesz z kolei wykonać poza wątkami gry.
+
+Spróbuj teraz zaplanować podróż między regionami. Region docelowy sprawdza miejsce. Do kontekstu gracza wraca wynik oraz numer żądania. Tam sprawdzasz, czy prośba nadal obowiązuje, i rozpoczynasz teleportację asynchroniczną. W międzyczasie podłoże mogło się zmienić. Dla miejsc wymagających gwarancji bezpieczeństwa potrzebujesz dodatkowej reguły, na przykład chronionej strefy lądowania. Żaden numer żądania nie zabezpieczy samego bloku przed zniszczeniem.
+
+Korutyna pozwala opisać pracę, którą można zawiesić i wznowić. Wyobraź sobie, że czekasz na potwierdzenie. Możesz oddać wątek innym zadaniom do czasu otrzymania odpowiedzi. Samo dopisanie słowa suspend do funkcji nie zamieni blokującego odczytu bazy w taką operację. Dlatego zostawiamy obsługę bazy na jej dotychczasowym, osobnym wątku.
+
+Dla raportu tworzymy zakres życia powiązany z usługą. Wybieramy pulę do obliczeń i zapamiętujemy uchwyt uruchomionej pracy. Dopóki raport trwa, odrzucamy kolejne zlecenie. Przy wyłączeniu usługi anulujemy cały zakres. Anulowanie wymaga współpracy. Tuż przed zapisaniem komunikatu sprawdzamy, czy zadanie jest nadal aktywne. Przy bardzo długiej pętli warto sprawdzać to również w jej środku.
+
+Czy warto uruchamiać korutynę, żeby policzyć dwa napisy? Dla tak małej listy prosty kod na miejscu prawdopodobnie byłby tańszy. Używamy krótkiego raportu, żebyś mogła prześledzić przekazanie danych i zamknięcie zadania bez dodatkowych trudności związanych z siecią.
+
+Przy próbie na serwerze dodaj jeszcze port i poproś o nowy raport. W logu szukaj jednej nazwy na pe i dwóch na er. Potem zacznij podróż i wyjdź przed jej zakończeniem. Właśnie sprawdziłaś dwa zupełnie różne powody, dla których wynik pracy może stać się nieaktualny.
+
+Zanim przejdziesz do zadań, znajdź w klasie raportu dwa miejsca. Pierwsze odpowiada na pytanie, czy poprzednia praca nadal trwa. Drugie sprawdza, czy przed publikacją wciąż wolno kontynuować. To dwie różne kontrole. Pierwsza chroni przed uruchomieniem kolejnego raportu, druga pozwala zauważyć anulowanie już rozpoczętego.
+
+Wróć jeszcze do krótkiego przykładu z listą. W kopii widzimy dwa elementy na er, a na żywej liście są już trzy nazwy. Jeśli zamiast kopii przekażesz tę samą listę pod nową nazwą, zobaczysz również port. Zmiana nazwy zmiennej nie stworzyła drugiego pojemnika.
+
+Teraz pora na pracę własną. Potrafisz już odróżnić stan z chwili zlecenia od stanu potrzebnego przy wykonaniu. W kolejnej lekcji do decyzji o podróży dopuścimy drugi plugin.

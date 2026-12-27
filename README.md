@@ -85,9 +85,11 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 4 (28) — Bazy danych SQL](lekcje/28_BAZY_DANYCH_SQL.md) — SimpleWarpX 1.4.0, JDBC, HikariCP, SQLite, MySQL i MariaDB, migracje oraz asynchroniczny zapis, **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_28_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.4.0](projekty/28_simplewarpx.zip).
 
+- [Lekcja 5 (29) — Współbieżność, Folia i poprawne schedulery](lekcje/29_WSPOLBIEZNOSC_FOLIA_I_SCHEDULERY.md) — Własność regionu i encji, planowanie zadań, korutyny i anulowanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_29_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.5.0](projekty/29_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
-Pozostałe lekcje będą tworzone **po jednej**, a nie masowo. Każda zostanie udostępniona w osobnym pliku `.md`. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
+Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
 
 ## Projekty do pobrania
 
