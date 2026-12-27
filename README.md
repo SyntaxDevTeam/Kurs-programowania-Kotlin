@@ -87,6 +87,8 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 5 (29) — Współbieżność, Folia i poprawne schedulery](lekcje/29_WSPOLBIEZNOSC_FOLIA_I_SCHEDULERY.md) — Własność regionu i encji, planowanie zadań, korutyny i anulowanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_29_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.5.0](projekty/29_simplewarpx.zip).
 
+- [Lekcja 6 (30) — Integracje i rozszerzalność](lekcje/30_INTEGRACJE_I_ROZSZERZALNOSC.md) — Zależności opcjonalne, usługi, własne zdarzenia i anulowanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_30_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.6.0](projekty/30_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.

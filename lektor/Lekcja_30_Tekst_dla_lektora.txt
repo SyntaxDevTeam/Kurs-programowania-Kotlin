@@ -1,0 +1,33 @@
+Kotlin od zera. Poziom piąty. Lekcja 30. Integracje i rozszerzalność.
+
+Na rynku trwa budowa. Administrator chce na godzinę zamknąć wejście przez warp, a po zakończeniu prac otworzyć je bez odtwarzania współrzędnych. Usunięcie punktu odpada. Rynek ma być nadal widoczny na liście, żeby gracze wiedzieli, że wróci.
+
+Za chwilę odzywa się druga osoba. Na jej serwerze dostęp do portu zależy od trwającej rundy turnieju. Początek rundy zna plugin obsługujący zawody. Czy teraz musisz dopisywać do SimpleWarpX całą obsługę turnieju?
+
+Poszukaj najmniejszego pytania, na które wystarczy uzyskać odpowiedź. Mamy identyfikator gracza i nazwę punktu. Pytamy, czy w tej chwili można rozpocząć podróż. Informacje o tabeli wyników, nazwach drużyn i czasie rundy mogą pozostać tam, gdzie powstały.
+
+Interfejs opisuje obietnicę. W naszej umowie dostawca dostaje identyfikator konta i ujednoliconą nazwę, a zwraca prawdę lub fałsz. Jedna implementacja zawsze przepuszcza. Druga zamyka port. Kod proszący o decyzję nie musi rozpoznawać, którą z nich otrzymał.
+
+Zamiast samodzielnie tworzyć dostawcę, zapytamy rejestr usług serwera. Dostawca rejestruje się podczas uruchomienia. Jeśli jest kilku, odczyt jednej usługi wybiera dostawcę o najwyższym priorytecie. To nie jest głosowanie wszystkich pluginów. Jeśli potrzebujesz kilku obowiązkowych zgód, zaprojektuj jawny sposób ich łączenia.
+
+Podejmij ważną decyzję przed uruchomieniem. Co ma się wydarzyć, jeśli nikt się nie zarejestruje? Dla dodatkowej atrakcji na publicznym serwerze pozostawimy zwykłe zasady wejścia. Gdyby od tej decyzji zależała ochrona prywatnego terenu, utrata dostawcy powinna zatrzymać podróż. Wymagałoby to zmiany naszej umowy.
+
+Rozważ teraz inną potrzebę. Administrator chce zamknąć rynek. Ktoś inny chce policzyć próby podróży. Trzeci plugin pokazuje obsłudze informację o dużym ruchu. Skąd z góry wiedzieć, ile takich dodatków powstanie?
+
+Ogłaszamy zdarzenie. Opisujemy w nim próbę podróży. Słuchacz może ją anulować. Po zakończeniu obsługi odczytujemy ostateczny stan i dopiero wtedy decydujemy, czy uruchomić odliczanie. Samo ustawienie flagi anulowania nie wycofałoby teleportacji wykonanej wcześniej.
+
+Zwróć uwagę na nazwę zdarzenia. Gdy usługa zablokuje port przed ogłoszeniem, słuchacze nie zobaczą tej próby. Jeżeli gracz po rozpoczęciu odliczania odejdzie o kilka bloków, zdarzenie już wystąpiło, choć nigdzie nie dotarł. Licznik takich zdarzeń nie jest więc licznikiem udanych podróży.
+
+Wyobraź sobie jeszcze, że słuchacz czeka na odpowiedź strony internetowej. Wywołanie jest synchroniczne. Dopóki słuchacz nie wróci, stoi również obsługa komendy. Dlatego dostawca powinien korzystać z przygotowanych wcześniej danych. Brak świeżych danych wymaga ustalonej odpowiedzi.
+
+Ola dostaje zgodę na port. Sekundę później rozpoczyna się turniej. Dwie sekundy później kończy się odliczanie. W naszym projekcie ponownie pytamy dostawcę o zgodę. Dzięki temu zmiana stanu rundy może zatrzymać podróż w ostatniej chwili.
+
+Zamknięcie rynku w konfiguracji jest odrębną regułą. Słuchacz sprawdza ją tylko na początku. Jeżeli włączysz remont podczas trwającego odliczania, rozpoczęta próba może się zakończyć. Właśnie odkryłaś różnicę między zakazem rozpoczynania nowych podróży a całkowitym zakazem wejścia. Przed wdrożeniem zapytaj administratora, którą z tych zasad ma na myśli.
+
+W praktyce zacznij bez partnera. Odwiedź port i rynek. Zamknij rynek, przeładuj ustawienia i spróbuj ponownie. Dopiero gdy rozumiesz ten wynik, dołącz partnera blokującego port. Jeśli teraz oba miejsca są zamknięte, potrafisz już wskazać dwa różne miejsca w kodzie odpowiedzialne za odmowę.
+
+W samodzielnym przykładzie najpierw pytasz o port bez dostawcy. Otrzymujesz prawdę. Po podłączeniu reguły blokującej port dostajesz fałsz. Zmień teraz w myślach tylko jedną rzecz. Niech partner zniknie po rozpoczęciu odliczania. W naszej wersji brak dostawcy przy drugiej kontroli pozwoli przejść dalej. Jeśli taki wynik byłby niedopuszczalny na twoim serwerze, masz już konkretną sytuację do opisania w wymaganiach.
+
+W plikach projektu znajdziesz przykład partnera do oddzielnego projektu. Zwróć uwagę, że to partner potrzebuje naszej usługi przy starcie. Podstawowy plugin możesz uruchomić samodzielnie.
+
+Teraz pora na pracę własną. Umiesz wskazać, kto podjął decyzję o odmowie i na jakim etapie. Teraz sprawdzimy działanie całej podróży od komendy do potwierdzenia.
