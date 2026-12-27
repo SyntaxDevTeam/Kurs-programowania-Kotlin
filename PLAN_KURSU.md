@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Dostępne są lekcje 1–31.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Dostępne są lekcje 1–32.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -91,7 +91,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 **Cel:** przygotować projekt do bezpiecznego rozwijania i publikowania.
 
-32. **Architektura większych pluginów.** Odpowiedzialności klas, warstwy, wstrzykiwanie zależności, separacja domeny od API serwera, moduły Gradle i semantyka wersji.
+32. **Architektura większych pluginów.** Odpowiedzialności klas, warstwy, wstrzykiwanie zależności, separacja domeny od API serwera, moduły Gradle i semantyka wersji. *Dokument dostępny. Poziom VI — lekcja 1 (32). SimpleWarpX 1.8.0.*
 33. **Testowanie, debugowanie i kontrola regresji.** Testy jednostkowe i integracyjne, mocki, przypadki brzegowe, czytanie stack trace i przegląd kodu.
 34. **Budowanie i wydania.** Gradle, testy w GitHub Actions, shading bez przypadkowego dublowania bibliotek, JAR, wersjonowanie, release i changelog.
 35. **Bezpieczeństwo, wydajność i zgodność platform.** Uprawnienia, walidacja, ograniczenia API, pamięć, logi, polityka kompatybilności Spigot/Paper/Purpur/Folia, dokumentacja i wsparcie użytkownika.
@@ -142,4 +142,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji** — 31/36 lekcji. Poziomy I–V są kompletne. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji** — 32/36 lekcji. Poziomy I–V są kompletne. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.

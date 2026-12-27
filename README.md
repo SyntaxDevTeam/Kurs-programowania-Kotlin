@@ -91,6 +91,10 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 7 (31) — Projekt etapowy — rozbudowany plugin Paper](lekcje/31_PROJEKT_ETAPOWY_PAPER.md) — Paper, Brigadier, trwałość SQL, diagnostyka i próby odbiorowe. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_31_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.7.0](projekty/31_simplewarpx.zip).
 
+### Poziom VI — Jakość, utrzymanie i publikacja
+
+- [Lekcja 1 (32) — Architektura większych pluginów](lekcje/32_ARCHITEKTURA_WIEKSZYCH_PLUGINOW.md) — Podział odpowiedzialności, wstrzykiwanie zależności, moduły Gradle i wersjonowanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_32_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.8.0](projekty/32_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.

@@ -1,0 +1,33 @@
+Kotlin od zera. Poziom szósty. Lekcja 32. Architektura większych pluginów.
+
+Wyobraź sobie, że Ola wpisuje nazwę rynku wielkimi literami. Komenda podróży działa. Komenda informacyjna zgłasza brak punktu. Przy imporcie pliku powstaje jeszcze inna odpowiedź. Którą z tych funkcji naprawisz jako pierwszą?
+
+Zanim otworzysz edytor, zapisz regułę po polsku. Nazwę sprowadzamy do małych liter. Po tej operacji dopuszczamy od jednego do dwudziestu czterech znaków. Mogą to być litery od a do zet bez znaków diakrytycznych, cyfry, podkreślenie i łącznik. Spacja oznacza błąd. Mamy właśnie fragment wiedzy o naszym programie, który przyda się niezależnie od tego, skąd dostaniemy napis.
+
+Tę część nazywamy domeną. W przypadku naszego katalogu są to reguły dotyczące nazw i wyszukiwania. Wiedza o kolorze wiadomości, przycisku w menu albo wersji sterownika bazy może zostać poza nią.
+
+Wyobraź sobie katalog, któremu podczas tworzenia wręczasz kartkę z nazwami. W chwili startu kartka jest pusta. Chwilę później kończy się odczyt bazy i serwis dostaje nową listę. Co zobaczy katalog? Jeśli nadal trzyma starą kartkę, będzie pokazywał pusty wynik aż do ponownego utworzenia.
+
+Zmieńmy umowę. Zamiast gotowej kartki przekaż sposób pobrania aktualnych nazw. Za każdym razem, kiedy katalog dostanie poprawne pytanie, skorzysta z tego sposobu. W grze poprosi o dane serwis. Podczas ćwiczenia może to być funkcja odczytująca listę z pamięci.
+
+To przykład wstrzykiwania zależności przez konstruktor. Brzmi poważnie, ale już to robiłaś. Kiedy przekazywałaś serwis do obsługi komendy, pozwalałaś, żeby ktoś z zewnątrz wybrał współpracownika. Teraz ograniczamy jeszcze zakres jego obowiązków. Potrafi tylko podać nazwy. Nie oferuje kasowania ani teleportacji.
+
+Narysuj trzy prostokąty. W pierwszym umieść obsługę komendy. W drugim katalog i regułę nazwy. W trzecim zapisz sposób przechowywania punktów. Prześledź pytanie od gracza. Komenda odbiera napis, katalog ocenia jego poprawność i pyta źródło o listę. Ostateczny komunikat znowu składa komenda.
+
+Mogłoby się wydawać, że katalog musi w związku z tym znać cały serwis. Tymczasem w module domeny wystarczy umieścić opis źródła. Główny projekt dostarczy konkretną funkcję spełniającą ten opis. Dane mogą płynąć z serwera do katalogu, choć do skompilowania katalogu wcale nie potrzebujemy biblioteki serwera.
+
+Gradle potrafi pilnować tej granicy. Tworzymy osobny moduł i nie dodajemy do niego zależności od Paper. Jeżeli przez pomyłkę spróbujesz odczytać pozycję gracza w regule nazwy, kompilator nie znajdzie odpowiedniego typu. Właśnie po to wprowadzamy granicę widoczną dla narzędzi.
+
+Czy przenosić teraz każdą klasę? Otwórz opis punktu. Przyjmuje lokalizację z gry i sprawdza, czy gracz stoi na tym samym bloku. Przeniesienie klasy w całości wymagałoby biblioteki serwera. Na razie zostaw ją na miejscu. W przyszłości możesz wydzielić same liczby i identyfikator świata, a przeliczanie pozycji pozostawić w adapterze.
+
+Załóżmy, że dwa inne pluginy korzystają z twojego interfejsu reguł. Dodajesz nową funkcję wyszukiwania, a dotychczasowe wywołania zachowują się tak samo. W wersjonowaniu semantycznym to zgodne rozszerzenie. Zwiększasz środkową liczbę i zerujesz ostatnią.
+
+Jeśli tylko naprawiasz odchylenie od opisanej umowy, zmieniasz ostatnią liczbę. Jeżeli usuniesz metodę wymaganą przez partnerów, zwiększasz pierwszą. Wielkość zmian w kodzie nie przesądza o tym, którą liczbę zmienić. Jeden usunięty parametr może być dla odbiorcy ważniejszy niż przeniesienie setek wierszy między plikami.
+
+Dla naszego ćwiczenia najważniejszy będzie eksperyment z pustą listą. Uruchom serwer, dodaj rynek już po starcie i sprawdź nazwę bez ponownego uruchamiania. W ten sposób dowiesz się, czy wstrzyknęłaś aktualne źródło, czy zatrzymałaś przypadkową kopię danych.
+
+Sprawdź teraz przykład z portem. Zaczynasz od jednej nazwy. Po dopisaniu rynku stara lista nadal odpowiada przecząco na pytanie o rynek. Funkcja pobierająca bieżącą listę odpowiada twierdząco. W prawdziwym projekcie ten sam pomysł znajdziesz przy tworzeniu katalogu dla komendy informacyjnej.
+
+Po zbudowaniu zajrzyj do wynikowej paczki. Czy klasa katalogu jest w środku? Przeniesienie kodu do osobnego modułu nie powinno oznaczać, że administrator będzie musiał instalować drugi plugin.
+
+Teraz pora na pracę własną. Wydzieliłaś katalog z wymiennym źródłem nazw. Teraz wykorzystasz tę granicę do sprawdzania błędów bez uruchamiania gry.
