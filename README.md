@@ -109,6 +109,10 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 36 pytań, 6 przypadków i projekt praktyczny. Łącznie 100 punktów.
 
+### Po kursie — warsztat dodatkowy
+
+- [Lekcja dodatkowa (37) — Jak rozwijać pluginy po zakończeniu kursu?](lekcje/37_JAVADOCS_I_DOKUMENTACJA_PLUGINOW.md) — Javadocs, Paper, Folia i Spigot, dokumentacja dla trzech odbiorców, KDoc, Dokka i karta aktualizacji. [Wersja lektorska (TXT)](lektor/Lekcja_37_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX z dokumentacją](projekty/37_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.

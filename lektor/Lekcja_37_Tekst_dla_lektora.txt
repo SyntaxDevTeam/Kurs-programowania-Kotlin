@@ -1,0 +1,85 @@
+Kotlin od zera. Lekcja dodatkowa, trzydziesta siódma. Jak rozwijać pluginy po zakończeniu kursu?
+
+Wyobraź sobie pierwszy wieczór po aktualizacji serwera. Dostajesz wiadomość od Oli. Rynek nadal pojawia się na liście, ale przy próbie podróży gra informuje, że cel jest niedostępny. Ola znalazła w internecie poradę. Podobno wystarczy zmienić zwykłą teleportację na asynchroniczną. Pyta, czy to pomoże.
+
+Masz przed sobą konkretną propozycję zmiany. Zanim otworzysz edytor, spróbuj ułożyć jedno pytanie, które pozwoli sprawdzić, czy porada dotyczy waszego przypadku.
+
+Ja zacząłbym tak. Czy podczas tej nieudanej próby program w ogóle dochodzi do wywołania teleportacji?
+
+Zapamiętaj to pytanie. Za chwilę do niego wrócimy. Najpierw zobaczymy, jak samodzielnie sprawdzić znaczenie obu metod. Przy następnej aktualizacji możesz w dokładnie ten sam sposób zbadać obsługę ekwipunku, nową komendę albo zdarzenie dotyczące gracza.
+
+Zacznijmy od czytania dokumentacji API. Kiedy ktoś mówi, żeby zajrzeć do Javadocs, ma na myśli strony wygenerowane na podstawie deklaracji i komentarzy autorów biblioteki. Korzystasz z nich również wtedy, gdy własny plugin piszesz w Kotlinie.
+
+Pierwszy krok wykonasz jeszcze przed otwarciem przeglądarki. Zajrzyj do pliku budowania swojego projektu i sprawdź zależność od serwera. W naszym warsztacie korzystamy z Paper API dla wersji jeden kropka dwadzieścia jeden kropka jedenaście. Zostajemy przy tej wersji, żebyś mogła odtworzyć próbę z projektem końcowym. Przy własnym pluginie sprawdź, jaka wersja znajduje się w twoim projekcie.
+
+Teraz otwórz stronę gracza i odczytaj nagłówek. Zwróć uwagę na wersję oraz nazwę pakietu. Kilka bibliotek może mieć w swoim API typ o nazwie Player. W wynikach wyszukiwarki łatwo trafić na dobrze wyglądającą stronę, która opisuje zupełnie inną bibliotekę.
+
+Poszukaj słowa teleport. Przy niektórych metodach trafisz na informację, że zostały odziedziczone. Przypomnij sobie, jak działa dziedziczenie. Gracz jest encją. Może korzystać z operacji wspólnych również dla innych encji. Dlatego pełny opis interesującej nas metody znajdziesz na stronie typu Entity.
+
+Na tej stronie są dwa szczególnie przydatne miejsca. Pierwsze to zestawienie metod. Przeglądasz je, żeby wybrać odpowiednią nazwę. Drugie to szczegóły konkretnej metody. Tam sprawdzisz, co przekazać, jaki będzie wynik i na co uważać. Jeśli klikniesz nazwę typu parametru, przejdziesz do opisu tego typu. Jeśli klikniesz nazwę metody w zestawieniu, dotrzesz do opisu wybranego wariantu.
+
+W edytorze możesz też skorzystać z przejścia do deklaracji i szybkiego podglądu dokumentacji. Jeżeli po zmianie zależności nadal widzisz starą wersję, sprawdź, czy synchronizacja Gradle zakończyła się powodzeniem.
+
+Przeczytajmy jedną deklarację wspólnie. Na początku widzisz informację, że wynikiem jest wartość logiczna. Mamy więc dwa możliwe wyniki. Prawdę i fałsz. Dalej pojawia się nazwa teleport. W nawiasie są dwie informacje, które trzeba dostarczyć. Pierwsza to lokalizacja, druga to przyczyna podróży.
+
+Zwróć uwagę na oznaczenie, że argument nie może być pustą referencją. To ważne w naszym projekcie. Funkcja wybierająca bezpieczny cel może zwrócić brak wartości. Zanim przekażesz cel do teleportacji, musisz obsłużyć tę sytuację.
+
+Na tej samej stronie jest także metoda o identycznej nazwie, która przyjmuje inną encję jako cel podróży. To przykład przeciążenia. Gdy spotykasz kilka takich samych nazw, porównaj liczbę, kolejność i typy argumentów. Potem otwórz szczegóły dokładnie tego wariantu, który wywołujesz.
+
+W części opisującej wynik sprawdź, kiedy metoda zwróci prawdę. Autor API mówi nam, że oznacza ona udaną teleportację. Gdybyśmy po wywołaniu zawsze wysyłali wiadomość o sukcesie, gracz mógłby przeczytać, że dotarł na rynek, stojąc nadal przed swoim domem.
+
+Warto oswoić się jeszcze z kilkoma angielskimi nagłówkami. Parameters to opis argumentów. Szukaj tu jednostek i zakresów. Returns wyjaśnia znaczenie wyniku. Throws podpowiada, kiedy możesz otrzymać wyjątek. See also prowadzi do powiązanych elementów. Często właśnie tam znajdziesz metodę, która lepiej odpowiada twojej potrzebie.
+
+Jeżeli widzisz słowo deprecated, zatrzymaj się na chwilę. Sprawdź, od kiedy autor odradza używanie tej metody, dlaczego i co proponuje w zamian. Data wprowadzenia ostrzeżenia nie jest datą wprowadzenia samej metody. Nie musi też oznaczać, że ktoś wyznaczył już termin jej usunięcia.
+
+Wróćmy do porady Oli. Przy zwykłej teleportacji otrzymujemy wartość logiczną. Przy asynchronicznej dostajemy obiekt reprezentujący przyszły wynik. Spróbuj wyobrazić sobie trzy zakończenia tej historii.
+
+W pierwszej Ola stoi na rynku. Operacja zakończyła się powodzeniem. W drugiej dostajemy odpowiedź odmowną. Wiemy, że nie udało się przenieść gracza. W trzeciej podczas wykonywania operacji wystąpił wyjątek. Trzeba zachować szczegóły potrzebne do diagnozy i przekazać graczowi zrozumiały komunikat.
+
+W samodzielnym przykładzie z lekcji zobaczysz więc kolejno trzy napisy. Przeniesiono. Nie przeniesiono. Błąd operacji. Druga odpowiedź jest prawidłowo odebraną informacją o niepowodzeniu. Warto odróżniać ją od błędu podczas wykonywania operacji.
+
+Przewodnik Paper zawiera jeszcze jedno ważne ostrzeżenie. Nie blokuj głównego wątku, czekając na wynik asynchronicznej teleportacji metodą get albo join. Wyobraź sobie, że do ukończenia wczytywania obszaru potrzebny jest właśnie ten sam wątek, który kazałaś zatrzymać do czasu ukończenia wczytywania. Każda strona będzie czekała na drugą.
+
+Teraz otwórz w projekcie funkcję wyszukującą bezpieczny cel. Poszukaj miejsca, w którym sprawdzamy, czy fragment świata jest załadowany. Zauważysz tam dzielenie współrzędnych przez szesnaście. Dlaczego to robimy?
+
+Nasz punkt pamięta współrzędne bloków. Metoda, której używamy do sprawdzania dostępności obszaru, przyjmuje współrzędne fragmentów świata. Każdy taki fragment ma szerokość szesnastu bloków. Zobacz, co dzieje się tuż obok zera. Blok o współrzędnej zero należy do fragmentu zero. Blok o współrzędnej minus jeden leży już w sąsiednim fragmencie o numerze minus jeden. Przy zwykłym dzieleniu całkowitym mogłabyś w obu przypadkach dostać zero. Dlatego zaokrąglamy w dół.
+
+Przejdź do końca tego warunku. Jeżeli fragment nie jest wczytany, funkcja kończy pracę bez zwracania lokalizacji. Podążaj teraz za wynikiem do miejsca wywołania. Program wysyła informację o niedostępnym celu i przerywa próbę. Do teleportacji w ogóle nie doszło.
+
+Czy to znaczy, że już znasz przyczynę zgłoszenia? Masz bardzo dobrą hipotezę. Ten sam komunikat możemy jednak wyświetlić również przy nieodpowiednim podłożu albo zbyt małej ilości miejsca nad głową.
+
+Na kopii serwera wybierz punkt daleko od miejsca startowego świata. Po restarcie sprawdź obecność nazwy i odczytaj w debuggerze wynik kontroli wczytania. Potem poproś drugą osobę, żeby podeszła w pobliże celu. Powtórz próbę. Jeśli warunek zmienił wynik i podróż zaczęła działać, masz już podstawę do odpowiedzi.
+
+Możesz powiedzieć Oli, że rynek jest zapisany, ale ta wersja pluginu pozwala wejść tylko do wczytanego obszaru. Jeżeli chcemy zmienić tę zasadę, trzeba zaplanować przygotowanie miejsca oraz ponowne sprawdzenie bezpieczeństwa. Samo podmienienie nazwy ostatniej metody niczego nie zmieni w próbie, która kończy się dużo wcześniej.
+
+Skąd będziesz wiedziała, co sprawdzić przy następnej aktualizacji?
+
+Zachowaj kilka zakładek. Informacje o zmianach zasad gry znajdziesz w opisach wydań Minecrafta. Zmiany dotyczące programistów sprawdzaj w ogłoszeniach Paper i przewodnikach migracyjnych. Kiedy pytasz o pojedynczą metodę, otwórz dokumentację poprzedniej i docelowej wersji w dwóch kartach. Porównaj parametry, wynik oraz opis ograniczeń.
+
+Jeśli przygotowujesz obsługę Folii, zadaj dodatkowe pytanie. Kto jest właścicielem obiektu, którego chcę teraz użyć? Gracz może zmienić region. Zadanie dotyczące gracza powinno za nim podążać. Blok na rynku pozostaje w miejscu i wymaga sprawdzenia w odpowiednim regionie. Zajrzyj do opisu modelu regionów, zanim przeniesiesz rozwiązanie z przykładu przeznaczonego dla zwykłego Paper.
+
+Przy wersji dla Spigota zacznij od jego dokumentacji i deklaracji dostępnych w konkretnej zależności. Jeżeli trafiłaś na interesującą propozycję zmiany na GitHubie, sprawdź, czy została przyjęta i w jakim wydaniu jest dostępna. Dyskusja nad kodem może wyprzedzać jego pojawienie się na twoim serwerze.
+
+Czas odwrócić role. Do tej pory szukałaś objaśnień przygotowanych przez kogoś innego. Teraz ktoś otworzy twój projekt i będzie próbował znaleźć odpowiedź.
+
+Wyobraź sobie trzy osoby. Ola chce dotrzeć na rynek. Administratorka chce wydłużyć odliczanie. Autorka dodatku do turniejów chce zatrzymać wejście do portu w trakcie zawodów. Każda będzie szukać zupełnie innej informacji.
+
+Dla Oli przygotuj krótki przykład. Wyszukaj miejsca zaczynające się od liter er i igrek. Jeżeli masz rybę, rynek i punkt o nazwie stary, pojawią się ryba i rynek. Słowo stary ma te litery na końcu. Ten drobiazg dobrze wyjaśnia, w jaki sposób działa wyszukiwarka. Podaj jeszcze polecenie rozpoczęcia podróży i sposób jej anulowania.
+
+Administratorka potrzebuje dokładnej nazwy pliku, klucza konfiguracji i informacji o tym, kiedy nowe ustawienie zacznie działać. Zmieńmy odliczanie z trzech na pięć sekund. Po zapisaniu ustawienia przeładuj konfigurację i rozpocznij nową podróż. Trwające zadanie ma już wcześniej ustalony termin. Jeśli pominiesz słowo „nową”, ktoś może poprawnie zmienić konfigurację i uznać, że funkcja nie działa.
+
+Autorce integracji wyjaśnij, kiedy zostanie zapytana o zgodę na podróż. W naszym projekcie może to nastąpić przed odliczaniem i ponownie przed próbą teleportacji. Wyobraź sobie, że przy każdej odpowiedzi twierdzącej pobiera opłatę za przejazd. Jeden gracz mógłby zapłacić dwa razy. Tę informację umieść bezpośrednio przy metodzie. Wtedy zobaczy ją także osoba, która korzysta wyłącznie z podpowiedzi edytora.
+
+W Kotlinie służy do tego KDoc. Pierwsze zdanie komentarza powinno krótko opisywać działanie. Przy parametrach wyjaśnij jednostki i ograniczenia. Przy wyniku opisz wszystkie sytuacje, które odbiorca powinien odróżnić.
+
+Otwórz metodę wyszukującą nazwy. Zwraca najwyżej pięć wyników. Gdy nic nie pasuje, otrzymasz pustą listę. Gdy sam początek nazwy jest niepoprawny, dostaniesz brak wartości. Te trzy informacje są dla użytkownika kodu znacznie cenniejsze niż powtórzenie nazwy typu.
+
+Z przygotowanych komentarzy możesz wygenerować stronę dokumentacji. Narzędzie nazywa się Dokka. W projekcie warsztatowym znajdziesz konfigurację dla głównego modułu i dla domeny. Po wygenerowaniu otwórz lokalną stronę i sprawdź, czy odnajdujesz zarówno opis reguły dostępu, jak i opis wyszukiwania. Jeżeli brakuje całego modułu, sprawdź jego dołączenie do dokumentacji. Jeżeli brakuje pojedynczego opisu, zajrzyj do komentarza nad deklaracją.
+
+Na koniec przygotuj własny sposób pracy z nowym wydaniem. W załączonym projekcie masz kartę aktualizacji. Zapisz wersję serwera i zmianę, którą chcesz sprawdzić. Przeprowadź próbę w pustym katalogu i na kopii dotychczasowych danych. Sprawdź odmowę, udaną podróż, ponowny start i powrót do poprzedniego stanu. Jeżeli czegoś nie udało się uruchomić, pozostaw przy tej pozycji informację, że nadal czeka na sprawdzenie.
+
+Kiedy rozpoczynałaś kurs, pierwszym sukcesem był napis wyświetlony przez twój program. Dzisiaj możesz otworzyć dokumentację nieznanej metody, sprawdzić jej działanie i napisać własną instrukcję, z której skorzysta ktoś inny.
+
+Przy następnej aktualizacji wybierz jedną metodę, której naprawdę używasz. Zapisz, co obiecuje jej autor. Sprawdź tę obietnicę na kopii serwera. Potem dopisz do swojej dokumentacji jedno zdanie, którego tobie brakowało podczas diagnozy.
+
+Powodzenia przy twoim kolejnym pluginie!
