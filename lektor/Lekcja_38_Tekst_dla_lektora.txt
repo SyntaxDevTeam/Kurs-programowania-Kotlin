@@ -1,0 +1,31 @@
+Git i GitHub. Lekcja 1 z sześciu. Pierwsze repozytorium i bezpieczne konto.
+
+Na pulpicie masz trzy katalogi. Powitanie, Powitanie poprawione i Powitanie ostatnie. W pierwszym działa powitanie gracza, w drugim poprawiłaś wiadomości, w trzecim ktoś zmienił konfigurację. Po tygodniu trudno powiedzieć, od którego zacząć.
+
+Wyobraź sobie teraz jeden katalog i historię podpisanych etapów. Otwierasz wpis o poprawieniu wiadomości i widzisz dokładnie, które zdania zmieniłaś. Taki zapis wersji nazywa się commitem. Git pozwala tworzyć go na własnym komputerze nawet wtedy, gdy właśnie przestał działać internet.
+
+GitHub to serwis, w którym możesz przechowywać zdalną kopię repozytorium, wymieniać uwagi i wspólnie sprawdzać zmiany. Zapisanie pliku, utworzenie commitu i wysłanie commitu na GitHub to trzy osobne czynności. Na koniec lekcji sama pokażesz różnicę między nimi.
+
+Kiedy ustawiasz w Git imię i adres poczty, podajesz dane autora widoczne w historii. Wyobraź sobie podpis pod artykułem. Samo wpisanie nazwiska nie daje jeszcze prawa do opublikowania artykułu na cudzej stronie.
+
+Podobnie działa dostęp do repozytorium. GitHub musi rozpoznać konto i ustalić jego uprawnienia. Możesz zalogować się przez przeglądarkę za pośrednictwem narzędzia obsługującego poświadczenia albo użyć klucza. Przy pierwszej próbie wybierz jedną metodę. Dużo łatwiej wtedy ustalić, na którym etapie coś poszło źle.
+
+Zadbaj o odzyskanie konta jeszcze przed pierwszą awarią. Włącz drugi składnik logowania i przechowaj kody odzyskiwania poza urządzeniem, które mogłabyś zgubić. Nie pokazuj kodów w nagraniu ekranu ani na zrzucie dołączonym do prośby o pomoc.
+
+Otwierasz projekt i widzisz kilkadziesiąt plików. Część napisałaś sama, inne powstały podczas budowania. Są też ustawienia twojego komputera. Których elementów potrzebuje koleżanka, żeby odtworzyć projekt?
+
+Potrzebuje źródeł, opisu budowania i plików pozwalających uruchomić właściwą wersję Gradle. Nie powinna dostać prywatnego klucza, bazy graczy ani twojego katalogu serwera. Reguły ignorowania pomagają odsiać nieśledzone pliki. To jednak nadal ty sprawdzasz zawartość przygotowanego zapisu.
+
+Git ma miejsce, w którym układasz następną wersję. Nazywamy je indeksem. Możesz przygotować zmianę jednego pliku i zostawić pozostałe na później. Jeżeli po dodaniu pliku poprawisz jeszcze jedno słowo, w indeksie nadal czeka poprzednia treść. Zobaczysz to dokładnie w następnym ćwiczeniu.
+
+Utwórz pustą, prywatną przestrzeń na własnym koncie. Jeśli masz już projekt na komputerze, nie twórz drugiej historii przez dodawanie w kreatorze przykładowego dokumentu. Najpierw przygotuj lokalny zapis. Otwórz stronę repozytorium i zauważ, że nadal jest pusta.
+
+Dopiero teraz połącz projekt z właściwym adresem i wyślij pierwszy zapis. Odśwież stronę, otwórz historię i porównaj początek identyfikatora z tym, który widzisz na komputerze. Sprawdź również właściciela repozytorium i oznaczenie prywatności. To będzie twój pierwszy dowód, że wysłałaś dokładnie tę zmianę, którą zamierzałaś wysłać.
+
+Przejdźmy przez kolejność czynności w warsztacie. W ustawieniach konta odszukaj zabezpieczenia logowania. Potwierdź drugi składnik, zapisz kody odzyskiwania i w ustawieniach poczty sprawdź adres, który chcesz umieścić w historii. W samym projekcie upewnij się, że terminal wskazuje katalog zawierający plik uruchamiający Gradle. Jeśli korzystasz z Powitania i masz już lokalną historię, zachowaj ją.
+
+Przed pierwszym zapisem przeczytaj listę przygotowanych plików. Powinnaś znaleźć źródła i pliki Wrappera. Nie powinno być tam świata, prywatnej bazy ani pliku ze zmiennymi środowiska. Sprawdź też, czy dotychczasowe ustawienia nie wskazują zdalnego adresu należącego do innej osoby.
+
+Wybierając połączenie przez HTTPS, możesz skorzystać z logowania w przeglądarce za pośrednictwem narzędzia GitHub. Jeżeli narzędzie wymaga tokenu, ogranicz jego czas życia i wybierz konkretne repozytorium. Przy połączeniu przez SSH masz parę kluczy. Do ustawień konta kopiujesz tylko klucz publiczny. Prywatny zostaje na komputerze. Przy pierwszym połączeniu porównaj odcisk serwera z wykazem GitHuba podanym w części pisemnej.
+
+Teraz pora na osiem ćwiczeń i krótki test. Zachowaj adres własnego repozytorium i identyfikator pierwszej wersji. W następnym ćwiczeniu otworzysz ją w drugim katalogu.

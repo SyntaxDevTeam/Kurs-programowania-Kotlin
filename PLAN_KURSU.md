@@ -134,6 +134,12 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 [Lekcja dodatkowa (37) — Jak rozwijać pluginy po zakończeniu kursu?](lekcje/37_JAVADOCS_I_DOKUMENTACJA_PLUGINOW.md) obejmuje czytanie Javadocs, śledzenie zmian w API Paper, Folii i Spigota oraz tworzenie dokumentacji pluginu za pomocą KDoc i Dokki. Numer 37 porządkuje materiały i nagrania. Program podstawowy obejmuje 36 lekcji, a punktacja egzaminu pozostaje bez zmian.
 
+## Git i GitHub — warsztat dodatkowy
+
+Po lekcji 15 można zacząć od pracy z projektem Powitanie. Pełny warsztat wykorzystuje SimpleWarpX. Moduł ma własną punktację i pozostaje poza 36 lekcjami podstawowymi.
+
+- [Lekcja 1 (38) — Pierwsze repozytorium i bezpieczne konto](lekcje/38_GIT_GITHUB_PIERWSZE_REPOZYTORIUM.md) — Git lokalnie, konto, 2FA, HTTPS, tokeny, SSH, pierwszy commit i push.
+
 ## Materiały referencyjne
 
 - [Kotlin — Basic syntax](https://kotlinlang.org/docs/basic-syntax.html)
