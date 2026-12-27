@@ -4,7 +4,7 @@
 **Lekcja:** 4 z 5 w Poziomie VI (35 z 36 w całym kursie)  
 **Temat:** Uprawnienia, walidacja, limit prób, pamięć, pomiary, logi i wsparcie platform  
 **Czas:** 2 spotkania po 60–90 minut  
-**Potrzebujesz:** IntelliJ IDEA, JDK 21, Wrapper Gradle 9.3.0, internet przy pierwszym uruchomieniu, odizolowany Paper 1.21.11 i SimpleWarpX 1.9.0 oraz Git, Bash i konto GitHub do próby CI  
+**Potrzebujesz:** IntelliJ IDEA, JDK 21, Wrapper Gradle 9.3.0, internet przy pierwszym uruchomieniu, odizolowany Paper 1.21.11 i SimpleWarpX 1.9.0 oraz Git, PowerShell na Windows lub Bash na Linuksie i konto GitHub do próby CI  
 **Wymagana wiedza:** Gradle, GitHub Actions, Shadow, kontrola JAR, wersja, changelog i wydanie
 
 **Cel lekcji.** Wprowadzisz limit prób, sprawdzisz jego granice i opiszesz zakres wsparcia na podstawie pomiarów.
@@ -140,7 +140,7 @@ class GateTest {
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.9.0-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
 4. Wyślij /swx go brak dwa razy w ciągu sekundy. Druga próba ma zostać ograniczona. Sprawdź niezależność drugiego gracza, ponowne wejście i GateTest. Przy zgłoszeniu podaj build, czas, kroki, oczekiwanie i zanonimizowany log.

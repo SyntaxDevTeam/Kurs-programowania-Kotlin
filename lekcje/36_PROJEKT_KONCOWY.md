@@ -4,7 +4,7 @@
 **Lekcja:** 5 z 5 w Poziomie VI (36 z 36 w całym kursie)  
 **Temat:** Specyfikacja, implementacja wyszukiwarki, testy, dokumentacja, wydanie i plan rozwoju  
 **Czas:** 3 spotkania po 90 minut i próby na serwerze  
-**Potrzebujesz:** IntelliJ IDEA, JDK 21, Wrapper Gradle 9.3.0, internet przy pierwszym uruchomieniu, odizolowany Paper 1.21.11 i SimpleWarpX 1.10.0 oraz Git, Bash i konto GitHub do próby CI  
+**Potrzebujesz:** IntelliJ IDEA, JDK 21, Wrapper Gradle 9.3.0, internet przy pierwszym uruchomieniu, odizolowany Paper 1.21.11 i SimpleWarpX 1.10.0 oraz Git, PowerShell na Windows lub Bash na Linuksie i konto GitHub do próby CI  
 **Wymagana wiedza:** Uprawnienia, walidacja, limit prób, pamięć, pomiary, logi i wsparcie platform
 
 **Cel lekcji.** Zaprojektujesz, wdrożysz na kopii i ocenisz wyszukiwarkę. Uzasadnisz decyzję o wydaniu lub jego wstrzymaniu.
@@ -79,7 +79,21 @@ Zachowaj swój projekt, wyniki prób i krótką notatkę o jednej decyzji, któr
 
 W `WarpCommand` sprawdź liczbę argumentów przed dostępem do `args[1]`. Obsłuż także konsolę, pomoc i podpowiedź pierwszego argumentu. W katalogu ogranicz długość wejścia regułą `warpName`. Obecny limit 128 punktów pozwala na proste sortowanie w pamięci. Przy większym zbiorze zmierz koszt i przemyśl indeks.
 
-**Ścieżka do wydania.** Ujednolić trzeba wersję w Gradle i plugin.yml. Dopisz CHANGELOG.md, wykonaj `bash gradlew clean :domain:test test build` oraz `bash verify.sh`. W osobnym repozytorium pluginu porównaj wynik CI z wybranym commitem. Pobierz jego artefakt, sprawdź `sha256sum -c SHA256SUMS`, wypełnij WYDANIE.md na podstawie prób i przygotuj szkic wydania. Jeżeli brakuje dowodu, wpisz „wstrzymane” i nazwij brakującą próbę. Nie podpisuj wyniku, którego nie widziałaś.
+**Przygotowanie wydania.** Sprawdź, czy wersje w Gradle i `plugin.yml` są identyczne. Opisz zmiany w `CHANGELOG.md`.
+
+W terminalu IntelliJ IDEA wybierz **PowerShell** i otwórz katalog, w którym są `gradlew.bat` i `verify.ps1`. Wykonuj polecenia pojedynczo. Jeśli zobaczysz błąd, zatrzymaj się na tym kroku.
+
+```powershell
+.\gradlew.bat --no-daemon clean :domain:test test build
+.\verify.ps1
+.\verify.ps1 -Check
+```
+
+Po komunikacie `BUILD SUCCESSFUL` pierwsze wywołanie skryptu sprawdza zawartość JAR i zapisuje jego sumę kontrolną w pliku `SHA256SUMS`. Drugie liczy sumę ponownie i porównuje ją z zapisaną wartością. Oczekiwany wynik to `OK - suma SHA-256 jest zgodna.` Przy sprawdzaniu pobranej paczki użyj wyłącznie `-Check`, aby zachować oryginalną sumę.
+
+Na Linuksie wykonaj kolejno `bash gradlew clean :domain:test test build` i `bash verify.sh`.
+
+W repozytorium pluginu znajdź przebieg GitHub Actions dla wybranego commitu. Pobierz artefakt i rozpakuj do pustego katalogu. W PowerShell skopiuj do niego `verify.ps1` z projektu i obok `SHA256SUMS` uruchom `.\verify.ps1 -Check`. Na Linuksie użyj `sha256sum -c SHA256SUMS`. Zachowaj układ katalogów. Wpisz wyniki do `WYDANIE.md`. Jeśli brakuje wyniku, wpisz „wstrzymane” i nazwij brakującą próbę. Po udanych testach przygotuj szkic wydania.
 
 **Ocena projektu, 40 punktów.** Po 8 za kontrakt komendy, algorytm, testy automatyczne, dowody z serwera oraz dokumentację z planem powrotu. W każdym obszarze przyznaj 0 za brak, 4 za częściową realizację, 8 za komplet z dowodem. Utrata danych lub obejście uprawnień blokuje wydanie niezależnie od punktów.
 
@@ -155,10 +169,10 @@ class FindTest {
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.10.0-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
-4. Dodaj r7 do r1 w odwrotnej kolejności i port. /swx find R ma zwrócić r1, r2, r3, r4, r5. Sprawdź brak dopasowań, niepoprawne znaki, odebrane uprawnienie, usunięcie r1 i restart. Uruchom bash verify.sh po build.
+4. Dodaj r7 do r1 w odwrotnej kolejności i port. /swx find R ma zwrócić r1, r2, r3, r4, r5. Sprawdź brak dopasowań, niepoprawne znaki, odebrane uprawnienie, usunięcie r1 i restart. Po zbudowaniu projektu uruchom `.\verify.ps1` w PowerShell lub `bash verify.sh` na Linuksie.
 
 Zapisz konkretny build serwera, użyte konto, wynik i jeden dowód. Jeśli czegoś nie uruchomiłaś, wpisz „nie sprawdzono”.
 

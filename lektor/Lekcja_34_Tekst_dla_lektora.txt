@@ -28,4 +28,6 @@ Wróć na chwilę do małego przykładu z trzema wpisami. Lista braków jest pus
 
 W archiwum znajdziesz także plik automatyzacji. Żeby GitHub go odczytał, musisz umieścić zawartość rozpakowanego projektu w osobnym repozytorium. Zachowaj ukryty katalog z definicją pracy. Jeśli prześlesz jedynie archiwum, pozostanie zwykłym załącznikiem.
 
+Na Windows otwórz PowerShell w folderze projektu. Najpierw zbuduj plugin poleceniem z lekcji. Kiedy Gradle potwierdzi sukces, uruchom dołączony skrypt w wersji dla PowerShell. Sprawdzi zawartość paczki i zapisze jej sumę kontrolną. Po dodaniu parametru Check skrypt porówna plik z zapisaną sumą. To nadal tylko kontrola paczki. Sprawdź też działanie pluginu na serwerze testowym.
+
 Teraz pora na pracę własną. Potrafisz wskazać egzemplarz pluginu, który przeszedł kontrolę. Następna lekcja sprawdzi jego zachowanie przy częstych żądaniach i błędnych danych.

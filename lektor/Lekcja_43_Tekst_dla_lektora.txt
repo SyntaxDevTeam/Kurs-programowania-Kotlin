@@ -32,4 +32,6 @@ Otwórz na stronie zakładkę z automatyzacjami i odszukaj właściwe uruchomien
 
 W szkicu wydania zapisz wersję środowiska, zmianę widoczną dla użytkownika i sposób powrotu do poprzedniego stanu. W tym ćwiczeniu nie musisz niczego upubliczniać. Jeśli automatyzacja była niedostępna, wskaż, co uruchomiłaś lokalnie i jakiej kontroli w serwisie nadal brakuje. Taką notatkę możesz wykorzystać, kiedy wrócisz do projektu.
 
+Gdy pobierzesz paczkę z GitHuba, rozpakuj ją do pustego folderu. Na Windows skopiuj tam skrypt dla PowerShell z projektu i uruchom go wyłącznie z parametrem Check, zgodnie z przykładem w lekcji. Bez tego parametru zastąpisz oryginalną sumę kontrolną nową i stracisz możliwość porównania.
+
 Teraz pora na osiem ćwiczeń i krótki test. Zachowaj kartę wydania i powiązane wyniki. Zakończ moduł osobnym testem Git i GitHub, a klucz otwórz po zapisaniu odpowiedzi.

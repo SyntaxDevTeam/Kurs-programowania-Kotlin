@@ -165,7 +165,7 @@ class Partner : JavaPlugin() {
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.6.0-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
 4. Dodaj na najwyższym poziomie config.yml wpis closed-warp: rynek i wykonaj /swx reload. Nowe próby wejścia na rynek są blokowane, port pozostaje otwarty. Usuń wpis i przeładuj. Z partnerem sprawdź osobno odmowę dla portu.

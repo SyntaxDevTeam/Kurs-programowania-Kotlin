@@ -58,6 +58,8 @@ Zanim oddasz poprawkę, przejrzyj różnice tak, jakbyś dostała kod koleżanki
 
 ## Warsztat w SimpleWarpX 1.8.1
 
+**Windows.** W poleceniach tej lekcji zamień `./gradlew` na `.\gradlew.bat`. Pozostałe argumenty zostaw bez zmian. Przykładowo `./gradlew :domain:test` w PowerShell zapiszesz jako `.\gradlew.bat :domain:test`.
+
 Uruchom `./gradlew :domain:test --tests "*DirectoryTest" --rerun-tasks`. Zobacz `domain/build/reports/tests/test/index.html`. Osobno wykonaj `./gradlew :test --tests "*SqlStoreTest"` i otwórz `build/reports/tests/test/index.html`. W drugim przypadku używamy tymczasowego SQLite. Uruchom oba zestawy także po przywróceniu poprawnej reguły.
 
 ### Czytanie przykładowego śladu
@@ -128,7 +130,7 @@ Plik `src/test/kotlin/pl/nauka/simplewarpx/SqlStoreTest.kt`
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.8.1-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
 4. Uruchom ./gradlew :domain:test test --rerun-tasks. Zmień lokalnie limit na 23. Oczekuj porażki lengthBoundary. Przywróć 24 i powtórz. Zachowaj oba raporty poza katalogiem build.

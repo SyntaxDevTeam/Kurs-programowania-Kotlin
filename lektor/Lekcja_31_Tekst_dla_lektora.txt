@@ -30,4 +30,4 @@ W przykładzie z kolekcją dwa razy wpisujemy Olę do zbioru. Na początku rozmi
 
 Zwróć uwagę na jeszcze jeden szczegół podczas startu. Jeśli komendy są wstrzymane do zakończenia ładowania, nawet operator nie odczyta przez tę komendę stanu sprzed gotowości. Sięgnij wtedy do logu startowego. Dobre narzędzie diagnostyczne ma jasno określony zakres.
 
-Teraz pora na pracę własną. Poziom piąty kończysz kartą prób. Za zaliczone uznaj tylko powtarzalne obserwacje. Na poziomie szóstym wydzielisz część logiki, którą można badać bez serwera.
+Teraz pora na pracę własną. Wróć do tabeli z lekcji. Przy każdym teście zapisz, czego się spodziewałaś i co faktycznie się wydarzyło. Na przykład zapisz punkt o nazwie port, poczekaj na potwierdzenie i po pełnym restarcie serwera sprawdź listę punktów. Powtórz próbę z nową nazwą, na przykład most. Jeśli port pozostał na liście, ale most zniknął, zapisz oba wyniki. Taki test wymaga poprawki. Zaznacz go jako zaliczony dopiero wtedy, gdy kolejne próby dadzą oczekiwany wynik. Na poziomie szóstym wydzielisz część logiki, którą można badać bez serwera.

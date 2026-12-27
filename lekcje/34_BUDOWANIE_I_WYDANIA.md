@@ -4,7 +4,7 @@
 **Lekcja:** 3 z 5 w Poziomie VI (34 z 36 w całym kursie)  
 **Temat:** Gradle, GitHub Actions, Shadow, kontrola JAR, wersja, changelog i wydanie  
 **Czas:** 2 spotkania po 60–90 minut  
-**Potrzebujesz:** IntelliJ IDEA, JDK 21, Wrapper Gradle 9.3.0, internet przy pierwszym uruchomieniu, odizolowany Paper 1.21.11 i SimpleWarpX 1.8.2 oraz Git, Bash i konto GitHub do próby CI  
+**Potrzebujesz:** IntelliJ IDEA, JDK 21, Wrapper Gradle 9.3.0, internet przy pierwszym uruchomieniu, odizolowany Paper 1.21.11 i SimpleWarpX 1.8.2 oraz Git, PowerShell na Windows lub Bash na Linuksie i konto GitHub do próby CI  
 **Wymagana wiedza:** Testy jednostkowe i integracyjne, atrapy, diagnostyka wyjątków i przegląd zmian
 
 **Cel lekcji.** Prześledzisz drogę od commitu do paczki, wykryjesz błędy JAR i przygotujesz szkic wydania.
@@ -62,6 +62,22 @@ Zanim naciśniesz przycisk publikacji, porównaj numer na paczce, wersję odczyt
 
 Własne repozytorium załóż dla **rozpakowanego** projektu. GitHub nie wykona workflow ukrytego w ZIP. Umieść `.github` obok `gradlew`. Nie dodawaj danych serwera ani sekretów. Ten przykład potrzebuje wyłącznie odczytu kodu.
 
+### Windows — PowerShell
+
+W terminalu IntelliJ IDEA wybierz **PowerShell** i otwórz katalog, w którym są `gradlew.bat` i `verify.ps1`. Wykonuj polecenia pojedynczo. Jeśli zobaczysz błąd, zatrzymaj się na tym kroku.
+
+```powershell
+.\gradlew.bat --no-daemon clean :domain:test test build
+.\verify.ps1
+.\verify.ps1 -Check
+```
+
+Po komunikacie `BUILD SUCCESSFUL` pierwsze wywołanie skryptu sprawdza zawartość JAR i zapisuje jego sumę kontrolną w pliku `SHA256SUMS`. Drugie liczy sumę ponownie i porównuje ją z zapisaną wartością. Oczekiwany wynik to `OK - suma SHA-256 jest zgodna.` Przy sprawdzaniu pobranej paczki użyj wyłącznie `-Check`, aby zachować oryginalną sumę.
+
+Żeby samodzielnie obejrzeć listę plików w archiwum, wykonaj `jar tf build/libs/SimpleWarpX-1.8.2-all.jar`. Odszukaj `plugin.yml` na głównym poziomie.
+
+### Linux — Bash
+
 ```bash
 bash gradlew --no-daemon clean :domain:test test build
 bash verify.sh
@@ -107,6 +123,10 @@ jobs:
           if-no-files-found: error
 ```
 
+### Jak działa kontrola paczki?
+
+Na Windows korzystasz z dołączonego `verify.ps1`. Poniższy `verify.sh` wykonuje analogiczną kontrolę na Ubuntu w GitHub Actions. Nie musisz instalować Bash na Windows. Oba skrypty sprawdzają m.in. obecność opisu pluginu, klasy głównej i bibliotek Kotlin oraz zgodność wersji z nazwą pliku. Dopiero uruchomienie na Paper pokaże, czy plugin działa na serwerze testowym.
+
 ### verify.sh
 
 Skrypt dla Bash na Linuksie sprawdza konkretne wpisy i prefiksy. To kontrola wybranych błędów pakowania, bez uruchamiania pluginu.
@@ -132,10 +152,10 @@ sha256sum "$jarfile" > SHA256SUMS
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.8.2-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
-4. Po build uruchom bash verify.sh oraz sha256sum -c SHA256SUMS z katalogu projektu. Zmień wersję tylko w plugin.yml, przebuduj i potwierdź odmowę. Cofnij zmianę.
+4. Na kopii projektu zmień w `src/main/resources/plugin.yml` wersję z `1.8.2` na `1.8.3`. Pozostaw wersję Gradle bez zmian. Powtórz budowanie i kontrolę paczki dla swojego systemu. Skrypt powinien zgłosić niezgodność wersji z nazwą JAR. Przywróć `1.8.2`, przebuduj i ponownie sprawdź paczkę.
 
 Zapisz konkretny build serwera, użyte konto, wynik i jeden dowód. Jeśli czegoś nie uruchomiłaś, wpisz „nie sprawdzono”.
 

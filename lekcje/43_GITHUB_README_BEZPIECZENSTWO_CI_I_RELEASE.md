@@ -4,7 +4,7 @@
 **Lekcja:** 6 z 6 w module Git i GitHub, poza numeracją egzaminu podstawowego  
 **Temat:** Dokumentacja repozytorium, licencje, bezpieczeństwo, GitHub Actions, artefakty, tagi i Releases  
 **Czas:** 60–90 minut na teorię i praktykę, dodatkowo czas na pracę w parze lub CI  
-**Potrzebujesz:** Git, terminal Bash lub Git Bash, przeglądarka, konto GitHub do części zdalnej i projekt ćwiczeniowy. Do budowania pluginu używamy JDK 21 i Wrappera projektu.  
+**Potrzebujesz:** Git, PowerShell lub Bash, przeglądarka, konto GitHub do części zdalnej i projekt ćwiczeniowy. Do budowania pluginu używamy JDK 21 i Wrappera projektu.  
 **Punkt startowy:** Repozytorium po lekcji 42. Osobna paczka 43 zawiera już aktywny workflow. Przed jej wysłaniem zapoznaj się z kosztami i ustawieniami Actions.
 
 **Cel.** Przygotujesz instrukcje, prześledzisz drogę paczki od commitu do wydania i uzasadnisz decyzję o publikacji.
@@ -74,7 +74,7 @@ Otwórz `warsztat/build.yml.txt`. `on` wybiera zdarzenia, `jobs` grupuje pracę,
 git switch main
 git pull --ff-only
 git switch -c ci/sprawdz-paczke
-mkdir -p .github/workflows
+# Jeśli brakuje folderu .github/workflows, utwórz go w IntelliJ IDEA.
 cp warsztat/build.yml.txt .github/workflows/build.yml
 git add .github/workflows/build.yml
 git diff --cached
@@ -89,7 +89,19 @@ git commit -m "Przygotuj instrukcje i weryfikację paczki SimpleWarpX"
 git push -u origin ci/sprawdz-paczke
 ```
 
-Otwórz PR do `main`. W **Actions → SimpleWarpX build → verify** rozwiń poszczególne kroki. Projekt pobiera kod, ustawia JDK, uruchamia testy i build, sprawdza JAR, po czym zapisuje artefakt. Przy błędzie zatrzymaj się na pierwszym nieudanym kroku. Przykład lokalnego odtworzenia w Bash z JDK 21, unzip oraz sha256sum:
+Otwórz PR do `main`. W **Actions → SimpleWarpX build → verify** rozwiń poszczególne kroki. Projekt pobiera kod, ustawia JDK, uruchamia testy i build, sprawdza JAR, po czym zapisuje artefakt. Przy błędzie zatrzymaj się na pierwszym nieudanym kroku. Na Windows użyj skryptu z aktualnej paczki projektu z lekcji 36. Jeśli pracujesz na starszej kopii, skopiuj tylko plik `verify.ps1` z aktualnego ZIP do katalogu swojego projektu.
+
+W terminalu IntelliJ IDEA wybierz **PowerShell** i otwórz katalog, w którym są `gradlew.bat` i `verify.ps1`. Wykonuj polecenia pojedynczo. Jeśli zobaczysz błąd, zatrzymaj się na tym kroku.
+
+```powershell
+.\gradlew.bat --no-daemon clean :domain:test test build
+.\verify.ps1
+.\verify.ps1 -Check
+```
+
+Po komunikacie `BUILD SUCCESSFUL` pierwsze wywołanie skryptu sprawdza zawartość JAR i zapisuje jego sumę kontrolną w pliku `SHA256SUMS`. Drugie liczy sumę ponownie i porównuje ją z zapisaną wartością. Oczekiwany wynik to `OK - suma SHA-256 jest zgodna.` Przy sprawdzaniu pobranej paczki użyj wyłącznie `-Check`, aby zachować oryginalną sumę.
+
+Przykład lokalnego odtworzenia w Bash z JDK 21, unzip oraz sha256sum:
 
 ```bash
 bash gradlew --no-daemon clean :domain:test test build
@@ -101,7 +113,7 @@ Jeśli musisz pracować bez Actions, wykonaj tę próbę i jawnie odróżnij ją
 
 ### 3. Znajdź egzemplarz do próby
 
-Po sprawdzeniu i scaleniu PR otwórz **przebieg push na main**. Zapisz pełny identyfikator commitu i adres przebiegu. W podsumowaniu znajdź **Artifacts → SimpleWarpX**. Pobierz archiwum do nowego katalogu i rozpakuj. Z katalogu zawierającego `SHA256SUMS` uruchom `sha256sum -c SHA256SUMS`. Plik sum odwołuje się do `build/libs/SimpleWarpX-1.10.0-all.jar`. Zachowaj strukturę katalogów. Na Windows możesz porównać wynik `Get-FileHash .\build\libs\SimpleWarpX-1.10.0-all.jar -Algorithm SHA256` z wartością w pliku sum.
+Po sprawdzeniu i scaleniu PR otwórz **przebieg push na main**. Zapisz pełny identyfikator commitu i adres przebiegu. W podsumowaniu znajdź **Artifacts → SimpleWarpX**. Pobierz archiwum do nowego katalogu i rozpakuj. Z katalogu zawierającego `SHA256SUMS` uruchom `sha256sum -c SHA256SUMS`. Plik sum odwołuje się do `build/libs/SimpleWarpX-1.10.0-all.jar`. Zachowaj strukturę katalogów. Na Windows skopiuj `verify.ps1` z projektu obok pobranego `SHA256SUMS` i wykonaj `.\verify.ps1 -Check`. Możesz też porównać wynik `Get-FileHash .\build\libs\SimpleWarpX-1.10.0-all.jar -Algorithm SHA256` z wartością w pliku sum.
 
 **Próba na Paper.** Zatrzymaj serwer testowy, wykonaj kopię JAR i danych, zainstaluj tylko sprawdzony JAR all. W logu sprawdź gotowość. Na platformie z kamienia dodaj `/swx set rynek`, odczekaj do potwierdzenia, uruchom ponownie i wykonaj `/swxinfo check rynek`. Sprawdź wejście i anulowanie. Oddzielnie odtwórz kopię starej instalacji i przetestuj aktualizację. Zapisz dowody w `warsztat/WYDANIE.md` poza publikowanym artefaktem.
 
@@ -128,7 +140,7 @@ Powrót: zatrzymaj serwer, odtwórz poprzedni JAR i spójną kopię danych.
 Commit, przebieg i SHA-256: [własne wartości]
 ```
 
-Po udanej kontroli dołącz właściwy JAR i sumę. Jeśli dołączasz `SHA256SUMS` z CI, poinformuj odbiorcę o ścieżce lub wygeneruj sumę z samego katalogu JAR poleceniem `sha256sum SimpleWarpX-1.10.0-all.jar > SimpleWarpX-1.10.0-all.jar.sha256`. Zachowaj dokładnie ten sam plik. Zakończ przez **Save draft**. Jeśli testy się nie powiodły, zamiast paczki zapisz powód wstrzymania. Do zaliczenia ćwiczenia nie jest potrzebna publiczna publikacja.
+Po udanej kontroli dołącz właściwy JAR i sumę. Jeśli dołączasz `SHA256SUMS` z CI, poinformuj odbiorcę o ścieżce lub wygeneruj sumę z samego katalogu JAR w PowerShell poleceniem `"$((Get-FileHash .\SimpleWarpX-1.10.0-all.jar -Algorithm SHA256).Hash.ToLowerInvariant())  SimpleWarpX-1.10.0-all.jar" | Set-Content -Encoding Ascii .\SimpleWarpX-1.10.0-all.jar.sha256`. Na Linuksie użyj `sha256sum SimpleWarpX-1.10.0-all.jar > SimpleWarpX-1.10.0-all.jar.sha256`. Zachowaj dokładnie ten sam plik. Zakończ przez **Save draft**. Jeśli testy się nie powiodły, zamiast paczki zapisz powód wstrzymania. Do zaliczenia ćwiczenia nie jest potrzebna publiczna publikacja.
 
 ## Osiem zadań do samodzielnego wykonania
 

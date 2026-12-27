@@ -34,4 +34,6 @@ Zanim zajrzysz do testu końcowego, pokaż komuś swój projekt. Poproś tę oso
 
 W arkuszu końcowym znajdziesz krótkie pytania, sześć sytuacji do przeanalizowania i ocenę projektu. Jeśli pracowałaś na gotowym rozwiązaniu, przygotuj własny wariant pokazujący trzy wyniki. Zaktualizuj również testy i instrukcję. Dzięki temu możesz pokazać, że rozumiesz zależności między wymaganiem, kodem i spodziewanym wynikiem.
 
+Gdy pobierzesz paczkę z GitHuba, rozpakuj ją do pustego folderu. Na Windows skopiuj tam skrypt dla PowerShell z projektu i uruchom go wyłącznie z parametrem Check, zgodnie z przykładem w lekcji. Bez tego parametru zastąpisz oryginalną sumę kontrolną nową i stracisz możliwość porównania.
+
 Teraz pora na pracę własną. To ostatnia z trzydziestu sześciu lekcji. Odłóż rozwiązanie referencyjne, wykonaj test końcowy i porównaj swoje decyzje z kluczem dopiero po zapisaniu odpowiedzi.

@@ -75,6 +75,8 @@ kotlin { jvmToolchain(21) }
 3. W głównym `dependencies` dopisz `implementation(project(":domain"))`. Odwrotna zależność stworzyłaby cykl. Usuń starą funkcję `warpName` i wzorzec z `WarpPoint.kt`. Zachowaj pakiet i udostępnij funkcję publicznie, bo `internal` ogranicza dostęp do modułu.
 4. W `WarpInfoCommand` dodaj `private val directory = Directory(NameSource { service.names() })`. W `checkWarp` użyj `if (!directory.contains(name))`. Pierwsza walidacja w komendzie rozróżnia błędny format i brak wyniku. Druga chroni sam katalog przy wywołaniu z innego miejsca.
 
+**Windows.** W poleceniach tej lekcji zamień `./gradlew` na `.\gradlew.bat`. Pozostałe argumenty zostaw bez zmian. Przykładowo `./gradlew :domain:test` w PowerShell zapiszesz jako `.\gradlew.bat :domain:test`.
+
 **Eksperyment.** Na kopii dodaj w Names.kt import `org.bukkit.Location` i wykonaj `./gradlew :domain:compileKotlin`. Oczekuj błędu rozpoznania Bukkit po poprawnym skonfigurowaniu Gradle. Usuń import. Nie rozwiązuj tego błędu przez dołożenie Paper do domeny.
 
 ### Names.kt
@@ -125,7 +127,7 @@ dependencies {
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.8.0-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
 4. Uruchom ./gradlew :domain:build build. Sprawdź obecność pl/nauka/simplewarpx/Directory.class w JAR all. Utwórz rynek po starcie i wykonaj /swxinfo check RYNEK bez restartu.

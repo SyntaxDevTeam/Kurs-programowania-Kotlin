@@ -167,7 +167,7 @@ internal class WarpListener(
 
 ## Uruchomienie i próba odbiorowa
 
-1. Rozpakuj projekt do nowego katalogu. Z katalogu z plikiem `gradlew` wykonaj `./gradlew clean build` (Windows PowerShell `.\gradlew.bat clean build`). Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
+1. Rozpakuj projekt do nowego katalogu. Otwórz w nim PowerShell i wykonaj `.\gradlew.bat clean build`. Na Linuksie użyj `./gradlew clean build`. Przy błędzie zatrzymaj się na pierwszym nieudanym zadaniu i odczytaj jego przyczynę.
 2. Zatrzymaj serwer testowy, skopiuj katalog danych i poprzedni JAR poza `plugins`. Zostaw w `plugins` tylko jedną wersję SimpleWarpX, plik `build/libs/SimpleWarpX-1.7.0-all.jar`. Uruchom serwer i poczekaj na log gotowości.
 3. Jeżeli potrzebujesz punktu, stań na kamieniu z dwoma blokami powietrza nad nim i jako operator użyj `/swx set rynek`. Zaczekaj na potwierdzenie zapisu. Podczas prób trzymaj docelowy chunk załadowany.
 4. Wydłuż odliczanie do 15 sekund. Z drugiego konta lub konsoli wykonaj /swx diag przed, w trakcie i po anulowaniu. Przy jednej podróży oczekuj waiting=0, 1, 0. Po restarcie porównaj points i /swxinfo.
@@ -238,7 +238,17 @@ fun main() {
 
 ## Podsumowanie
 
-Poziom piąty kończysz kartą prób. Za zaliczone uznaj tylko powtarzalne obserwacje. Na poziomie szóstym wydzielisz część logiki, którą można badać bez serwera.
+Wróć do tabeli z próbami. Do każdego wiersza dopisz, co faktycznie się wydarzyło i czy wynik zgadza się z oczekiwaniem. Taki zapis nazywamy kartą prób. Zapisz też wersje Paper, JDK i pluginu oraz rodzaj bazy danych, żeby móc powtórzyć test w tych samych warunkach.
+
+**Przykład sprawdzenia zapisu warpu.** Wybierz wolną nazwę, wpisz `/swx set port` i poczekaj na potwierdzenie. Zatrzymaj serwer poleceniem `stop`, uruchom go ponownie i sprawdź `/swx list`. Powtórz próbę z nową nazwą, np. `most`. Dzięki temu stary wpis nie ukryje błędu nowego zapisu.
+
+| Co sprawdzasz | Oczekiwany wynik | Przykładowy wynik | Ocena |
+|---|---|---|---|
+| Zapis po restarcie | Każdy nowy punkt jest na liście | Po pierwszym restarcie widać port, po drugim brakuje mostu | Do poprawy |
+
+Jeśli jedna próba się udała, a druga nie, zachowaj oba wyniki i fragment logu z czasu zapisu. Sprawdź przyczynę i powtórz test po poprawce. Wpisz „zaliczone”, gdy kolejne próby dają oczekiwany wynik, a „nie sprawdzono”, gdy testu nie udało się wykonać.
+
+ Na poziomie szóstym wydzielisz część logiki, którą można badać bez serwera.
 
 ## Dokumentacja
 
