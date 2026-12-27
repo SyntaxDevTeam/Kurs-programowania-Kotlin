@@ -1,0 +1,31 @@
+Kotlin od zera. Poziom szósty. Lekcja 34. Budowanie i wydania.
+
+W katalogu wynikowym leżą dwa pliki. Oba mają nazwę SimpleWarpX i ten sam numer wersji. Jeden jest znacznie większy. Wysyłasz koleżance mniejszy, bo szybciej się pobierze. U ciebie testy przechodzą, a ona przy starcie dostaje komunikat o brakującej klasie.
+
+Wróć do tego, co miałaś w trakcie kompilacji. Gradle widział klasy twojego projektu, osobny moduł domeny, biblioteki Kotlina i API Paper. Tymczasem na serwer przeniosłaś tylko jeden plik. Skąd serwer ma wziąć pozostałe klasy? Dzisiaj dla każdej grupy wskażesz konkretne źródło.
+
+Plik, który powstaje w procesie budowania i który chcesz przekazać dalej, nazywamy artefaktem. Może nim być paczka pluginu albo raport testów. W wydaniu interesuje nas konkretna paczka i sposób wykazania, że to właśnie ona przeszła sprawdzenia.
+
+Otwórz listę zawartości archiwum. Poszukaj klasy startowej i opisu pluginu. Następnie poszukaj katalogu z regułami nazw. Jeśli brakuje klasy katalogu, masz wskazówkę, dlaczego prosta komenda informacyjna może przestać działać.
+
+W naszym projekcie zadanie Shadow łączy kod pluginu i zależności wykonawcze w jeden plik z końcówką all. W środku spodziewamy się także biblioteki standardowej Kotlina i korutyn. API gry zapewnia serwer. Bibliotekę puli połączeń oraz sterowniki pobiera mechanizm bibliotek opisany w pliku pluginu. Sprawdź więc dostęp do ich źródła również na pierwszym starcie czystego serwera.
+
+Wyobraź sobie bardzo prostą kontrolę. W paczce widzisz opis pluginu i klasę katalogu, a obok nich kopię klasy serwera. Dwa potrzebne wpisy są obecne. Mimo to odrzucasz paczkę. Do poprawnej kontroli potrzebujesz zarówno listy rzeczy wymaganych, jak i tych, które powinny pozostać na zewnątrz.
+
+CI oznacza ciągłą integrację. Po przesłaniu zmiany do repozytorium maszyna pobiera wskazaną wersję kodu i wykonuje zapisane kroki. Ważne, żeby mogła sobie poradzić bez twoich ustawień z edytora. Dlatego w projekcie zostawiamy pliki Wrappera i określamy wersję środowiska uruchomieniowego.
+
+Najpierw budujemy projekt i uruchamiamy testy. Potem otwieramy wynikowy plik i sprawdzamy jego zawartość. Dopiero po tych krokach udostępniamy wynik zadania. Gdy test granicy nazwy wykryje błąd, kolejne kroki w tym przebiegu nie powinny opublikować paczki.
+
+Możesz to przećwiczyć na oddzielnej gałęzi we własnym repozytorium. Zmień limit na dwadzieścia trzy i prześlij zmianę. Odszukaj pierwsze nieudane zadanie. Potem przywróć poprawny limit. Porównaj identyfikatory obu zmian. Zielona ikona przy wcześniejszej wersji nie potwierdza jeszcze poprawności tej, którą chcesz dziś wydać.
+
+Pobierz paczkę z udanego przebiegu. Sprawdź jej sumę kontrolną. To sposób na stwierdzenie, czy pobrane bajty zgadzają się z zapisanym wzorcem. Jeżeli ktoś podmieniłby zarówno plik, jak i wzorzec w tym samym miejscu, samo porównanie nie potwierdzi autora. Zachowaj też powiązanie z zaufanym przebiegiem i zmianą w repozytorium.
+
+Ten sam plik przenieś na serwer testowy. Uruchom go w pustym katalogu, a następnie na kopii danych poprzedniej wersji. Jeżeli wszystko się zgadza, przygotuj opis wydania. Administrator chce wiedzieć, co zyska, czy musi zmienić ustawienia i jak wrócić do poprzedniego stanu w razie problemu.
+
+Zanim naciśniesz przycisk publikacji, porównaj numer na paczce, wersję odczytaną przez serwer i oznaczenie zmiany w repozytorium. Jeśli zbudujesz plik jeszcze raz na własnym komputerze, otrzymasz nowego kandydata, którego trzeba ponownie sprawdzić. Najprościej przekazać dalej dokładnie ten egzemplarz, który przed chwilą przetestowałaś.
+
+Wróć na chwilę do małego przykładu z trzema wpisami. Lista braków jest pusta, lista zabronionych elementów zawiera klasę serwera, a wynik całej kontroli to fałsz. Spróbuj usunąć ten wpis i powtórzyć próbę. Potem usuń opis pluginu. W ten sposób oddzielnie sprawdzisz obie strony warunku.
+
+W archiwum znajdziesz także plik automatyzacji. Żeby GitHub go odczytał, musisz umieścić zawartość rozpakowanego projektu w osobnym repozytorium. Zachowaj ukryty katalog z definicją pracy. Jeśli prześlesz jedynie archiwum, pozostanie zwykłym załącznikiem.
+
+Teraz pora na pracę własną. Potrafisz wskazać egzemplarz pluginu, który przeszedł kontrolę. Następna lekcja sprawdzi jego zachowanie przy częstych żądaniach i błędnych danych.

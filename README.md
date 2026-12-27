@@ -97,6 +97,8 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 2 (33) — Testowanie, debugowanie i kontrola regresji](lekcje/33_TESTOWANIE_DEBUGOWANIE_I_REGRESJA.md) — Testy jednostkowe i integracyjne, atrapy, diagnostyka wyjątków i przegląd zmian. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_33_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.8.1](projekty/33_simplewarpx.zip).
 
+- [Lekcja 3 (34) — Budowanie i wydania](lekcje/34_BUDOWANIE_I_WYDANIA.md) — Gradle, GitHub Actions, Shadow, kontrola JAR, wersja, changelog i wydanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_34_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.8.2](projekty/34_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
