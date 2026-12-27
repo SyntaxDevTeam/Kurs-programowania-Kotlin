@@ -1,0 +1,31 @@
+Kotlin od zera. Poziom szósty. Lekcja 35. Bezpieczeństwo, wydajność i zgodność platform.
+
+Ola pomyliła nazwę portu i dwa razy szybko nacisnęła klawisz wysyłania. W tym samym czasie inny gracz ma źle ustawiony skrót klawiszowy. Jego klient powtarza próbę co chwilę. Każda próba osobno jest poprawnie obsługiwana, ale cały serwer zaczyna zajmować się tą samą czynnością.
+
+Pytanie brzmi, ile pracy wykonujemy, zanim rozpoznamy powtórzenie. Czy zdążyliśmy już odczytać bloki świata? Czy zapytaliśmy inne pluginy? Czy zapisaliśmy długą wiadomość do logu? Ograniczenie wstawione na samym końcu może ochronić gracza przed podróżą, a pozostawić większość kosztu.
+
+Ustalimy prostą zasadę. Pierwszą próbę obsługujemy od razu. Kolejną dopuszczamy najwcześniej po dwóch sekundach od ostatniej przyjętej próby tego samego konta w tej sesji. Nawet literówka zużywa próbę. Odrzucone powtórzenie nie przesuwa terminu.
+
+Narysuj oś czasu. Ola wydaje komendę w chwili zero. Drugi raz próbuje po tysiącu dziewięciuset dziewięćdziesięciu dziewięciu milisekundach. Brakuje jednej milisekundy, więc otrzymuje odmowę. Dokładnie po dwóch tysiącach próbuje znowu. Tym razem ją przepuszczamy.
+
+Co by było, gdybyśmy przy odmowie zapisali czas ponownej próby? Trzecia próba nastąpiłaby zaledwie milisekundę po ostatnim wpisie. Osoba naciskająca przycisk co sekundę mogłaby w ten sposób bez końca odkładać swój termin. To inna reguła niż ta, którą przed chwilą obiecaliśmy.
+
+Do pomiaru odstępu użyjemy źródła czasu monotonicznego. Interesuje nas różnica między odczytami. Nie potrzebujemy daty w kalendarzu. W teście sami przesuniemy zegar z zera na wybraną wartość. Dzięki temu próba nie musi trwać dwóch prawdziwych sekund i nie zależy od obciążenia komputera.
+
+Ograniczenie częstotliwości nie zastępuje uprawnień. Zwykła osoba może podróżować. Operator może tworzyć, usuwać i diagnozować punkty. Prawo do ponownego odczytu ustawień ma osobną nazwę. Przy sprawdzaniu użyj zwykłego konta, bo konto operatora może zamaskować brak kontroli.
+
+Zacznij od ręcznego wpisania pełnej komendy bez korzystania z podpowiedzi. Ukrycie nazwy w menu poprawia wygodę, ale dopiero sprawdzenie uprawnienia przy wykonaniu chroni operację. Sprawdź też, co się stanie, kiedy gracz straci uprawnienie podczas odliczania.
+
+Pomyśl o danych, które po sobie zostawiasz. Do odmierzania czasu wystarczy identyfikator i liczba. Trzymanie obiektu gracza utrudnia zwolnienie pamięci. Przy wyjściu usuń wpis, a przy wyłączeniu wyczyść cały rejestr. W zamian świadomie dopuszczasz nową próbę od razu po ponownym wejściu. Ochrona obejmująca wiele sesji wymagałaby innej reguły wygasania.
+
+Przygotuj dwie kopie tego samego środowiska i ten sam zestaw nazw. Najpierw zmierz czas obsługi tików przy spokojnej grze. Następnie powtórz krótki, ustalony zestaw prób ręcznych. Zapisz liczbę wywołań kosztownej części i czas trwania tików. Oddziel rozgrzewanie serwera od właściwego pomiaru.
+
+Jeśli w drugiej próbie świat dopiero się generował, nie przypisuj całej różnicy nowemu ograniczeniu. Jeśli spadła liczba sprawdzeń podłoża, a czas tików pozostał podobny, zapisz dokładnie taki wynik. Przy niewielkim obciążeniu możesz nie dostrzec różnicy w czasie. Nadal masz informację o liczbie wykonanych operacji.
+
+Przy zgłoszeniu od administratora poproś o wersję pluginu, dokładny build silnika, kroki odtworzenia i krótki fragment logu po usunięciu prywatnych danych. Nie potrzebujesz jego hasła do bazy. Jeżeli problem występuje wyłącznie na innym silniku, zanotuj to oddzielnie. Pomyślny start jednej wersji nie jest jeszcze obietnicą wsparcia całej rodziny serwerów.
+
+Przy uruchamianiu przykładu oczekuj kolejno zgody, odmowy i zgody. Dodaj do próby drugie konto. Jeśli obie osoby dostają odmowę po jednej próbie Oli, prawdopodobnie zapisałaś jeden czas dla całego serwera. Poszukaj w kodzie miejsca, w którym wybierasz klucz mapy.
+
+Na koniec wyjdź z gry i wróć. Porównaj to zachowanie z przeładowaniem ustawień bez wyjścia. Te dwie czynności mają inne znaczenie dla sesji. Zapisz zaobserwowaną różnicę w instrukcji pomocy, żeby administrator wiedział, jak rozumieć limit.
+
+Teraz pora na pracę własną. Umiesz już określić granice ochrony, pamięci i wsparcia. W projekcie końcowym sama ustalisz warunki przyjęcia nowej funkcji.

@@ -99,6 +99,8 @@ Kurs w języku polskim dla osoby, która **nigdy wcześniej nie programowała**.
 
 - [Lekcja 3 (34) — Budowanie i wydania](lekcje/34_BUDOWANIE_I_WYDANIA.md) — Gradle, GitHub Actions, Shadow, kontrola JAR, wersja, changelog i wydanie. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_34_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.8.2](projekty/34_simplewarpx.zip).
 
+- [Lekcja 4 (35) — Bezpieczeństwo, wydajność i zgodność platform](lekcje/35_BEZPIECZENSTWO_WYDAJNOSC_I_ZGODNOSC.md) — Uprawnienia, walidacja, limit prób, pamięć, pomiary, logi i wsparcie platform. **8 ćwiczeń** i mini-test. [Wersja lektorska (TXT)](lektor/Lekcja_35_Tekst_dla_lektora.txt) · [Projekt ZIP — SimpleWarpX 1.9.0](projekty/35_simplewarpx.zip).
+
 Materiał uzupełniający (nieobowiązkowy): [Warsztat Kotlin/JVM](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md) · [wersja lektorska](materialy-dodatkowe/Warsztat_Kotlin_JVM_Tekst_dla_lektora.txt).
 
 Każda lekcja jest osobnym dokumentem Markdown. Od lekcji 7 repozytorium zawiera również scenariusze dla lektora w katalogu `lektor/`, przygotowane na podstawie odpowiadającej im wersji pisemnej.
