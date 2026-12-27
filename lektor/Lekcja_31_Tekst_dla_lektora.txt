@@ -1,0 +1,33 @@
+Kotlin od zera. Poziom piąty. Lekcja 31. Projekt etapowy — rozbudowany plugin Paper.
+
+Dostajesz zgłoszenie od Oli. Po restarcie nie może wrócić na rynek. Pierwsza myśl to utrata danych. Zanim otworzysz bazę, poproś o jedną informację. Czy rynek pojawia się na liście? Tak. Czy komenda sprawdzająca nazwę go rozpoznaje? Również tak. A gdy administrator sam podchodzi na rynek, podróż nagle działa.
+
+Co zmieniło się po przyjściu administratora? W pobliżu gracza serwer wczytał fragment świata. Plugin ostrożnie odmawia podróży do niewczytanego miejsca. Odczyt nazwy z pamięci i zgoda na przeniesienie postaci odpowiadają na różne pytania. To dobry trop. Żeby go potwierdzić, musisz jeszcze wykluczyć zmianę innych warunków.
+
+Dzisiaj zamykasz piąty poziom kursu. Twoim zadaniem jest odtworzenie zgłoszenia i zebranie takiego zestawu obserwacji, żeby druga osoba mogła dojść do tego samego wniosku.
+
+Wyobraź sobie mały panel diagnostyczny. Pierwsze pole mówi, czy zakończyło się ładowanie. Drugie pokazuje liczbę punktów dostępnych w pamięci. Trzecie liczy graczy czekających na podróż. Ostatnie mówi, czy usługa czeka jeszcze na odbiór wyniku operacji bazy danych.
+
+Co może zobaczyć operator w trakcie zapisu nowego miejsca? Przez krótką chwilę licznik punktów może wskazywać dwa, choć dodajesz trzeci. Po odebraniu potwierdzenia podmieniamy mapę i pojawia się trzy. Przy szybkim dysku możesz w ogóle nie uchwycić stanu pośredniego. Brak takiej obserwacji nie świadczy o pominięciu zapisu.
+
+Diagnostyka korzysta z istniejącego stanu. Jeżeli przy każdym pytaniu otworzysz połączenie z bazą, sama dołożysz pracy do kolejki, której długość próbujesz zrozumieć. W naszym przypadku w ogóle nie mierzymy długości kolejki. Mamy jedno miejsce na odbiornik i widzimy, czy jest zajęte.
+
+Przygotuj dwa konta. Ola będzie zwykłą uczestniczką gry, a ty operatorką. Ustaw piętnaście sekund oczekiwania. Na początku nikt nie czeka. Poproś Olę o wejście na rynek i odczytaj licznik. Powinnaś zobaczyć jedną osobę. Poproś ją o przejście na sąsiedni blok. Licznik powinien wrócić do zera.
+
+Teraz powtórz próbę, zmieniając tylko jeden szczegół. Ola ma obrócić głowę, pozostając na miejscu. Obrót zmienia kierunek patrzenia, lecz nie zmienia bloku. Odliczanie powinno trwać dalej. Ten drugi eksperyment wykryje błąd, którego sama próba z chodzeniem nigdy nie pokaże. Gdyby program anulował podróż przy każdym ruchu kamery, pierwsza próba nadal zakończyłaby się zgodnie z oczekiwaniem.
+
+Przy trzecim podejściu zostaw Olę w spokoju, a sama zmień położenie rynku i zaczekaj na potwierdzenie przed końcem odliczania. Plugin powinien wykryć zmianę celu. W ten sposób sprawdzasz współpracę zapisu, pamięci i zadania odłożonego w czasie.
+
+Wybierz kamienną platformę daleko od miejsca startowego świata. Upewnij się, że nie ma tam stale wczytanych fragmentów ani innych graczy. Po zapisaniu punktu odejdź. Po ponownym uruchomieniu serwera najpierw sprawdź nazwę i liczbę punktów. Dopiero potem spróbuj podróży.
+
+Jeśli masz dostęp do debuggera na serwerze testowym, ustaw punkt zatrzymania przy warunku sprawdzającym wczytanie fragmentu. Wygodniejsza bywa obserwacja wyniku bez zatrzymywania serwera. Długie zatrzymanie głównego wątku może uruchomić mechanizm wykrywania zawieszenia. Nie wykonuj takiej próby na serwerze graczy.
+
+Gdy administrator podejdzie do platformy, powtórz próbę, pozostawiając podłoże i uprawnienia bez zmian. Jeżeli warunek przeszedł od fałszu do prawdy, a podróż się udała, masz dowód wspierający hipotezę. Jeżeli obie próby widziały wczytany fragment, sprawdź granicę świata, podłoże oraz wolną przestrzeń na wysokości stóp i głowy.
+
+Ostatnim zadaniem jest krótka wiadomość dla Oli. Powiedz, co udało się potwierdzić, dlaczego lista działała przez cały czas i co może zrobić do czasu zmiany zasad ładowania. W ten sposób techniczna obserwacja staje się użyteczną odpowiedzią.
+
+W przykładzie z kolekcją dwa razy wpisujemy Olę do zbioru. Na początku rozmiar wynosi zero, po dwóch dodaniach jeden, a po usunięciu znowu zero. Przy zadaniach sam zbiór nie wystarczy. Żeby przerwać konkretną podróż, musimy wiedzieć, które zadanie zatrzymać. Dlatego w usłudze pod identyfikatorem znajduje się uchwyt.
+
+Zwróć uwagę na jeszcze jeden szczegół podczas startu. Jeśli komendy są wstrzymane do zakończenia ładowania, nawet operator nie odczyta przez tę komendę stanu sprzed gotowości. Sięgnij wtedy do logu startowego. Dobre narzędzie diagnostyczne ma jasno określony zakres.
+
+Teraz pora na pracę własną. Poziom piąty kończysz kartą prób. Za zaliczone uznaj tylko powtarzalne obserwacje. Na poziomie szóstym wydzielisz część logiki, którą można badać bez serwera.

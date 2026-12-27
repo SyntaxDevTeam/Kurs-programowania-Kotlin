@@ -16,7 +16,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 
 ## Zasady prowadzenia lekcji
 
-1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Dostępne są lekcje 1–30.
+1. **Jeden numer = jeden osobny dokument Markdown** w `lekcje/`. Dostępne są lekcje 1–31.
 2. Każdy dokument zawiera metrykę: **Poziom / Lekcja / Temat / Czas / Potrzebujesz**, cele i wymagania wstępne.
 3. Każde nowe pojęcie wyjaśniamy od zera, bez porównywania do Javy lub Pythona i bez zakładania znajomości Minecraft API.
 4. Kompletne, samodzielnie uruchamialne przykłady i gotowe rozwiązania oznaczamy jako `kotlin-run`; fragmenty kodu, pytania analityczne, zadania do samodzielnego wykonania i celowo uszkodzone programy oznaczamy jako `kotlin`. Wyniki programów pokazujemy osobno.
@@ -85,7 +85,7 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 28. **Bazy danych SQL.** JDBC, SQL parametryzowany, HikariCP, SQLite oraz MySQL/MariaDB, operacje asynchroniczne, migracje schematu. *Dokument dostępny. Poziom V — lekcja 4 (28). SimpleWarpX 1.4.0.*
 29. **Współbieżność, Folia i poprawne schedulery.** Model regionów, region/entity/global scheduler, granice kompatybilności, podstawy coroutines i bezpieczne zarządzanie cyklem życia zadań. *Dokument dostępny. Poziom V — lekcja 5 (29). SimpleWarpX 1.5.0.*
 30. **Integracje i rozszerzalność.** Zależności opcjonalne, integracje z cudzymi pluginami, własne zdarzenia, podział na serwisy i interfejsy. *Dokument dostępny. Poziom V — lekcja 6 (30). SimpleWarpX 1.6.0.*
-31. **Projekt etapowy: rozbudowany plugin Paper.** Rozszerzenie pluginu Spigot o świadomie wybrane Paper API, SQL, diagnostykę i testy zgodności.
+31. **Projekt etapowy: rozbudowany plugin Paper.** Rozszerzenie pluginu Spigot o świadomie wybrane Paper API, SQL, diagnostykę i testy zgodności. *Dokument dostępny. Poziom V — lekcja 7 (31). SimpleWarpX 1.7.0.*
 
 ## Poziom VI — Jakość, utrzymanie i publikacja (lekcje 32–36)
 
@@ -142,4 +142,4 @@ Celem **nie** jest obiecywanie poziomu profesjonalnego programisty po 36 dniach.
 - [Paper — Paper plugins](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/)
 - [Folia — dokumentacja projektu](https://github.com/PaperMC/Folia)
 
-**Stan realizacji** — 30/36 lekcji. Poziom V w trakcie opracowania. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
+**Stan realizacji** — 31/36 lekcji. Poziomy I–V są kompletne. Dotychczasowy warsztat Kotlin/JVM zachowano jako [materiał dodatkowy](materialy-dodatkowe/WARSZTAT_KOTLIN_JVM.md), nie jako obowiązkową lekcję.
