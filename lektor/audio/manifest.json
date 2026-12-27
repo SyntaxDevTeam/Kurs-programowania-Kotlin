@@ -210,10 +210,10 @@
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_31.mp3": {
-    "audio_sha256": "31f372ccdb6f2f6ece6f2e0fa1fd5e42e2fdd7cdf8f912ca5e5b8654cceb7ba9",
+    "audio_sha256": "235210752946816e195263e6c78d8d3220e12bef5ac93dda5ae469a9d9a651d5",
     "rate": "+15%",
     "source": "Lekcja_31_Tekst_dla_lektora.txt",
-    "source_sha256": "5ac70bc692cae4cf71ec98f1e4109adbd53cf6b11ab90c6cde50d3a84a7152a2",
+    "source_sha256": "3f6fdd5b7898fe43621c8aa921770c1a42c72c9ba540580fd36810c4cb59b0bd",
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_32.mp3": {
@@ -231,10 +231,10 @@
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_34.mp3": {
-    "audio_sha256": "9b8283cd902c32e15bc2e78c7f0d1bc9990e36f180151428d3799f88e3d2b181",
+    "audio_sha256": "5bd8145bb2103ca8f6f81cceb3ced38ac76a99dff1009d7b34ab685532ad0900",
     "rate": "+15%",
     "source": "Lekcja_34_Tekst_dla_lektora.txt",
-    "source_sha256": "121710b23ee2a6c14383f2a8848dcfa101c499c882d27f9a1bb596b97f421019",
+    "source_sha256": "da9c9a7fea20208d0960d3217375928d300f7e73b53b9c847a2fe662ce5d3fc5",
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_35.mp3": {
@@ -245,10 +245,10 @@
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_36.mp3": {
-    "audio_sha256": "3f5dd073edfe467a230e7c3d8e7877227a7b592b73fab76ad9f8bee29a263dd6",
+    "audio_sha256": "9b48dd9d5423d5657d2fddbc37fbb07c6007310416c92f1a337423c1ba0d3aeb",
     "rate": "+15%",
     "source": "Lekcja_36_Tekst_dla_lektora.txt",
-    "source_sha256": "b697e2c9cd8aeaa3f7d98ba1b16318c74bb41f7cf3858b7e92b1bed5db188120",
+    "source_sha256": "487bc9a2a3c0fc97b68f717a2aa99912ccd90375b3220fd6f1373d27d758c718",
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_37.mp3": {
@@ -294,10 +294,10 @@
     "voice": "pl-PL-MarekNeural"
   },
   "Lekcja_43.mp3": {
-    "audio_sha256": "61cfc9ed31155f45964540b1b89190bcb2b5f655f89f4ef51319a768e6a67d9c",
+    "audio_sha256": "4c7553b533364fb25c040fdcc86f6d574f8fae52a57f37c6e7252b4f42936b17",
     "rate": "+15%",
     "source": "Lekcja_43_Tekst_dla_lektora.txt",
-    "source_sha256": "d721b5791bc95ca51ab1be1e362d4c2f89e64b3a113417feef44206e0c771e73",
+    "source_sha256": "e31814a862cd807a890ee9f6c1161103ec6c5f6362f899a910d88148871751c1",
     "voice": "pl-PL-MarekNeural"
   }
 }
